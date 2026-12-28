@@ -38,7 +38,6 @@ Algunas piezas de la portada salen solas del contenido del panel:
 - **Recién salido del taller**: trabajos marcados «Mostrar en inicio».
 - **Los números de carreras**: los 4 primeros trabajos de Competición con dorsal.
   Si el dorsal solo tiene seises y nueves, gira al pasar el ratón.
-- **Pruébalo con tu nombre** usa la foto de «antes» del comparador para la opción «En el coche».
 
 El **mapa de Contacto** es un dibujo propio (`assets/img/mapa-taller.svg`) hecho con datos de
 OpenStreetMap: no carga nada de Google ni pone cookies. Está dibujado para la dirección actual.

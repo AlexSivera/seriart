@@ -227,35 +227,6 @@ function projectBlock(p) {
   </section>`;
 }
 
-/* "Pruébalo con tu nombre": the visitor's own name on a wall, lit, or on the car.
-   Pure CSS lettering driven by main.js; hidden without JavaScript. */
-const TRY_COLORS = [["Dorado", "#c9a032"], ["Negro", "#17191c"], ["Blanco", "#f7f7f4"], ["Rojo", "#c4182c"], ["Azul", "#1d3796"]];
-function tryBlock(compare) {
-  const modes = [["pared", "Letras en relieve", "letras-corporeas"], ["luz", "Con luz detrás", "rotulos-negocios"]];
-  if (compare) modes.push(["coche", "En el coche", "vehiculos"]);
-  return `  <section class="section section-alt try" id="pruebalo" data-try>
-    <div class="container try-grid">
-      <div class="try-copy">
-        <h2>Pruébalo con tu nombre</h2>
-        <p class="section-lead">Escribe el nombre de tu negocio y mira cómo queda en la pared, con luz o en el coche.</p>
-        <div class="field"><label for="try-nombre">Tu nombre o el de tu negocio</label><input id="try-nombre" type="text" maxlength="24" autocomplete="organization" placeholder="Tu nombre" data-try-input></div>
-        <fieldset class="field"><legend class="label">Dónde</legend>
-          <div class="radio-row">${modes.map(([v, l, s], i) => `<label class="radio"><input type="radio" name="try-modo" value="${v}" data-service="${s}" data-label="${esc(l.toLowerCase())}"${i ? "" : " checked"}> ${l}</label>`).join("")}</div>
-        </fieldset>
-        <fieldset class="field"><legend class="label">Color</legend>
-          <div class="swatches">${TRY_COLORS.map(([n, c], i) => `<label class="swatch" style="--c:${c}"><input type="radio" name="try-color" value="${c}" data-label="${n.toLowerCase()}"${i ? "" : " checked"}><span class="sr-only">${n}</span></label>`).join("")}</div>
-        </fieldset>
-        <a class="btn btn-primary btn-lg" href="${rel(0, "presupuesto.html")}" data-try-go>Pedir presupuesto con esta idea</a>
-        <p class="try-note">Es solo una idea rápida. El diseño de verdad lo preparamos contigo.</p>
-      </div>
-      <div class="try-stage" data-try-stage data-mode="pared">
-        ${compare ? pic(0, compare.before, "", { sizes: "(min-width: 960px) 60vw, 100vw", cls: "try-photo" }) : ""}
-        <p class="try-sign" aria-live="off"><span data-try-sign>Tu nombre</span></p>
-      </div>
-    </div>
-  </section>`;
-}
-
 (function buildHome() {
   const video = BRAND.heroVideo;
   const hasVideo = Boolean(video.src);
@@ -323,7 +294,6 @@ function tryBlock(compare) {
     <div class="doors">${doors}</div>
     <div class="container doors-more"><p>${others}</p>${arrowLink(rel(0, "servicios.html"), "Todos los servicios")}</div>
   </section>`,
-    tryBlock(CONTENT.compare),
     when(CONTENT.project, CONTENT.project && projectBlock(CONTENT.project)),
     when(homeWorks.length, `  <section class="section works-strip" data-rail>
     <div class="container rail-head">
@@ -601,7 +571,7 @@ function tryBlock(compare) {
               <option value="No lo tengo claro" data-slug="otro">No lo tengo claro / varios servicios</option>
             </select>
           </div>
-          <div class="field"><label for="p-descripcion">Cuéntanoslo</label><textarea id="p-descripcion" name="Descripcion" rows="4" placeholder="Por ejemplo: rotular los laterales y la puerta trasera de una Renault Kangoo con nuestro logo y teléfono." required data-idea></textarea></div>
+          <div class="field"><label for="p-descripcion">Cuéntanoslo</label><textarea id="p-descripcion" name="Descripcion" rows="4" placeholder="Por ejemplo: rotular los laterales y la puerta trasera de una Renault Kangoo con nuestro logo y teléfono." required></textarea></div>
           <details class="more">
             <summary>Añadir cantidad, medidas o fecha <span class="opt">(opcional)</span></summary>
             <div class="more-body">

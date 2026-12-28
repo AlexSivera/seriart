@@ -454,15 +454,10 @@
     });
   }
 
-  /* Preselect the service from ?servicio=slug and bring the text of "Pruébalo
-     con tu nombre", kept in this browser tab only */
+  /* Preselect the service from ?servicio=slug */
   function initServicePreselect() {
     var select = $("[data-service-select]");
     if (!select) return;
-    var idea = $("[data-idea]");
-    var saved = null;
-    try { saved = sessionStorage.getItem(IDEA_KEY); sessionStorage.removeItem(IDEA_KEY); } catch (e) { /* storage blocked */ }
-    if (idea && saved && !idea.value) idea.value = saved;
     var slug = new URLSearchParams(window.location.search).get("servicio");
     if (!slug) return;
     var match = $$("option[data-slug]", select).filter(function (o) { return o.getAttribute("data-slug") === slug; })[0];
@@ -543,54 +538,6 @@
     });
   }
 
-  /* ---------------------------------------------------------------------
-     "Pruébalo con tu nombre": letters the visitor's own name on the stage.
-     The look is all CSS (data-mode + --c); here only size, light and text.
-     --------------------------------------------------------------------- */
-  var IDEA_KEY = "seriart-idea";
-  function initTry() {
-    var root = $("[data-try]");
-    if (!root) return;
-    var stage = $("[data-try-stage]", root), sign = $("[data-try-sign]", root), input = $("[data-try-input]", root);
-    var go = $("[data-try-go]", root);
-    var WIDTH = { pared: 0.76, luz: 0.7, coche: 0.42 }, HEIGHT = { pared: 0.34, luz: 0.32, coche: 0.115 };
-    function picked(name) { return $("input[name=" + name + "]:checked", root); }
-
-    function fit() {
-      var mode = stage.getAttribute("data-mode"), box = stage.getBoundingClientRect();
-      stage.style.setProperty("--fs", "100px");
-      var perPx = sign.offsetWidth / 100;
-      if (!perPx) return;
-      stage.style.setProperty("--fs", Math.min(box.width * WIDTH[mode] / perPx, box.height * HEIGHT[mode]).toFixed(1) + "px");
-    }
-    function update() {
-      var mode = picked("try-modo");
-      sign.textContent = input.value.trim() || "Tu nombre";
-      stage.setAttribute("data-mode", mode.value);
-      stage.style.setProperty("--c", picked("try-color").value);
-      go.href = go.getAttribute("href").split("?")[0] + "?servicio=" + mode.getAttribute("data-service");
-      fit();
-    }
-    root.addEventListener("input", update);
-    root.addEventListener("change", update);
-    go.addEventListener("click", function () {
-      var name = input.value.trim();
-      if (!name) return;
-      try {
-        sessionStorage.setItem(IDEA_KEY, "He probado en la web el nombre «" + name + "» (" + picked("try-modo").getAttribute("data-label") + ", color " + picked("try-color").getAttribute("data-label") + "). Lo quiero para: ");
-      } catch (e) { /* storage blocked: the form just opens empty */ }
-    });
-    /* The light follows the pointer, so the shadows of the letters move */
-    if (!reduced) stage.addEventListener("pointermove", function (e) {
-      var r = stage.getBoundingClientRect();
-      stage.style.setProperty("--sx", ((0.5 - (e.clientX - r.left) / r.width) * 2).toFixed(3));
-      stage.style.setProperty("--sy", (1.25 - (e.clientY - r.top) / r.height).toFixed(3));
-    }, { passive: true });
-    window.addEventListener("resize", fit);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    update();
-  }
-
   /* Works strip on the home: arrows move by roughly one screen of photos */
   function initRail() {
     var root = $("[data-rail]");
@@ -650,7 +597,6 @@
     safe(initThanks, "thanks");
     safe(initMap, "map");
     safe(initCompare, "compare");
-    safe(initTry, "try");
     safe(initRail, "rail");
     safe(initSwap, "swap");
     safe(initCtaBar, "ctaBar");
