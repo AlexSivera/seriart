@@ -1,11 +1,11 @@
 {
   "nombre": "Vehículos",
   "titulo": "Rotulación de vehículos",
-  "entradilla": "Tu furgoneta ya hace el recorrido. Que diga de quién es. Rotulamos furgonetas, coches, camiones y flotas, del logotipo en la puerta al vehículo entero.",
+  "entradilla": "Rotulamos furgonetas, coches, camiones y flotas, del logotipo en la puerta al vehículo entero.",
   "foto": "/assets/uploads/furgoneta-seyma-perfil.jpg",
   "pieFoto": "Furgoneta de Seyma",
-  "subtitulo": "Adaptado a cada curva de la carrocería",
-  "texto": "Un vehículo rotulado trabaja para tu marca cada vez que sale a la calle. Diseñamos la composición gráfica adaptada a la carrocería de cada vehículo y usamos vinilo de calidad profesional, resistente al sol, la lluvia y el lavado habitual.\n\nPodemos rotular un vehículo puntual o coordinar la imagen de una flota completa, manteniendo el mismo diseño y los mismos materiales en todas las unidades para que la imagen de empresa sea homogénea.",
+  "subtitulo": "Diseño adaptado a cada carrocería",
+  "texto": "Adaptamos el diseño a la carrocería de cada vehículo y usamos vinilo de calidad profesional, resistente al sol, la lluvia y el lavado habitual.\n\nPodemos rotular un solo vehículo o una flota completa, con el mismo diseño y los mismos materiales en todas las unidades.",
   "tipos": [
     {
       "titulo": "Rotulación integral",

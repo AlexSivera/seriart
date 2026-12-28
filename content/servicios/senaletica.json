@@ -4,8 +4,8 @@
   "entradilla": "Números de habitación, direcciones, placas y nombres de sala con la misma imagen que tu marca.",
   "foto": "/assets/uploads/villa-emilia-bodega.jpg",
   "pieFoto": "Señal de la bodega, hotel Villa Emilia",
-  "subtitulo": "Una señal que parece parte del edificio",
-  "texto": "Una buena señal se entiende sin pararse a leerla y, además, parece parte del edificio. Preparamos números, flechas, placas y letras en relieve con la tipografía y el acabado de tu marca.\n\nPodemos resolver una sola placa o el recorrido completo de un hotel: de la carretera a la recepción y de la recepción a la habitación.",
+  "subtitulo": "Placas, números y flechas",
+  "texto": "Preparamos números, flechas, placas y letras en relieve con la tipografía y el acabado de tu marca.\n\nPodemos hacer una sola placa o la señalización completa de un hotel, desde la carretera hasta la habitación.",
   "tipos": [
     {
       "titulo": "Números y nombres de sala",
@@ -13,7 +13,7 @@
     },
     {
       "titulo": "Direcciones y flechas",
-      "texto": "Para que nadie tenga que preguntar."
+      "texto": "Flechas y carteles para orientarse dentro del edificio."
     },
     {
       "titulo": "Placas",

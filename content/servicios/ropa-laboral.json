@@ -1,11 +1,11 @@
 {
   "nombre": "Ropa laboral personalizada",
   "titulo": "Ropa laboral personalizada",
-  "entradilla": "Uniformes y prendas de trabajo con el logotipo de tu empresa, pensados para durar tantas jornadas como haga falta.",
+  "entradilla": "Uniformes y ropa de trabajo con el logotipo de tu empresa.",
   "foto": "/assets/uploads/chaqueta-garcia-pellicer.jpg",
   "pieFoto": "Chaqueta de García Pellicer",
-  "subtitulo": "Que se sepa con quién hablan",
-  "texto": "Una plantilla con la imagen de empresa bien puesta transmite algo que ningún cartel consigue: profesionalidad de un vistazo. Personalizamos polos, camisas, chaquetas, chalecos y ropa técnica con tu logotipo, en la posición y el tamaño que mejor encaje con cada prenda.\n\nTrabajamos tanto con prendas que nos facilita el cliente como con proveedores de ropa laboral, para que un mismo pedido incluya la prenda y la personalización sin que tengas que gestionar dos proveedores distintos.",
+  "subtitulo": "Uniformes con tu logotipo",
+  "texto": "Personalizamos polos, camisas, chaquetas, chalecos y ropa técnica con tu logotipo, en la posición y el tamaño que mejor encaje con cada prenda.\n\nPuedes traernos tú las prendas o las pedimos nosotros a proveedores de ropa laboral, y así lo llevas todo en un solo pedido.",
   "tipos": [
     {
       "titulo": "Polos y camisas de empresa",

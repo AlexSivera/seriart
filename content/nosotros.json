@@ -1,8 +1,8 @@
 {
   "fotoCabecera": "/assets/uploads/aplicando-vinilo.jpg",
   "fotoInicio": "/assets/uploads/aplicando-vinilo.jpg",
-  "historiaTitulo": "Empezamos con la serigrafía. Hoy rotulamos de todo.",
-  "historia": "Seriart nació en Dénia en 2002 como taller de serigrafía textil. Con los años, los mismos clientes que nos pedían camisetas empezaron a pedirnos el rótulo de la tienda, el vinilo de la furgoneta o la lona para el próximo evento, y el taller creció para darles respuesta.\n\nHoy seguimos en Dénia, con un equipo especializado y colaboradores externos cuando el proyecto lo pide, trabajando para clientes de toda España. Lo que no ha cambiado es la forma de trabajar: un mismo taller que se encarga de todo, de principio a fin.",
+  "historiaTitulo": "Cómo empezamos",
+  "historia": "Seriart nació en Dénia en 2002 como taller de serigrafía textil. Con los años, los mismos clientes que nos pedían camisetas empezaron a pedirnos el rótulo de la tienda, el vinilo de la furgoneta o la lona para el próximo evento, y el taller creció para darles respuesta.\n\nHoy seguimos en Dénia, con un equipo especializado y colaboradores externos cuando el proyecto lo pide, y trabajamos para clientes de toda España.",
   "areas": [
     {
       "titulo": "Diseño y preparación",
@@ -11,7 +11,7 @@
     },
     {
       "titulo": "Producción en taller",
-      "texto": "Impresión, corte de vinilo, serigrafía y montaje, con control de calidad antes de que nada salga por la puerta.",
+      "texto": "Impresión, corte de vinilo, serigrafía y montaje, con control de calidad antes de entregar.",
       "imagen": "/assets/uploads/impresora-mimaki.jpg"
     },
     {

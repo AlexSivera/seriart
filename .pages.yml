@@ -148,7 +148,7 @@ content:
       - name: inicio
         label: Mostrar en la página de inicio
         type: boolean
-        description: Salen en la tira "Recién salido del taller", como máximo 8, en el orden de esta lista.
+        description: Salen en la tira "Trabajos recientes", como máximo 8, en el orden de esta lista.
       - name: dorsal
         label: Dorsal (solo competición)
         type: string
