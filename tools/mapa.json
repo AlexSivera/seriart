@@ -1,0 +1,67 @@
+{
+  "direccion": "Ronda de les Muralles, 20",
+  "lat": 38.84067,
+  "lon": 0.1021616,
+  "ancho": 1300,
+  "alto": 800,
+  "taller": {
+    "x": 33.85,
+    "y": 53.75
+  },
+  "calle": "M600 -287L597 -303L544 -365L535 -377L520 -376L505 -378L490 -378L451 -378L410 -376L391 -370L325 -322L238 -260L223 -249L125 -179L106 -165L86 -151L33 -113L20 -104L13 -91L10 -74L-3 -16L-8 14L-12 84",
+  "vista": "-440 -430 1300 800",
+  "lugares": [
+    {
+      "nombre": "Castillo",
+      "x": 69.45,
+      "y": 21.19,
+      "lado": "left"
+    },
+    {
+      "nombre": "Ayuntamiento",
+      "x": 58.98,
+      "y": 44.15,
+      "lado": "right",
+      "secundario": true
+    },
+    {
+      "nombre": "Mercadona",
+      "x": 40.04,
+      "y": 13.26,
+      "lado": "right"
+    },
+    {
+      "nombre": "Colegio Cervantes",
+      "x": 39.37,
+      "y": 86.59,
+      "lado": "right"
+    }
+  ],
+  "calles": [
+    {
+      "nombre": "Ronda de les Muralles",
+      "x": 53.65,
+      "y": 19.63,
+      "giro": -36,
+      "propia": true
+    },
+    {
+      "nombre": "Av. d’Alacant",
+      "x": 31.92,
+      "y": 88.63,
+      "giro": 23.1
+    },
+    {
+      "nombre": "Av. Miguel Hernández",
+      "x": 29.23,
+      "y": 24.94,
+      "giro": -37
+    },
+    {
+      "nombre": "C. Patricio Ferràndiz",
+      "x": 83.96,
+      "y": 73.25,
+      "giro": -34.8
+    }
+  ]
+}

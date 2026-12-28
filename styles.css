@@ -939,22 +939,69 @@ html:not(.js) .try { display: none; }
   .quote .form-card { grid-column: 2; grid-row: 1 / span 2; margin-top: clamp(28px, 4vw, 56px); }
 }
 
-.map-facade {
-  position: relative; overflow: hidden; min-height: 420px; display: grid; place-items: center; text-align: center;
-  background-color: #e4ecf1;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, .7) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(255, 255, 255, .7) 2px, transparent 2px),
-    linear-gradient(rgba(255, 255, 255, .35) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .35) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+/* The workshop on an illustrated map (drawn by tools/make-map.js) */
+.locate { position: relative; overflow: hidden; background: var(--royal); color: #fff; }
+.locate-copy { display: grid; justify-items: start; align-content: center; gap: 20px; padding: clamp(56px, 8vw, 104px) var(--gutter); }
+.locate-copy > p { color: rgba(255, 255, 255, .86); max-width: 34ch; }
+.locate address { font-style: normal; font-family: var(--display); font-weight: 600; font-size: clamp(1.7rem, 2.3vw, 2.1rem); line-height: 1.15; }
+.locate small { display: block; margin-top: 4px; font-family: var(--sans); font-weight: 400; font-size: 1rem; line-height: 1.4; color: rgba(255, 255, 255, .78); }
+.locate .locate-hours { font-weight: 600; color: #fff; }
+.locate-copy .btn { margin-top: 8px; }
+.locate-map { position: relative; overflow: hidden; background: #e6eef4; }
+/* The stage keeps the proportions of the drawing, so the labels never move off their
+   place; the frame crops it around the workshop (--px, --py) */
+.map-stage { position: absolute; aspect-ratio: 13 / 8; min-width: 100%; min-height: 100%; }
+.map-stage > img, .map-route { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-route path { fill: none; stroke: var(--brand); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; transition: stroke-dashoffset 1.5s var(--ease-io) .1s; }
+.map-street, .map-place, .map-pin { position: absolute; white-space: nowrap; }
+.map-street { transform: translate(-50%, -50%) rotate(var(--r)); padding: 1px 7px; border-radius: 4px; background: #fff; color: var(--ink-2); font-size: .82rem; font-weight: 500; line-height: 1.35; }
+.map-street.is-own { background: var(--brand-600); color: #fff; font-weight: 600; font-size: .95rem; }
+.map-place { display: flex; align-items: center; gap: 7px; transform: translate(-7px, -50%); color: var(--ink); font-weight: 600; font-size: .95rem; line-height: 1.2; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff, 0 0 6px #fff; }
+.map-place::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(13, 24, 34, .35); }
+.map-place.is-left { flex-direction: row-reverse; transform: translate(calc(-100% + 7px), -50%); }
+/* Our sign, planted on the exact building */
+.map-pin { width: 0; height: 0; }
+.map-pin::before { content: ""; position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; background: rgba(29, 55, 150, .2); border: 2px solid rgba(29, 55, 150, .55); transition: transform .5s var(--ease) 1.5s, opacity .3s 1.5s; }
+.map-sign { position: absolute; left: 0; bottom: 14px; margin-left: -46px; width: 92px; height: 88px; display: grid; place-items: center; background: var(--royal); border-radius: var(--r-sm); box-shadow: 0 12px 26px -8px rgba(13, 24, 34, .55); transform-origin: 50% calc(100% + 14px); transition: transform .6s var(--ease) 1.35s, opacity .25s 1.35s, background-color .2s; }
+.map-sign::after { content: ""; position: absolute; left: 50%; top: calc(100% - 1px); margin-left: -10px; border: 10px solid transparent; border-top: 14px solid var(--royal); border-bottom: 0; transition: border-color .2s; }
+.map-sign img { width: 60px; height: auto; }
+.map-here { position: absolute; left: 34px; bottom: 78px; padding: 6px 14px 8px; background: var(--sky); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.7rem; line-height: 1; transform: rotate(-6deg); transform-origin: 0 100%; box-shadow: 0 10px 20px -10px rgba(13, 24, 34, .6); transition: transform .5s var(--ease) 1.75s, opacity .2s 1.75s; }
+.map-pin:hover .map-sign { background: var(--royal-600); }
+.map-pin:hover .map-sign::after { border-top-color: var(--royal-600); }
+.map-pin:focus-visible { outline: none; }
+.map-pin:focus-visible .map-sign { outline: 3px solid var(--ink); outline-offset: 3px; }
+.map-stage.is-waiting .map-route path { stroke-dashoffset: 1; }
+.map-stage.is-waiting .map-sign { opacity: 0; transform: translateY(-26px); }
+.map-stage.is-waiting .map-pin::before { opacity: 0; transform: scale(.3); }
+.map-stage.is-waiting .map-here { opacity: 0; transform: rotate(8deg) scale(.7); }
+.map-credit { position: absolute; right: 10px; top: 10px; padding: 3px 8px; background: rgba(255, 255, 255, .9); border-radius: 4px; color: var(--ink-2); font-size: .78rem; }
+.map-credit:hover { text-decoration: underline; }
+@media (min-width: 960px) {
+  .locate { display: grid; grid-template-columns: 38fr 62fr; min-height: clamp(520px, 44vw, 720px); }
+  .locate.no-map { grid-template-columns: 1fr; min-height: 0; }
+  .locate-copy { padding-left: max(var(--gutter), calc((100% / .38 - var(--maxw)) / 2 + var(--gutter))); }
+  .no-map .locate-copy { padding-left: max(var(--gutter), calc((100% - var(--maxw)) / 2 + var(--gutter))); }
+  .locate-map { clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%); }
+  .map-stage { right: 0; top: 50%; transform: translateY(-50%); }
 }
-.map-facade-inner { padding: 32px; display: grid; justify-items: center; gap: 14px; }
-.map-pin { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-600); color: #fff; box-shadow: 0 10px 30px rgba(26, 121, 184, .35); }
-.map-facade-inner > p:not(.map-note) { font-size: 1.15rem; }
-.map-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.map-note { font-size: .88rem; color: var(--ink-3); }
-.map-facade iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (min-width: 2100px) { .locate { min-height: 36vw; } }
+@media (min-width: 960px) and (max-width: 1279px) { .map-stage { right: auto; left: 28%; transform: translate(calc(var(--px) * -1), -50%); } }
+@media (max-width: 959px) {
+  .locate { display: flex; flex-direction: column-reverse; }
+  .locate-map { height: clamp(340px, 112vw, 560px); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9vw), 0 100%); }
+  .locate-copy { padding-block: 32px 64px; }
+  .map-stage { left: 0; top: 0; }
+}
+@media (max-width: 639px) {
+  .map-stage { left: 26%; transform: translateX(calc(var(--px) * -1)); }
+  .map-place.is-minor { display: none; }
+  .map-street { font-size: .76rem; }
+  .map-street.is-own { font-size: .82rem; }
+  .map-sign { margin-left: -38px; width: 76px; height: 73px; }
+  .map-sign img { width: 50px; }
+  .map-here { left: 28px; bottom: 66px; padding: 5px 11px 6px; font-size: 1.35rem; }
+}
+@media (max-width: 359px) { .map-street.is-own { display: none; } }
 
 /* 16. Status pages, prose ------------------------------------------------------ */
 .status-page { min-height: 72svh; display: grid; align-items: center; text-align: center; padding: calc(var(--header-h) + 64px) 0 96px; background: var(--bg-alt); }
@@ -1078,7 +1125,7 @@ body.lb-open { overflow: hidden; }
 }
 
 @media print {
-  .site-header, .wa-float, .cta-bar, .mnav, .lightbox, .closing-actions, .try, .map-facade { display: none !important; }
+  .site-header, .wa-float, .cta-bar, .mnav, .lightbox, .closing-actions, .try, .locate-map { display: none !important; }
   .hero { min-height: 0; color: var(--ink); background: none; }
   .hero-media { display: none; }
 }

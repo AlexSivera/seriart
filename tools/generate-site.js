@@ -6,6 +6,7 @@
 const fs = require("fs");
 const path = require("path");
 const { load } = require("./content.js");
+const MAPA = require("./mapa.json");
 
 const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "_site");
@@ -260,6 +261,7 @@ function schemaBlock(opts) {
       "postalCode": BRAND.postalCode,
       "addressCountry": "ES"
     },
+    ...(MAPA.direccion === BRAND.street ? { "geo": { "@type": "GeoCoordinates", "latitude": MAPA.lat, "longitude": MAPA.lon } } : {}),
     "areaServed": "ES",
     "foundingDate": String(BRAND.founded),
     "openingHoursSpecification": [{

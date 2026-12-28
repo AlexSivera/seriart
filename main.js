@@ -480,20 +480,17 @@
     }
   }
 
-  /* Google Maps only loads after an explicit click (no third-party cookies before) */
+  /* Contact map: when it comes into view, our street is drawn and the sign drops in */
   function initMap() {
-    var wrap = $("[data-map]");
-    if (!wrap) return;
-    var btn = $("[data-map-load]", wrap);
-    btn.addEventListener("click", function () {
-      var iframe = document.createElement("iframe");
-      iframe.src = wrap.getAttribute("data-map-src");
-      iframe.title = "Ubicación del taller de Seriart en Dénia";
-      iframe.loading = "lazy";
-      iframe.referrerPolicy = "no-referrer-when-downgrade";
-      wrap.appendChild(iframe);
-      $(".map-facade-inner", wrap).hidden = true;
-    });
+    var stage = $(".reveal-map");
+    if (!stage || !("IntersectionObserver" in window)) return;
+    stage.classList.add("is-waiting");
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      stage.classList.remove("is-waiting");
+    }, { threshold: 0.35 });
+    io.observe(stage.parentNode);
   }
 
   /* ---------------------------------------------------------------------

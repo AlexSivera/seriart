@@ -14,6 +14,12 @@ No se han usado a propósito:
 - Las placas y trofeos con nombres de personas.
 - Fotos repetidas o con la cara de alguien.
 
+## Mapa ilustrado de Contacto
+
+`assets/img/mapa-taller.svg` se dibuja con `tools/make-map.js` a partir de datos de OpenStreetMap
+(© colaboradores de OpenStreetMap, licencia ODbL). La atribución se ve sobre el mapa y tiene que quedarse.
+La posición del taller es la del portal 20 de la Ronda de les Muralles en esos datos.
+
 ## Fotos que mejorarían la web
 
 - El equipo trabajando en el taller (la página Nosotros no tiene ninguna foto de personas).

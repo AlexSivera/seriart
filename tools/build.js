@@ -5,6 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const G = require("./generate-site.js");
+const MAPA = require("./mapa.json");
 const { esc, rel, write, waHref, pic, imgLargest, svgIcon, WHATSAPP_SVG, page, pageHero, sectionHead, arrowLink,
   introBlock, pointsRow, priceBlock, galleryBlock, processBlock, processSteps, faqBlock, relatedBlock, contactCta, breadcrumb,
   HERO_SIZES, BRAND, CATEGORIES, CONTENT, ROOT, OUT, ratio, focus, justified, photoRows, workCard, jobLinks } = G;
@@ -18,7 +19,7 @@ const ALL_SUBSERVICES = CONTENT.services;
 const svc = (slug) => ALL_SUBSERVICES.find((s) => s.slug === slug) || {};
 const subHref = (s) => s.cat.slug + "/" + s.slug + ".html";
 /* Sections backed by editable lists are left out when the list is empty */
-const when = (cond, html) => (cond ? html : "");
+const when = (cond, html) => (cond ? (typeof html === "function" ? html() : html) : "");
 
 /* ===========================================================================
    Forms — Web3Forms (static-friendly). Without an access key main.js falls
@@ -499,7 +500,12 @@ function tryBlock(compare) {
 (function buildContacto() {
   const crumbs = [{ label: "Inicio", href: "index.html" }, { label: "Contacto" }];
   const mapsLink = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(BRAND.address);
-  const mapEmbed = "https://www.google.com/maps?q=" + encodeURIComponent(BRAND.address) + "&output=embed";
+  const routeLink = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(BRAND.address);
+  /* Illustrated map (tools/make-map.js). It is drawn for one address: if the
+     workshop moves, the page shows only the address until it is drawn again. */
+  const mapa = MAPA.direccion === BRAND.street ? MAPA : null;
+  if (!mapa) console.warn("Aviso: el mapa de Contacto es de «" + MAPA.direccion + "» y la dirección ahora es «" + BRAND.street + "». No se muestra hasta redibujarlo (tools/make-map.js).");
+  const at = (p) => "left:" + p.x + "%;top:" + p.y + "%";
   const body = [
     pageHero(0, {
       crumbs, title: "Hablemos",
@@ -532,21 +538,27 @@ function tryBlock(compare) {
       </div>
     </div>
   </section>`,
-    `  <section class="section section-alt">
-    <div class="container">
-      ${sectionHead({ title: "El taller, en Dénia" })}
-      <div class="map-facade" data-map data-map-src="${esc(mapEmbed)}">
-        <div class="map-facade-inner">
-          <span class="map-pin">${svgIcon("pin", 28)}</span>
-          <p><strong>${esc(BRAND.street)}</strong><br>${esc(BRAND.postalCode)} ${esc(BRAND.city)} (${esc(BRAND.province)})</p>
-          <div class="map-actions">
-            <button class="btn btn-primary" type="button" data-map-load>Ver mapa aquí</button>
-            <a class="btn btn-outline" href="${mapsLink}" target="_blank" rel="noopener">Abrir en Google Maps</a>
-          </div>
-          <p class="map-note">Al cargar el mapa, Google puede instalar cookies propias.</p>
-        </div>
-      </div>
+    `  <section class="locate${mapa ? "" : " no-map"}">
+    <div class="locate-copy">
+      <h2>El taller, en Dénia</h2>
+      ${when(mapa, "<p>Nuestra calle es la que bordea el castillo. Nosotros estamos en el número 20.</p>")}
+      <address>${esc(BRAND.street)}<small>${esc(BRAND.postalCode)} ${esc(BRAND.city)} (${esc(BRAND.province)})</small></address>
+      <p class="locate-hours">${esc(BRAND.hours)}${BRAND.hoursNote ? `<small>${esc(BRAND.hoursNote)}</small>` : ""}</p>
+      <a class="btn btn-white btn-lg" href="${routeLink}" target="_blank" rel="noopener">Cómo llegar</a>
     </div>
+    ${when(mapa, () => `<div class="locate-map">
+      <div class="map-stage reveal-map" style="--px:${mapa.taller.x}%;--py:${mapa.taller.y}%">
+        <img src="assets/img/mapa-taller.svg" alt="Mapa del centro de Dénia: el taller está en la Ronda de les Muralles, cerca del castillo, el ayuntamiento y el colegio Cervantes" width="${mapa.ancho}" height="${mapa.alto}" loading="lazy" decoding="async">
+        <svg class="map-route" viewBox="${mapa.vista}" aria-hidden="true"><path pathLength="1" d="${mapa.calle}"/></svg>
+        ${mapa.calles.map((c) => `<span class="map-street${c.propia ? " is-own" : ""}" style="${at(c)};--r:${c.giro}deg" aria-hidden="true">${esc(c.nombre)}</span>`).join("\n        ")}
+        ${mapa.lugares.map((l) => `<span class="map-place${l.lado === "left" ? " is-left" : ""}${l.secundario ? " is-minor" : ""}" style="${at(l)}" aria-hidden="true">${esc(l.nombre)}</span>`).join("\n        ")}
+        <a class="map-pin" style="${at(mapa.taller)}" href="${mapsLink}" target="_blank" rel="noopener" aria-label="¡Aquí! Abrir el taller de Seriart en Google Maps">
+          <span class="map-sign"><img src="assets/img/logo-white.png" alt="" width="60" height="55" loading="lazy"></span>
+          <span class="map-here" aria-hidden="true">¡Aquí!</span>
+        </a>
+      </div>
+      <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a>
+    </div>`)}
   </section>`
   ].join("\n");
 
@@ -693,7 +705,7 @@ function tryBlock(compare) {
       <h2 id="cookies">Política de cookies</h2>
       <p>Esta web no utiliza cookies propias de análisis ni de publicidad, por eso no te mostramos ningún aviso de cookies al entrar.</p>
       <ul>
-        <li><strong>Mapa de Google:</strong> en la página de contacto el mapa solo se carga si pulsas «Ver mapa aquí». En ese momento Google puede instalar sus propias cookies, sujetas a su política de privacidad.</li>
+        <li><strong>Mapa de la página de contacto:</strong> es una ilustración propia hecha con datos de OpenStreetMap. No carga nada de Google ni instala cookies.</li>
         <li><strong>WhatsApp y enlaces externos:</strong> al abrir WhatsApp, Google Maps u otros sitios externos se aplican las políticas de esos servicios.</li>
       </ul>
 
@@ -732,7 +744,7 @@ function tryBlock(compare) {
     fs.cpSync(src, path.join(OUT, to || from), { recursive: true });
   };
   ["styles.css", "main.js", ".htaccess", "CNAME", "assets/fonts", BRAND.heroVideo.src || "assets/none",
-    "assets/img/favicon.svg", "assets/img/logo-trim.png", "assets/img/logo-white.png"].forEach((f) => copy(f));
+    "assets/img/favicon.svg", "assets/img/logo-trim.png", "assets/img/logo-white.png", "assets/img/mapa-taller.svg"].forEach((f) => copy(f));
   /* Optimised WebP versions, only of the photos that some page shows */
   G.usedOpt.forEach((m) => {
     m.widths.forEach((w) => copy(path.join(".cache", "img", m.base + "-" + w + ".webp"), "assets/opt/" + m.base + "-" + w + ".webp"));

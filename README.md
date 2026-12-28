@@ -40,6 +40,11 @@ Algunas piezas de la portada salen solas del contenido del panel:
   Si el dorsal solo tiene seises y nueves, gira al pasar el ratón.
 - **Pruébalo con tu nombre** usa la foto de «antes» del comparador para la opción «En el coche».
 
+El **mapa de Contacto** es un dibujo propio (`assets/img/mapa-taller.svg`) hecho con datos de
+OpenStreetMap: no carga nada de Google ni pone cookies. Está dibujado para la dirección actual.
+Si el taller se muda y se cambia en el panel, el mapa desaparece solo hasta redibujarlo; las
+instrucciones están al principio de `tools/make-map.js`. La atribución a OpenStreetMap es obligatoria.
+
 ## Trabajar en local
 
 ```bash
