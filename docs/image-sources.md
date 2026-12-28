@@ -51,7 +51,7 @@ La posición del taller es la del portal 20 de la Ronda de les Muralles en esos 
 | canita-brava.jpg | Rótulo de Cañita Brava | servicios/rotulos-negocios, trabajos |
 | casco-66-detras.jpg | Parte trasera | trabajos |
 | casco-66-visera.jpg | Franjas | servicios/cascos-motos, trabajos |
-| casco-66.jpg | Casco con el 66 | servicios/cascos-motos, trabajos |
+| casco-66.jpg | Casco 66, que del revés es 99 | servicios/cascos-motos, trabajos |
 | casco-99.jpg | El otro lado | servicios/cascos-motos, trabajos |
 | casco-lezcano-detras.jpg | Parte trasera | trabajos |
 | casco-lezcano-frontal.jpg | Lateral con la bandera | trabajos |

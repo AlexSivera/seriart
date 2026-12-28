@@ -35,7 +35,7 @@ sin esquinas redondeadas; solo se redondean botones y campos.
 Algunas piezas de la portada salen solas del contenido del panel:
 
 - **¿Qué quieres rotular?** usa la foto principal de cada servicio.
-- **Trabajos recientes**: trabajos marcados «Mostrar en inicio».
+- **Recién salido del taller**: trabajos marcados «Mostrar en inicio».
 - **Los números de carreras**: los 4 primeros trabajos de Competición con dorsal.
   Si el dorsal solo tiene seises y nueves, gira al pasar el ratón.
 

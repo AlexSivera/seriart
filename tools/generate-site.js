@@ -348,7 +348,7 @@ function headerNav(depth, current, overHero) {
         ${megaCols}
         <a class="mega-promo" href="${L("servicios.html")}">
           ${pic(depth, CONTENT.about.homeImg || CONTENT.categories[0].heroImg, "", { sizes: "320px" })}
-          <span class="mega-promo-body"><strong>Todos los servicios</strong><span>Rotulación, serigrafía y gran formato.</span></span>
+          <span class="mega-promo-body"><strong>Todos los servicios</strong><span>De un llavero a la furgoneta entera.</span></span>
         </a>
       </div>
     </div>
@@ -597,7 +597,7 @@ function processBlock(depth, opts) {
   opts = opts || {};
   return `  <section class="section${opts.alt ? " section-alt" : ""}">
     <div class="container">
-      ${sectionHead({ title: "Cómo funciona" })}
+      ${sectionHead({ title: "Tres pasos y colocado" })}
       ${processSteps()}
     </div>
   </section>`;
@@ -644,8 +644,8 @@ function contactCta(depth, opts) {
   return `  <section class="closing${hasPhoto ? " has-photo" : ""}" data-closing>
     <div class="container">
       <div class="closing-copy reveal">
-        <h2>${esc(opts.title || "¿Te hacemos un presupuesto?")}</h2>
-        <p>${esc(opts.text || "Mándanos una foto de lo que quieres rotular o estampar y te preparamos un presupuesto sin compromiso.")}</p>
+        <h2>${esc(opts.title || "¿Empezamos con una foto?")}</h2>
+        <p>${esc(opts.text || "Mándanos la furgoneta, la fachada o la camiseta que tienes en la cabeza y te preparamos un presupuesto sin compromiso.")}</p>
         <div class="closing-actions">
           <a class="btn btn-white btn-lg" href="${waHref()}" target="_blank" rel="noopener">${WHATSAPP_SVG} WhatsApp</a>
           <a class="btn btn-ghost btn-lg" href="${rel(depth, "presupuesto.html")}${q}">Pedir presupuesto</a>

@@ -2,7 +2,7 @@
   "cliente": "Villa Emilia",
   "tipo": "Hotel boutique",
   "titulo": "Rotulación del hotel Villa Emilia",
-  "entradilla": "Hicimos los carteles de la carretera, los números de las habitaciones, los vinilos de los cristales y la decoración de los aseos exteriores.",
+  "entradilla": "Los carteles de la carretera, los números de las habitaciones, los cristales y hasta los aseos del exterior. Todo con la misma letra y el mismo dorado.",
   "foto": "/assets/uploads/villa-emilia-bodega.jpg",
   "pieFoto": "La señal de la bodega, ya en la pared",
   "portada": [
@@ -25,8 +25,8 @@
   ],
   "bloques": [
     {
-      "titulo": "En el taller",
-      "texto": "Letras, números y aros en relieve, recién pintados de dorado.",
+      "titulo": "Primero, en el taller",
+      "texto": "Letras, números y aros en relieve, repartidos por las mesas y pintados de dorado antes de salir hacia el hotel.",
       "fotos": [
         {
           "imagen": "/assets/uploads/villa-emilia-taller-letras.jpg",
@@ -34,7 +34,7 @@
         },
         {
           "imagen": "/assets/uploads/villa-emilia-taller.jpg",
-          "pie": "Las letras en la mesa del taller"
+          "pie": "La mesa, llena de una punta a otra"
         },
         {
           "imagen": "/assets/uploads/villa-emilia-taller-aro.jpg",
@@ -43,8 +43,8 @@
       ]
     },
     {
-      "titulo": "Interior del hotel",
-      "texto": "Señales de la bodega, el restaurante, los pasillos y las habitaciones.",
+      "titulo": "Después, en cada pared",
+      "texto": "El huésped encuentra la bodega, el restaurante o su habitación sin tener que preguntar.",
       "fotos": [
         {
           "imagen": "/assets/uploads/villa-emilia-restaurante.jpg",
@@ -73,8 +73,8 @@
       ]
     },
     {
-      "titulo": "Vinilos para los cristales",
-      "texto": "Estampado de celosía para puertas y ventanas. Da intimidad y deja pasar la luz.",
+      "titulo": "Los cristales",
+      "texto": "El estampado de celosía sale de nuestra impresora y acaba en puertas y ventanas: da intimidad y deja pasar la luz.",
       "fotos": [
         {
           "imagen": "/assets/uploads/impresora-mimaki.jpg",
@@ -95,8 +95,8 @@
       ]
     },
     {
-      "titulo": "Exterior",
-      "texto": "Un contenedor convertido en aseos, los carteles de la entrada y las vallas de la carretera.",
+      "titulo": "Y de puertas afuera",
+      "texto": "Un contenedor convertido en aseos, los carteles de la entrada y las vallas que guían desde la carretera.",
       "fotos": [
         {
           "imagen": "/assets/uploads/villa-emilia-contenedor.jpg",
