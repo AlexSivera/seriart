@@ -4,6 +4,7 @@
   "entradilla": "Objetos y textil personalizados para ferias, eventos, campañas de comunicación y regalo de empresa.",
   "foto": "/assets/uploads/gorras-seriart.jpg",
   "pieFoto": "Gorras con el logotipo de Seriart",
+  "subtitulo": "Algo que la gente se queda",
   "texto": "El merchandising bien hecho es publicidad que la gente se queda con gusto. Personalizamos bolsas de tela, textil, y otros soportes con tu marca para que sean algo más que un objeto de usar y tirar.\n\nTe ayudamos a elegir soportes que encajen con el presupuesto y el objetivo del proyecto, ya sea una feria puntual, el regalo de fin de año o una campaña de comunicación más amplia.",
   "tipos": [
     {
@@ -21,6 +22,24 @@
     {
       "titulo": "Material para ferias",
       "texto": "Merchandising a juego con la imagen del stand."
+    }
+  ],
+  "precio": [
+    {
+      "titulo": "El objeto",
+      "texto": "Bolsa, gorra, llavero: el soporte marca buena parte del precio."
+    },
+    {
+      "titulo": "La cantidad",
+      "texto": "Cuantas más piezas iguales, menos cuesta cada una."
+    },
+    {
+      "titulo": "Los colores del diseño",
+      "texto": "Uno o varios: cambia la técnica que conviene."
+    },
+    {
+      "titulo": "La fecha",
+      "texto": "Dinos cuándo es la feria o el evento y lo tenemos en cuenta."
     }
   ],
   "galeria": [
@@ -60,7 +79,7 @@
     }
   ],
   "seo": {
-    "titulo": "Merchandising publicitario en Denia | Regalos de empresa — Seriart",
-    "descripcion": "Merchandising y regalos publicitarios personalizados en Denia, Alicante: bolsas, textil, tazas y objetos de empresa para eventos y campañas."
+    "titulo": "Merchandising publicitario en Dénia | Regalos de empresa — Seriart",
+    "descripcion": "Merchandising y regalos publicitarios personalizados en Dénia, Alicante: bolsas, textil, tazas y objetos de empresa para eventos y campañas."
   }
 }

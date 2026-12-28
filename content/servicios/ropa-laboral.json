@@ -4,6 +4,7 @@
   "entradilla": "Uniformes y prendas de trabajo con el logotipo de tu empresa, pensados para durar tantas jornadas como haga falta.",
   "foto": "/assets/uploads/chaqueta-garcia-pellicer.jpg",
   "pieFoto": "Chaqueta de García Pellicer",
+  "subtitulo": "Que se sepa con quién hablan",
   "texto": "Una plantilla con la imagen de empresa bien puesta transmite algo que ningún cartel consigue: profesionalidad de un vistazo. Personalizamos polos, camisas, chaquetas, chalecos y ropa técnica con tu logotipo, en la posición y el tamaño que mejor encaje con cada prenda.\n\nTrabajamos tanto con prendas que nos facilita el cliente como con proveedores de ropa laboral, para que un mismo pedido incluya la prenda y la personalización sin que tengas que gestionar dos proveedores distintos.",
   "tipos": [
     {
@@ -21,6 +22,24 @@
     {
       "titulo": "Equipos de mantenimiento y obra",
       "texto": "Prendas resistentes con logotipo de alta durabilidad."
+    }
+  ],
+  "precio": [
+    {
+      "titulo": "Cuántas prendas y de qué tipo",
+      "texto": "No es igual marcar polos que chaquetas técnicas."
+    },
+    {
+      "titulo": "Dónde va el logotipo",
+      "texto": "Pecho, espalda o los dos."
+    },
+    {
+      "titulo": "Los colores del logotipo",
+      "texto": "Uno o varios: cambia la técnica que conviene."
+    },
+    {
+      "titulo": "Quién pone la prenda",
+      "texto": "Puedes traerla tú o la incluimos en el pedido."
     }
   ],
   "galeria": [
@@ -56,7 +75,7 @@
     }
   ],
   "seo": {
-    "titulo": "Ropa laboral personalizada en Denia | Uniformes con logo — Seriart",
-    "descripcion": "Personalizamos ropa laboral y uniformes de empresa con serigrafía o bordado en Denia. Imagen homogénea para tu equipo, en toda España."
+    "titulo": "Ropa laboral personalizada en Dénia | Uniformes con logo — Seriart",
+    "descripcion": "Personalizamos ropa laboral y uniformes de empresa con serigrafía o bordado en Dénia. Imagen homogénea para tu equipo, en toda España."
   }
 }

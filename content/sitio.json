@@ -10,11 +10,30 @@
   },
   "horario": "Lunes a viernes, 8:00–14:00",
   "horarioNota": "Tardes con cita previa",
+  "redes": {
+    "instagram": "https://www.instagram.com/seriart_denia/",
+    "facebook": "https://www.facebook.com/SeriartDenia"
+  },
   "portada": {
     "video": "",
     "imagen": "/assets/uploads/furgoneta-seriart.jpg",
     "textoVideo": "Nuestra furgoneta: también nos rotulamos a nosotros mismos"
   },
+  "clientes": [
+    "Villa Emilia",
+    "Cañita Brava",
+    "Seyma",
+    "Restaurante Mena",
+    "Giuseppe al Porto",
+    "Aula Campus",
+    "Escuela infantil Bambi",
+    "Punta Benimaquia",
+    "García Pellicer",
+    "CSR Rallysport",
+    "Life Concept",
+    "Ibrolux",
+    "Los Arcos"
+  ],
   "tecnicas": [
     "Serigrafía",
     "Tampografía",

@@ -85,6 +85,27 @@ components:
     type: string
     label: Qué se ve en la foto principal
     description: Una frase corta que sale debajo de la foto.
+  subtitulo:
+    type: string
+    label: Título del texto principal
+    description: Una frase corta y con gracia, por ejemplo "Letras que hacen sombra".
+  precio:
+    type: object
+    label: De qué depende el precio
+    description: Lo que el cliente nos tiene que contar para darle precio. Sin cifras, solo qué lo hace subir o bajar.
+    list:
+      max: 6
+      collapsible:
+        collapsed: true
+        summary: "{titulo}"
+    fields:
+      - name: titulo
+        label: Qué influye
+        type: string
+        required: true
+      - name: texto
+        label: Explicación corta
+        type: string
   texto:
     type: text
     label: Texto principal
@@ -123,10 +144,16 @@ content:
             - { name: escaparates, label: "Escaparates y vinilos" }
             - { name: serigrafia, label: "Serigrafía, ropa laboral y merchandising" }
             - { name: gran-formato, label: "Gran formato (lonas, banners, carteles)" }
+            - { name: competicion, label: "Competición (coches, cascos y motos de carreras)" }
       - name: inicio
         label: Mostrar en la página de inicio
         type: boolean
-        description: En el inicio salen como máximo 6 trabajos, en el orden de esta lista.
+        description: Salen en la tira "Recién salido del taller", como máximo 8, en el orden de esta lista.
+      - name: dorsal
+        label: Dorsal (solo competición)
+        type: string
+        description: El número del coche, el casco o la moto. Si lo pones, sale en grande en la sección Competición del inicio (los 4 primeros).
+        options: { maxlength: 3 }
       - name: fotos
         label: Más fotos del mismo trabajo
         type: object
@@ -246,8 +273,10 @@ content:
             options: { maxlength: 220 }
           - { name: foto, component: foto }
           - { name: pieFoto, component: pieFoto }
+          - { name: subtitulo, component: subtitulo }
           - { name: texto, component: texto }
           - { name: tipos, component: tipos }
+          - { name: precio, component: precio }
           - { name: galeria, component: galeria }
           - name: preguntas
             label: Preguntas frecuentes
@@ -292,10 +321,11 @@ content:
             options: { maxlength: 220 }
           - { name: foto, component: foto }
           - { name: pieFoto, component: pieFoto }
+          - { name: subtitulo, component: subtitulo }
           - { name: texto, component: texto }
           - { name: tipos, component: tipos }
           - name: ventajas
-            label: Ventajas ("Por qué Seriart")
+            label: Puntos fuertes
             type: object
             list:
               max: 4
@@ -303,18 +333,6 @@ content:
                 collapsed: true
                 summary: "{titulo}"
             fields:
-              - name: icono
-                label: Icono
-                type: select
-                options:
-                  values:
-                    - { name: shield, label: "Escudo (resistencia, calidad)" }
-                    - { name: layers, label: "Capas (producción, volumen)" }
-                    - { name: clock, label: "Reloj (plazos)" }
-                    - { name: ruler, label: "Regla (a medida)" }
-                    - { name: truck, label: "Furgoneta (instalación, envíos)" }
-                    - { name: spark, label: "Destello (experiencia)" }
-                    - { name: check, label: "Visto bueno" }
               - name: titulo
                 label: Título
                 type: string
@@ -327,7 +345,7 @@ content:
 
   # ---------------------------------------------------------------- Nosotros
   - name: nosotros
-    label: Página "Nosotros"
+    label: Página "El taller"
     type: file
     path: content/nosotros.json
     format: json
@@ -341,7 +359,7 @@ content:
       - name: fotoInicio
         label: Foto del taller en la página de inicio
         type: image
-        description: Se usa en el bloque "El taller" de la página de inicio y en el menú de servicios.
+        description: Se usa en el bloque del taller de la página de inicio y en el menú de servicios. Mejor en vertical.
         options: { media: fotos }
       - name: historiaTitulo
         label: Título de la historia
@@ -373,7 +391,7 @@ content:
       - name: fotosTaller
         label: Fotos del taller
         type: image
-        description: Se muestran 4 en la galería "Nuestro espacio de trabajo".
+        description: La galería de la página "El taller". Mejor 4 o más.
         options:
           media: fotos
           multiple: { max: 8 }
@@ -414,6 +432,13 @@ content:
         label: Nota del horario
         type: string
         description: Por ejemplo "Tardes con cita previa". Puede quedar vacío.
+      - name: redes
+        label: Redes sociales
+        type: object
+        description: La dirección completa de cada perfil. Si dejas una vacía, no se muestra.
+        fields:
+          - { name: instagram, label: "Instagram", type: string }
+          - { name: facebook, label: "Facebook", type: string }
       - name: portada
         label: Portada de la página de inicio
         type: object
@@ -432,8 +457,13 @@ content:
           - name: textoVideo
             label: Texto junto a la foto o el vídeo
             type: string
+      - name: clientes
+        label: Clientes (inicio)
+        type: string
+        list: true
+        description: Nombres de clientes con trabajos publicados en la web. Salen en una línea en el inicio.
       - name: tecnicas
-        label: Técnicas (página Nosotros)
+        label: Técnicas (página El taller)
         type: string
         list: true
       - name: empresa

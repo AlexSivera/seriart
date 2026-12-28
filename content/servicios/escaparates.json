@@ -4,6 +4,7 @@
   "entradilla": "Comunicación directa sobre el cristal de tu comercio: horarios, campañas de temporada, ofertas o simplemente tu imagen de marca.",
   "foto": "/assets/uploads/giuseppe-escaparate.jpg",
   "pieFoto": "Escaparate de Giuseppe al Porto",
+  "subtitulo": "Que se lea desde la acera",
   "texto": "El escaparate es el espacio publicitario más visitado de cualquier comercio: lo ve todo el que pasa por la calle. Con vinilo de corte o impreso, comunicamos lo que necesites sin tapar el interior de la tienda más de lo necesario.\n\nPreparamos tanto piezas permanentes, como el nombre del comercio o el horario, como campañas puntuales de temporada o rebajas que se pueden retirar sin dejar marca en el cristal.",
   "tipos": [
     {
@@ -21,6 +22,24 @@
     {
       "titulo": "Vinilo microperforado",
       "texto": "Grandes superficies de cristal sin perder visibilidad interior."
+    }
+  ],
+  "precio": [
+    {
+      "titulo": "Los metros de cristal",
+      "texto": "Una foto del escaparate con el ancho aproximado sirve para empezar."
+    },
+    {
+      "titulo": "Vinilo de corte o impreso",
+      "texto": "Letras y horarios se cortan. Las fotos se imprimen."
+    },
+    {
+      "titulo": "Fijo o de temporada",
+      "texto": "Una campaña que se retira no lleva el mismo vinilo que tu nombre."
+    },
+    {
+      "titulo": "Si hay que retirar lo anterior",
+      "texto": "Quitar un vinilo antiguo también lleva su tiempo."
     }
   ],
   "galeria": [
@@ -60,7 +79,7 @@
     }
   ],
   "seo": {
-    "titulo": "Rotulación de escaparates en Denia | Vinilos para comercios — Seriart",
-    "descripcion": "Rotulación de escaparates y vinilos para comercios en Denia, Alicante: horarios, ofertas, temporada y comunicación de tienda."
+    "titulo": "Rotulación de escaparates en Dénia | Vinilos para comercios — Seriart",
+    "descripcion": "Rotulación de escaparates y vinilos para comercios en Dénia, Alicante: horarios, ofertas, temporada y comunicación de tienda."
   }
 }

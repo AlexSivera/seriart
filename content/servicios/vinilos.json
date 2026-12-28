@@ -4,6 +4,7 @@
   "entradilla": "Vinilo para paredes y superficies interiores: logotipos de recepción, frases corporativas o elementos decorativos a medida.",
   "foto": "/assets/uploads/villa-emilia-contenedor.jpg",
   "pieFoto": "Contenedor convertido en aseos, decorado con vinilo dorado",
+  "subtitulo": "Una pared que ya dice algo",
   "texto": "Un vinilo bien colocado en una pared puede sustituir a un cuadro, un mural o un rótulo de recepción, con un coste y un tiempo de instalación mucho menores. Lo usamos tanto en oficinas como en comercios y espacios de trabajo.\n\nTrabajamos a partir de tu logotipo o de un diseño que preparamos a medida, adaptado al tamaño y al color de la pared o superficie donde se va a instalar.",
   "tipos": [
     {
@@ -21,6 +22,24 @@
     {
       "titulo": "Señalética interior",
       "texto": "Identificación de salas y zonas dentro de un edificio."
+    }
+  ],
+  "precio": [
+    {
+      "titulo": "Las medidas",
+      "texto": "Ancho y alto de la pared, el cristal o el mueble."
+    },
+    {
+      "titulo": "La superficie",
+      "texto": "Lisa, con relieve o recién pintada: cambia el vinilo que conviene."
+    },
+    {
+      "titulo": "Corte o impresión",
+      "texto": "Un logotipo se corta. Un estampado o una foto se imprime."
+    },
+    {
+      "titulo": "El diseño",
+      "texto": "Si ya lo tienes, lo adaptamos. Si no, lo preparamos."
     }
   ],
   "galeria": [
@@ -56,11 +75,11 @@
     },
     {
       "pregunta": "¿Instaláis vosotros el vinilo?",
-      "respuesta": "Sí, nos desplazamos para instalar en Denia y alrededores, y coordinamos instalaciones en otras zonas cuando el proyecto lo requiere."
+      "respuesta": "Sí, nos desplazamos para instalar en Dénia y alrededores, y coordinamos instalaciones en otras zonas cuando el proyecto lo requiere."
     }
   ],
   "seo": {
-    "titulo": "Vinilos decorativos en Denia | Interiores de oficina y comercio — Seriart",
-    "descripcion": "Vinilos decorativos para interiores de oficinas, comercios y espacios de trabajo en Denia, Alicante. Diseño a medida."
+    "titulo": "Vinilos decorativos en Dénia | Interiores de oficina y comercio — Seriart",
+    "descripcion": "Vinilos decorativos para interiores de oficinas, comercios y espacios de trabajo en Dénia, Alicante. Diseño a medida."
   }
 }

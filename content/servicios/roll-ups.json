@@ -4,6 +4,7 @@
   "entradilla": "Expositores enrollables, ligeros y fáciles de transportar, listos para montar en cualquier feria, tienda o presentación.",
   "foto": "/assets/uploads/impresora-mimaki.jpg",
   "pieFoto": "Nuestra impresora de gran formato, en marcha",
+  "subtitulo": "Se monta en menos de un minuto",
   "texto": "El roll-up es el soporte más práctico para quien necesita comunicar en distintos sitios: cabe en su propia bolsa de transporte, se monta en menos de un minuto y se puede reutilizar tantas veces como haga falta.\n\nImprimimos la lona y montamos el mecanismo, listo para usar nada más recibirlo. También podemos preparar varias unidades con el mismo diseño para stands o puntos de venta múltiples.",
   "tipos": [
     {
@@ -21,6 +22,24 @@
     {
       "titulo": "Packs para varios puntos de venta",
       "texto": "Mismo diseño replicado en varias unidades."
+    }
+  ],
+  "precio": [
+    {
+      "titulo": "El tamaño",
+      "texto": "El ancho del expositor es lo primero que hay que decidir."
+    },
+    {
+      "titulo": "Una cara o dos",
+      "texto": "Si se va a ver por delante y por detrás."
+    },
+    {
+      "titulo": "Cuántas unidades",
+      "texto": "El mismo diseño repetido o uno distinto por punto."
+    },
+    {
+      "titulo": "El diseño",
+      "texto": "Si ya lo tienes, lo adaptamos al formato. Si no, lo preparamos."
     }
   ],
   "galeria": [],
@@ -43,7 +62,7 @@
     }
   ],
   "seo": {
-    "titulo": "Roll-ups en Denia | Expositores para ferias y eventos — Seriart",
-    "descripcion": "Impresión de roll-ups en Denia, Alicante. Expositores portátiles para ferias, puntos de venta y presentaciones, listos en su estuche."
+    "titulo": "Roll-ups en Dénia | Expositores para ferias y eventos — Seriart",
+    "descripcion": "Impresión de roll-ups en Dénia, Alicante. Expositores portátiles para ferias, puntos de venta y presentaciones, listos en su estuche."
   }
 }

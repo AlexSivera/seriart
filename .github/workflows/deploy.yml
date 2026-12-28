@@ -31,7 +31,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: .cache/img
-          key: img-${{ hashFiles('assets/uploads/**') }}
+          key: img-${{ hashFiles('assets/uploads/**', 'tools/optimize-images.js') }}
           restore-keys: img-
 
       - name: Optimizar fotos

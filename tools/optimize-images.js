@@ -2,7 +2,7 @@
    image encoder (canvas → WebP). Run with: node tools/optimize-images.js
 
    - Every .jpg/.jpeg/.png/.webp in assets/uploads/ (the Pages CMS media
-     folder) gets WebP versions at 640 / 1280 / 1920 px wide (never upscaled).
+     folder) gets WebP versions at 640 / 960 / 1280 / 1920 px wide (never upscaled).
    - Output goes to .cache/img/ with a manifest keyed by source path and a hash
      of the source, so only new or changed photos are processed. The build
      copies what it needs into _site/assets/opt/.
@@ -20,7 +20,7 @@ const SRC = path.join(ROOT, "assets", "uploads");
 const CACHE = path.join(ROOT, ".cache", "img");
 const MANIFEST = path.join(CACHE, "manifest.json");
 const IMG = path.join(ROOT, "assets", "img");
-const WIDTHS = [640, 1280, 1920];
+const WIDTHS = [640, 960, 1280, 1920]; // 960: phones with a sharp screen
 const OK_EXT = /\.(jpe?g|png|webp)$/i;
 const CHROME_PATHS = [
   process.env.CHROME_PATH,
@@ -157,6 +157,7 @@ true;`;
     const m = manifest[rel];
     if (!m) return true;
     if (m.hash !== hashFile(path.join(ROOT, rel))) return true;
+    if (WIDTHS.some((w) => w < m.w && m.widths.indexOf(w) === -1)) return true; // WIDTHS changed
     return !m.widths.every((w) => fs.existsSync(path.join(CACHE, m.base + "-" + w + ".webp")));
   });
 

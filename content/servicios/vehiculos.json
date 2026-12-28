@@ -1,9 +1,10 @@
 {
   "nombre": "Vehículos",
   "titulo": "Rotulación de vehículos",
-  "entradilla": "Convierte tu furgoneta, coche o flota en un anuncio que se mueve por toda la ciudad, con vinilo resistente y una instalación cuidada.",
-  "foto": "/assets/uploads/peugeot-106-trasera.jpg",
-  "pieFoto": "Peugeot 106 de competición, terminado",
+  "entradilla": "Tu furgoneta ya hace el recorrido. Que diga de quién es. Rotulamos furgonetas, coches, camiones y flotas, del logotipo en la puerta al vehículo entero.",
+  "foto": "/assets/uploads/furgoneta-seyma-perfil.jpg",
+  "pieFoto": "Furgoneta de Seyma",
+  "subtitulo": "Adaptado a cada curva de la carrocería",
   "texto": "Un vehículo rotulado trabaja para tu marca cada vez que sale a la calle. Diseñamos la composición gráfica adaptada a la carrocería de cada vehículo y usamos vinilo de calidad profesional, resistente al sol, la lluvia y el lavado habitual.\n\nPodemos rotular un vehículo puntual o coordinar la imagen de una flota completa, manteniendo el mismo diseño y los mismos materiales en todas las unidades para que la imagen de empresa sea homogénea.",
   "tipos": [
     {
@@ -23,6 +24,24 @@
       "texto": "Vinilo microperforado que no impide la visibilidad desde dentro."
     }
   ],
+  "precio": [
+    {
+      "titulo": "Cuánta superficie cubrimos",
+      "texto": "No es lo mismo un logotipo en las puertas que la furgoneta entera."
+    },
+    {
+      "titulo": "El modelo",
+      "texto": "Cada carrocería tiene sus medidas, sus curvas y sus molduras."
+    },
+    {
+      "titulo": "Vinilo de corte o impreso",
+      "texto": "Un texto a un color se corta. Una foto o un degradado se imprime."
+    },
+    {
+      "titulo": "El archivo del logotipo",
+      "texto": "Con un PDF o un AI vamos directos. Si solo tienes una foto, hay que redibujarlo."
+    }
+  ],
   "galeria": [
     {
       "imagen": "/assets/uploads/furgoneta-seriart.jpg",
@@ -30,35 +49,35 @@
     },
     {
       "imagen": "/assets/uploads/furgoneta-seyma-lateral.jpg",
-      "pie": "Lateral de la furgoneta de Seyma"
+      "pie": "Furgoneta de Seyma"
     },
     {
       "imagen": "/assets/uploads/furgoneta-seyma-trasera.jpg",
-      "pie": "Puertas traseras de la furgoneta de Seyma"
+      "pie": "Furgoneta de Seyma, trasera"
     },
     {
       "imagen": "/assets/uploads/camion-csr-cabina.jpg",
-      "pie": "Cabina del camión de CSR Rallysport"
+      "pie": "Camión de CSR Rallysport"
     },
     {
       "imagen": "/assets/uploads/camion-csr-lateral.jpg",
-      "pie": "Lateral del camión de CSR Rallysport"
-    },
-    {
-      "imagen": "/assets/uploads/prototipo-frontal.jpg",
-      "pie": "Prototipo de competición decorado en rojo y negro"
-    },
-    {
-      "imagen": "/assets/uploads/peugeot-106-capo.jpg",
-      "pie": "Capó y techo del Peugeot 106"
-    },
-    {
-      "imagen": "/assets/uploads/franjas-deportivo.jpg",
-      "pie": "Franjas de capó en gris y rojo"
+      "pie": "Camión de CSR Rallysport, lateral"
     },
     {
       "imagen": "/assets/uploads/furgoneta-seriart-trasera.jpg",
-      "pie": "Trasera de la furgoneta de Seriart"
+      "pie": "La furgoneta de Seriart, trasera"
+    },
+    {
+      "imagen": "/assets/uploads/peugeot-106-trasera.jpg",
+      "pie": "Peugeot 106 de competición"
+    },
+    {
+      "imagen": "/assets/uploads/franjas-deportivo.jpg",
+      "pie": "Franjas para un deportivo"
+    },
+    {
+      "imagen": "/assets/uploads/prototipo-frontal.jpg",
+      "pie": "Prototipo de competición"
     }
   ],
   "preguntas": [
@@ -80,7 +99,7 @@
     }
   ],
   "seo": {
-    "titulo": "Rotulación de vehículos en Denia | Vinilo para furgonetas y coches — Seriart",
-    "descripcion": "Rotulación de vehículos comerciales y particulares en Denia, Alicante. Vinilo integral o parcial, diseño incluido. Trabajamos con flotas de toda España."
+    "titulo": "Rotulación de vehículos en Dénia | Vinilo para furgonetas y coches — Seriart",
+    "descripcion": "Rotulación de vehículos comerciales y particulares en Dénia, Alicante. Vinilo integral o parcial, diseño incluido. Trabajamos con flotas de toda España."
   }
 }

@@ -4,6 +4,7 @@
   "entradilla": "Pegatinas para tu producto, tus instalaciones o tus avisos, en el tamaño y la cantidad que necesites.",
   "foto": "/assets/uploads/etiquetas-ibrolux.jpg",
   "pieFoto": "Adhesivos para Ibrolux",
+  "subtitulo": "La publicidad más pequeña que existe",
   "texto": "Una etiqueta es la publicidad más pequeña que existe y muchas veces la que más dura. Las imprimimos y cortamos a medida, desde la pegatina de un instalador hasta la etiqueta de una botella de aniversario.\n\nDinos dónde irán pegadas (interior, exterior, vidrio, metal) y te recomendamos el material.",
   "tipos": [
     {
@@ -21,6 +22,24 @@
     {
       "titulo": "Series y ediciones especiales",
       "texto": "Aniversarios, bodas y eventos."
+    }
+  ],
+  "precio": [
+    {
+      "titulo": "El tamaño y la cantidad",
+      "texto": "Lo primero que miramos para preparar el pliego."
+    },
+    {
+      "titulo": "Dónde irán pegadas",
+      "texto": "Vidrio, metal, interior, intemperie."
+    },
+    {
+      "titulo": "La forma del corte",
+      "texto": "Recta o siguiendo el contorno del dibujo."
+    },
+    {
+      "titulo": "Si cambian entre sí",
+      "texto": "Todas iguales o con textos y numeración distintos."
     }
   ],
   "galeria": [

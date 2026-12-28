@@ -6,8 +6,8 @@ const fs = require("fs");
 const path = require("path");
 const G = require("./generate-site.js");
 const { esc, rel, write, waHref, pic, imgLargest, svgIcon, WHATSAPP_SVG, page, pageHero, sectionHead, arrowLink,
-  introBlock, benefitsRow, galleryBlock, processBlock, faqBlock, relatedBlock, contactCta, BRAND, CATEGORIES,
-  CONTENT, ROOT, OUT, ratio, focus, justified, photoRows, workCard } = G;
+  introBlock, pointsRow, priceBlock, galleryBlock, processBlock, processSteps, faqBlock, relatedBlock, contactCta, breadcrumb,
+  HERO_SIZES, BRAND, CATEGORIES, CONTENT, ROOT, OUT, ratio, focus, justified, photoRows, workCard, jobLinks } = G;
 
 console.log("Building Seriart static site...\n");
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -36,9 +36,42 @@ function privacyCheck(depth, id) {
             <label for="${id}">He leído y acepto la <a href="${rel(depth, "legal.html")}#privacidad" target="_blank">política de privacidad</a>.</label>
           </div>`;
 }
+/* "¿Cómo te contestamos?" — main.js shows and requires only the field of the
+   chosen channel; without JavaScript both are visible. p = id prefix */
+function channelFields(p) {
+  const radio = (value, checked) => `<label class="radio"><input type="radio" name="Contactar por" value="${value}" data-channel="${value === "Email" ? "email" : "tel"}"${checked ? " checked" : ""}> ${value}</label>`;
+  return `<div class="channel" data-channels>
+              <div class="field" role="radiogroup" aria-labelledby="${p}-canal">
+                <span class="label" id="${p}-canal">¿Por dónde te contestamos?</span>
+                <div class="radio-row">${radio("WhatsApp", true)}${radio("Teléfono")}${radio("Email")}</div>
+              </div>
+              <div class="field" data-channel-field="tel"><label for="${p}-telefono">Tu teléfono</label><input id="${p}-telefono" name="Telefono" type="tel" inputmode="tel" autocomplete="tel"></div>
+              <div class="field" data-channel-field="email"><label for="${p}-email">Tu email</label><input id="${p}-email" name="email" type="email" autocomplete="email"></div>
+            </div>`;
+}
 function formStatus() {
   return `<div class="form-status" data-form-status role="status" aria-live="polite"></div>`;
 }
+
+/* WhatsApp message and button of each service: ask for the photo that helps most */
+const WA_ASK = {
+  vehiculos: ["Manda una foto de tu furgoneta", "Hola, quiero rotular un vehículo. Os mando una foto:"],
+  "rotulos-negocios": ["Manda una foto de tu fachada", "Hola, quiero un rótulo para mi negocio. Os mando una foto de la fachada:"],
+  "letras-corporeas": ["Manda una foto de tu fachada", "Hola, me interesan unas letras corpóreas. Os mando una foto de la fachada:"],
+  escaparates: ["Manda una foto del escaparate", "Hola, quiero rotular un escaparate. Os mando una foto:"],
+  vinilos: ["Manda una foto de la pared", "Hola, quiero un vinilo decorativo. Os mando una foto del sitio:"],
+  "cascos-motos": ["Manda una foto del casco o la moto", "Hola, quiero decorar un casco o una moto. Os mando una foto:"]
+};
+const waAsk = (slug, label) => ({
+  label: (WA_ASK[slug] || ["Preguntar por WhatsApp"])[0],
+  text: (WA_ASK[slug] || [0, "Hola, quería preguntar por: " + label.toLowerCase() + "."])[1]
+});
+/* Filter of the works page that matches each service */
+const WORKS_FILTER = {
+  vehiculos: "vehiculos", "rotulos-negocios": "fachadas", "letras-corporeas": "fachadas", senaletica: "fachadas",
+  escaparates: "escaparates", vinilos: "escaparates", "cascos-motos": "competicion"
+};
+const worksFilter = (slug, catSlug) => WORKS_FILTER[slug] || (catSlug === "rotulacion" ? "" : catSlug);
 
 /* ===========================================================================
    Subservice pages (depth 1)
@@ -53,22 +86,23 @@ ALL_SUBSERVICES.forEach(function (sub) {
   ];
   const siblings = ALL_SUBSERVICES.filter((s) => s.cat.slug === cat.slug && s.slug !== sub.slug)
     .map((s) => ({ label: s.label, href: subHref(s), img: s.heroImg }));
+  const wa = waAsk(sub.slug, sub.label);
   const body = [
     pageHero(1, {
-      crumbs, kicker: cat.label, title: esc(sub.title), lead: sub.lead, image: sub.heroImg, imageAlt: sub.heroAlt,
+      crumbs, title: esc(sub.title), lead: sub.lead, image: sub.heroImg, imageAlt: sub.heroAlt,
       cta: { href: rel(1, "presupuesto.html") + "?servicio=" + sub.slug, label: "Pedir presupuesto" },
-      secondary: { href: rel(1, "trabajos.html"), label: "Ver trabajos" }
+      secondary: { wa: wa.text, label: wa.label }
     }),
-    introBlock(1, { heading: "Cómo lo hacemos", paragraphs: sub.intro, types: sub.types, listTitle: "Tipos de trabajo" }),
-    when(cat.benefits.length, benefitsRow(1, cat.benefits)),
-    when(sub.gallery.length, galleryBlock(1, { heading: "Trabajos de " + sub.label.toLowerCase(), images: sub.gallery, group: sub.slug })),
+    introBlock(1, { heading: sub.introTitle || "Cómo lo hacemos", paragraphs: sub.intro, types: sub.types, listTitle: "Lo que hacemos" }),
+    when(sub.gallery.length, galleryBlock(1, { heading: "Hechos en el taller", images: sub.gallery, group: sub.slug, filter: worksFilter(sub.slug, cat.slug) })),
+    when(sub.priceFactors.length, priceBlock(1, { factors: sub.priceFactors, service: sub.slug, wa })),
     when(sub.faqs.length, faqBlock(1, sub.faqs)),
-    relatedBlock(1, "Otros servicios de " + cat.label.toLowerCase(), siblings),
-    contactCta(1, { title: "¿Hablamos de tu proyecto de " + sub.label.toLowerCase() + "?", service: sub.slug })
+    relatedBlock(1, "También hacemos", siblings),
+    contactCta(1, { service: sub.slug })
   ].join("\n");
   write(subHref(sub), page(1, {
     title: sub.metaTitle, description: sub.metaDescription, canonical: subHref(sub), current: "servicios",
-    ogImage: sub.heroImg, preload: sub.heroImg, preloadSizes: "(min-width: 960px) 46vw, 100vw"
+    ogImage: sub.heroImg, preload: sub.heroImg, preloadSizes: HERO_SIZES, crumbs, service: sub, faqs: sub.faqs
   }, body));
 });
 
@@ -79,75 +113,81 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
   const cat = CATEGORY_CONTENT[slug];
   const subs = ALL_SUBSERVICES.filter((s) => s.cat.slug === slug);
   const crumbs = [{ label: "Inicio", href: "index.html" }, { label: "Servicios", href: "servicios.html" }, { label: cat.label }];
-  const cards = subs.map((s) => `<a class="svc-card reveal" href="${rel(1, subHref(s))}">
-        <span class="svc-card-media">${pic(1, s.heroImg, "", { sizes: "(min-width: 960px) 30vw, (min-width: 640px) 45vw, 100vw", attrs: focus(s.heroImg) })}</span>
-        <span class="svc-card-body">
-          <h3>${esc(s.label)}</h3>
-          <span>${esc(s.lead)}</span>
-          <span class="link-arrow">Ver servicio ${svgIcon("arrow", 18)}</span>
-        </span>
+  const cards = subs.map((s) => `<a class="svc-card" href="${rel(1, subHref(s))}">
+        <span class="svc-card-media reveal-wipe">${pic(1, s.heroImg, "", { sizes: "(min-width: 960px) 32vw, 46vw", attrs: focus(s.heroImg) })}</span>
+        <h3>${esc(s.label)}&nbsp;${svgIcon("arrow", 20)}</h3>
+        <span class="svc-card-lead">${esc(s.introTitle || s.lead)}</span>
       </a>`).join("");
 
   const body = [
     pageHero(1, {
-      crumbs, kicker: "Servicios", title: esc(cat.title), lead: cat.lead, image: cat.heroImg, imageAlt: cat.heroAlt,
-      cta: { href: rel(1, "presupuesto.html") + "?servicio=" + slug, label: "Pedir presupuesto" }
+      crumbs, title: esc(cat.title), lead: cat.lead, image: cat.heroImg, imageAlt: cat.heroAlt,
+      cta: { href: rel(1, "presupuesto.html") + "?servicio=" + slug, label: "Pedir presupuesto" },
+      secondary: { wa: "Hola, quería preguntar por un trabajo de " + cat.label.toLowerCase() + ".", label: "WhatsApp" }
     }),
     `  <section class="section">
     <div class="container">
-      ${sectionHead({ kicker: cat.label, title: "Elige lo que necesitas" })}
+      ${sectionHead({ title: "Elige lo que necesitas" })}
       <div class="svc-grid">${cards}</div>
     </div>
   </section>`,
-    introBlock(1, { heading: "Un taller, todo el proceso", paragraphs: cat.intro, types: cat.types, kicker: "Cómo trabajamos", listTitle: "Lo que hacemos" }),
-    when(cat.benefits.length, benefitsRow(1, cat.benefits)),
-    when(cat.gallery.length, galleryBlock(1, { heading: "Algunos trabajos", images: cat.gallery, group: slug })),
-    processBlock(1, { alt: true }),
-    contactCta(1, { title: "Hablemos de tu proyecto de " + cat.label.toLowerCase(), service: slug })
+    `  <section class="section section-alt">
+    <div class="container cat-about">
+      <div class="reveal">
+        <h2>${esc(cat.introTitle || "Cómo trabajamos")}</h2>
+        ${cat.intro.map((p) => `<p>${esc(p)}</p>`).join("")}
+      </div>
+      ${when(cat.benefits.length, pointsRow(cat.benefits))}
+    </div>
+  </section>`,
+    when(cat.gallery.length, galleryBlock(1, { heading: "Hechos en el taller", images: cat.gallery, group: slug, filter: worksFilter(slug, slug) })),
+    processBlock(1),
+    contactCta(1, { service: slug })
   ].join("\n");
 
   write("servicios/" + slug + ".html", page(1, {
     title: cat.metaTitle, description: cat.metaDescription, canonical: "servicios/" + slug + ".html", current: "servicios",
-    ogImage: cat.heroImg, preload: cat.heroImg, preloadSizes: "(min-width: 960px) 46vw, 100vw"
+    ogImage: cat.heroImg, preload: cat.heroImg, preloadSizes: HERO_SIZES, crumbs, service: cat
   }, body));
 });
 
 /* ===========================================================================
-   /servicios.html (depth 0)
+   /servicios.html (depth 0) — an index: on desktop, pointing at a service shows
+   its photo in the frame beside the list (main.js, data-swap)
    =========================================================================== */
 (function buildServicios() {
   const crumbs = [{ label: "Inicio", href: "index.html" }, { label: "Servicios" }];
+  const swapSizes = "(min-width: 960px) 46vw, 100vw";
   const rows = CATEGORIES.map(function (nav, i) {
     const cat = CATEGORY_CONTENT[nav.slug];
-    const links = nav.items.map((it) => `<li><a href="${rel(0, it.href)}">${esc(it.label)} ${svgIcon("arrow", 16)}</a></li>`).join("");
-    return `<article class="cat-row${i % 2 ? " is-flipped" : ""}">
-        <a class="cat-row-media reveal-wipe" href="${rel(0, nav.overview)}" tabindex="-1" aria-hidden="true">${pic(0, cat.heroImg, "", { sizes: "(min-width: 960px) 50vw, 100vw" })}</a>
-        <div class="cat-row-body reveal">
-          <p class="kicker">0${i + 1}</p>
+    const subs = ALL_SUBSERVICES.filter((s) => s.cat.slug === nav.slug);
+    const links = subs.map((s) => `<li><a href="${rel(0, subHref(s))}" data-swap-to="${s.slug}">${esc(s.label)} ${svgIcon("arrow", 20)}</a></li>`).join("");
+    const extra = subs.map((s) => pic(0, s.heroImg, "", { sizes: swapSizes, attrs: `data-swap-img="${s.slug}" ${focus(s.heroImg)}` })).join("");
+    return `<section class="cat-row${i % 2 ? " is-flipped" : ""}" data-swap>
+        <a class="cat-row-media" href="${rel(0, nav.overview)}" tabindex="-1" aria-hidden="true">${pic(0, cat.heroImg, "", { eager: i === 0, sizes: swapSizes, cls: "is-base", attrs: focus(cat.heroImg) })}${extra}</a>
+        <div class="cat-row-body">
           <h2><a href="${rel(0, nav.overview)}">${esc(nav.label)}</a></h2>
           <p>${esc(cat.lead)}</p>
           <ul class="cat-links">${links}</ul>
-          ${arrowLink(rel(0, nav.overview), "Ver " + nav.label.toLowerCase())}
         </div>
-      </article>`;
+      </section>`;
   }).join("");
 
   const body = [
     pageHero(0, {
-      crumbs, kicker: "Servicios", title: "Rotulación, vinilo, serigrafía y gran formato",
-      lead: "Todo lo que tu marca necesita para verse, diseñado, fabricado e instalado desde nuestro taller de Dénia."
+      crumbs, title: "Todo lo que sale del taller",
+      lead: "Rotulación, vinilo, serigrafía y gran formato en Dénia. De un llavero a la furgoneta entera.", cta: false
     }),
-    `  <section class="section">
-    <div class="container cat-rows">${rows}</div>
-  </section>`,
-    processBlock(0, { alt: true }),
-    contactCta(0, { title: "¿No sabes exactamente qué necesitas?", text: "Cuéntanos la idea tal cual la tienes en la cabeza y te orientamos sobre materiales, tamaños y presupuesto." })
+    `  <div class="cat-rows">${rows}</div>`,
+    processBlock(0),
+    contactCta(0, { title: "¿No sabes cómo se llama lo que buscas?", text: "Cuéntanos la idea tal cual la tienes en la cabeza, o mándanos una foto, y te orientamos sobre materiales, tamaños y presupuesto." })
   ].join("\n");
 
   write("servicios.html", page(0, {
     title: "Servicios | Rotulación, vinilo, serigrafía y gran formato en Dénia — Seriart",
     description: "Rotulación de vehículos y negocios, vinilo, serigrafía textil, ropa laboral e impresión de gran formato en Dénia, Alicante. Un solo taller para todo tu proyecto.",
-    canonical: "servicios.html", current: "servicios", ogImage: CATEGORY_CONTENT.rotulacion.heroImg
+    canonical: "servicios.html", current: "servicios", ogImage: CATEGORY_CONTENT.rotulacion.heroImg, crumbs,
+    preload: CATEGORY_CONTENT.rotulacion.heroImg, preloadSizes: swapSizes
   }, body));
 })();
 
@@ -156,11 +196,8 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
    =========================================================================== */
 /* Before / after slider. Works with mouse, touch and keyboard (main.js) */
 function compareBlock(c) {
-  const sizes = "(min-width: 1280px) 1200px, 94vw";
-  return `  <section class="section section-alt">
-    <div class="container">
-      ${sectionHead({ kicker: "Antes y después", title: esc(c.title), text: c.text, split: true })}
-      <figure class="compare-figure reveal">
+  const sizes = "(min-width: 1360px) 1280px, 100vw";
+  return `<figure class="compare-figure">
         <div class="compare" data-compare style="--r:${ratio(c.after).toFixed(4)}">
           ${pic(0, c.after, c.caption + ", después de rotularlo", { sizes })}
           ${pic(0, c.before, c.caption + ", antes de rotularlo", { sizes, cls: "compare-before" })}
@@ -168,29 +205,52 @@ function compareBlock(c) {
           <span class="compare-line" aria-hidden="true"><span>${svgIcon("prev", 18)}${svgIcon("next", 18)}</span></span>
           <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
         </div>
-        ${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}
-      </figure>
+        <figcaption><strong>${esc(c.title)}.</strong> ${esc(c.text)}</figcaption>
+      </figure>`;
+}
+
+/* Featured project: its main photo edge to edge, then its cover photos */
+function projectBlock(p) {
+  const href = rel(0, p.href);
+  const photos = p.cover.length ? p.cover : p.blocks[0].photos.slice(0, 4);
+  return `  <section class="project">
+    <a class="project-lead" href="${href}" tabindex="-1" aria-hidden="true">${pic(0, p.heroImg, "", { sizes: "100vw", cls: "drift" })}</a>
+    <div class="container project-head">
+      <h2><a href="${href}">${esc(p.title)}</a></h2>
+      <div>
+        <p>${p.kind || p.client ? `<strong>${esc([p.kind, p.client].filter(Boolean).join(" "))}.</strong> ` : ""}${esc(p.lead)}</p>
+        <a class="btn btn-ghost" href="${href}">Ver el proyecto completo ${svgIcon("arrow", 18)}</a>
+      </div>
     </div>
+    <div class="bleed">${justified(photos, (im, cls, style, sizes) => `<a class="photo reveal-wipe${cls}" style="${style}" href="${href}">${pic(0, im.src, "", { sizes })}<span class="photo-cap">${esc(im.alt)}</span></a>`, 3.6)}</div>
   </section>`;
 }
 
-/* Featured project: dark band with its four cover photos */
-function projectBlock(p) {
-  const href = rel(0, p.href);
-  const photos = p.cover.length ? p.cover : p.blocks[0].photos;
-  return `  <section class="section section-dark">
-    <div class="container">
-      <div class="project-head">
-        <div>
-          <p class="kicker">${esc([p.kind, p.client].filter(Boolean).join(" "))}</p>
-          <h2><a href="${href}">${esc(p.title)}</a></h2>
-        </div>
-        <div>
-          <p class="section-lead">${esc(p.lead)}</p>
-          <a class="btn btn-light" href="${href}">Ver el proyecto completo ${svgIcon("arrow", 18)}</a>
-        </div>
+/* "Pruébalo con tu nombre": the visitor's own name on a wall, lit, or on the car.
+   Pure CSS lettering driven by main.js; hidden without JavaScript. */
+const TRY_COLORS = [["Dorado", "#c9a032"], ["Negro", "#17191c"], ["Blanco", "#f7f7f4"], ["Rojo", "#c4182c"], ["Azul", "#1d3796"]];
+function tryBlock(compare) {
+  const modes = [["pared", "Letras en relieve", "letras-corporeas"], ["luz", "Con luz detrás", "rotulos-negocios"]];
+  if (compare) modes.push(["coche", "En el coche", "vehiculos"]);
+  return `  <section class="section section-alt try" id="pruebalo" data-try>
+    <div class="container try-grid">
+      <div class="try-copy">
+        <h2>Pruébalo con tu nombre</h2>
+        <p class="section-lead">Escribe el nombre de tu negocio y mira cómo queda en la pared, con luz o en el coche.</p>
+        <div class="field"><label for="try-nombre">Tu nombre o el de tu negocio</label><input id="try-nombre" type="text" maxlength="24" autocomplete="organization" placeholder="Tu nombre" data-try-input></div>
+        <fieldset class="field"><legend class="label">Dónde</legend>
+          <div class="radio-row">${modes.map(([v, l, s], i) => `<label class="radio"><input type="radio" name="try-modo" value="${v}" data-service="${s}" data-label="${esc(l.toLowerCase())}"${i ? "" : " checked"}> ${l}</label>`).join("")}</div>
+        </fieldset>
+        <fieldset class="field"><legend class="label">Color</legend>
+          <div class="swatches">${TRY_COLORS.map(([n, c], i) => `<label class="swatch" style="--c:${c}"><input type="radio" name="try-color" value="${c}" data-label="${n.toLowerCase()}"${i ? "" : " checked"}><span class="sr-only">${n}</span></label>`).join("")}</div>
+        </fieldset>
+        <a class="btn btn-primary btn-lg" href="${rel(0, "presupuesto.html")}" data-try-go>Pedir presupuesto con esta idea</a>
+        <p class="try-note">Es solo una idea rápida. El diseño de verdad lo preparamos contigo.</p>
       </div>
-      ${justified(photos, (im, cls, style, sizes) => `<a class="photo reveal-wipe${cls}" style="${style}" href="${href}">${pic(0, im.src, "", { sizes })}<span class="photo-cap">${esc(im.alt)}</span></a>`, 3.4)}
+      <div class="try-stage" data-try-stage data-mode="pared">
+        ${compare ? pic(0, compare.before, "", { sizes: "(min-width: 960px) 60vw, 100vw", cls: "try-photo" }) : ""}
+        <p class="try-sign" aria-live="off"><span data-try-sign>Tu nombre</span></p>
+      </div>
     </div>
   </section>`;
 }
@@ -198,98 +258,99 @@ function projectBlock(p) {
 (function buildHome() {
   const video = BRAND.heroVideo;
   const hasVideo = Boolean(video.src);
+  /* Phones: a hair under 100vw keeps sharp screens on the lighter file */
+  const HOME_HERO_SIZES = "(min-width: 960px) 73vw, 82vw";
 
-  const hero = `  <section class="hero${hasVideo ? " has-video" : ""}">
+  const hero = `  <section class="hero${hasVideo ? " has-video" : ""}" data-hero>
     <div class="hero-media">
-      ${pic(0, video.poster, hasVideo ? "Rotulación de un vehículo comercial" : video.caption, { eager: true, sizes: "100vw", cls: "hero-poster", attrs: focus(video.poster) })}
+      ${pic(0, video.poster, hasVideo ? "Rotulación de un vehículo comercial" : video.caption, { eager: true, sizes: HOME_HERO_SIZES, cls: "hero-poster", attrs: hasVideo ? focus(video.poster) : "" })}
       ${hasVideo ? `<video class="hero-video" data-hero-video muted loop playsinline preload="none" aria-hidden="true">
         <source src="${rel(0, video.src)}" type="${/\.webm$/i.test(video.src) ? "video/webm" : "video/mp4"}">
       </video>` : ""}
-      <div class="hero-shade" aria-hidden="true"></div>
     </div>
     <div class="container hero-inner">
-      <div class="hero-copy">
-        <p class="hero-kicker">Dénia · Alicante — desde ${BRAND.founded}</p>
-        <h1 class="hero-title"><span class="hero-line">Rotulación y vinilo</span> <span class="hero-line">profesional <span class="hero-mark">en Dénia</span></span></h1>
-        <p class="hero-lead">Vehículos, fachadas, escaparates, ropa laboral y gran formato. Diseñamos, fabricamos e instalamos desde nuestro propio taller.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="${rel(0, "presupuesto.html")}">Pedir presupuesto</a>
-          <a class="btn btn-light btn-lg" href="${rel(0, "trabajos.html")}">Ver trabajos</a>
-        </div>
+      <h1 class="hero-title"><span class="hero-what">Rotulación, vinilo y serigrafía en Dénia</span> <span class="hero-line">Si lleva <br>tu nombre,</span> <span class="hero-line">lo rotulamos.</span></h1>
+      <p class="hero-lead">De la furgoneta al cartel de la puerta. Lo diseñamos, lo fabricamos y lo colocamos nosotros, desde ${BRAND.founded}.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="${rel(0, "presupuesto.html")}">Pedir presupuesto</a>
+        <a class="btn btn-ghost btn-lg" href="${rel(0, "trabajos.html")}">Ver trabajos</a>
       </div>
-      ${hasVideo ? `<div class="hero-video-ui">
-        <button class="hero-video-toggle" type="button" data-hero-video-toggle aria-label="Pausar vídeo">
-          <span class="i-pause">${svgIcon("pause", 18)}</span><span class="i-play">${svgIcon("play", 18)}</span>
-        </button>
-        <span>${esc(video.caption)}</span>
-      </div>` : video.caption ? `<p class="hero-caption">${esc(video.caption)}</p>` : ""}
     </div>
-    <div class="hero-facts">
-      <ul class="container">
-        <li><strong>Desde ${BRAND.founded}</strong><span>más de 20 años en Dénia</span></li>
-        <li><strong>Taller propio</strong><span>sin intermediarios</span></li>
-        <li><strong>Instalación incluida</strong><span>vehículo, fachada o local</span></li>
-        <li><strong>Toda España</strong><span>envíos e instalaciones</span></li>
-      </ul>
-    </div>
+    ${hasVideo ? `<div class="hero-note"><button class="hero-video-toggle" type="button" data-hero-video-toggle aria-label="Pausar vídeo">
+        <span class="i-pause">${svgIcon("pause", 18)}</span><span class="i-play">${svgIcon("play", 18)}</span>
+      </button><span>${esc(video.caption)}</span></div>` : video.caption ? `<p class="hero-note">${esc(video.caption)}</p>` : ""}
   </section>`;
 
-  const tiles = [
-    /* Photos follow each service's main photo, so changing it in the panel updates the home too */
-    { label: "Rotulación de vehículos", desc: "Furgonetas, coches y flotas. Integral o parcial, con vinilo de calidad profesional.", href: "rotulacion/vehiculos.html", img: svc("vehiculos").heroImg, size: "xl" },
-    { label: "Rótulos y fachadas", desc: "Rótulos, banderolas y cajones luminosos.", href: "rotulacion/rotulos-negocios.html", img: svc("rotulos-negocios").heroImg, size: "wide" },
-    { label: "Escaparates y vinilo", href: "rotulacion/escaparates.html", img: svc("escaparates").heroImg, size: "sm" },
-    { label: "Letras corpóreas", href: "rotulacion/letras-corporeas.html", img: svc("letras-corporeas").heroImg, size: "sm" },
-    { label: "Serigrafía y ropa laboral", desc: "Camisetas, uniformes y merchandising.", href: "servicios/serigrafia.html", img: svc("ropa-laboral").heroImg, size: "wide" },
-    { label: "Gran formato", desc: "Lonas, banners, roll-ups y cartelería.", href: "servicios/gran-formato.html", img: CATEGORY_CONTENT["gran-formato"].heroImg, size: "wide" }
-  ].map((t) => `<a class="tile tile-${t.size} reveal-wipe" href="${rel(0, t.href)}">
-        ${pic(0, t.img, "", { sizes: t.size === "xl" ? "(min-width: 960px) 50vw, 100vw" : t.size === "wide" ? "(min-width: 960px) 50vw, 100vw" : "(min-width: 960px) 25vw, 50vw", attrs: focus(t.img) })}
-        <span class="tile-body">
-          <strong>${esc(t.label)}</strong>
-          ${t.desc ? `<span>${esc(t.desc)}</span>` : ""}
-        </span>
-        <span class="tile-arrow">${svgIcon("arrow", 20)}</span>
+  /* Four ways in, by what the visitor has in front of them. The photos follow each
+     service's main photo, so changing it in the panel updates the home too. */
+  const racing = CONTENT.works.filter((w) => w.cat === "competicion");
+  const doors = [
+    { label: "Mi furgoneta", desc: "Vehículos y flotas", href: "rotulacion/vehiculos.html", img: svc("vehiculos").heroImg },
+    { label: "Mi local", desc: "Rótulos, letras y escaparates", href: "servicios/rotulacion.html", img: svc("rotulos-negocios").heroImg },
+    { label: "Mi equipo", desc: "Ropa laboral y serigrafía", href: "servicios/serigrafia.html", img: svc("ropa-laboral").heroImg },
+    { label: "Mi coche de carreras", desc: "Dorsales, cascos y franjas", href: racing.length ? "trabajos.html#competicion" : "rotulacion/cascos-motos.html", img: racing.length ? racing[0].src : svc("cascos-motos").heroImg }
+  ].map((d, i) => `<a class="door"${i ? "" : ' style="--x:-63%;--w:58vw"'} href="${rel(0, d.href)}">
+        ${pic(0, d.img, "", { sizes: "(min-width: 960px) 42vw, 50vw", attrs: focus(d.img) })}
+        <span class="door-body"><strong>${esc(d.label)}</strong><span>${esc(d.desc)}</span></span>
       </a>`).join("");
+  const others = ["lonas", "banners", "roll-ups", "etiquetas", "carteleria", "vinilos", "senaletica", "trofeos-placas", "merchandising"]
+    .map(svc).filter((s) => s.slug).map((s) => `<a href="${rel(0, subHref(s))}">${esc(s.label)}</a>`).join("");
 
-  /* Works marked "mostrar en inicio" first, topped up with the rest, max 6 */
-  const homeWorks = CONTENT.works.filter((w) => w.home).concat(CONTENT.works.filter((w) => !w.home)).slice(0, 6);
-  const works = justified(homeWorks, (w, cls, style, sizes) => workCard(0, w, "home-" + homeWorks.indexOf(w), { cls, style, sizes }), 2.6);
+  /* Works marked "mostrar en inicio" first, topped up with the rest, max 8.
+     The ones with a race number already have their own section. */
+  const numbered = racing.filter((w) => w.number).slice(0, 4);
+  const pool = CONTENT.works.filter((w) => numbered.indexOf(w) === -1);
+  const homeWorks = pool.filter((w) => w.home).concat(pool.filter((w) => !w.home && w.cat !== "competicion")).slice(0, 8);
+  const rail = homeWorks.map((w, i) => workCard(0, w, "home-" + i, {
+    style: "--r:" + Math.min(1.5, ratio(w.src)).toFixed(4), tag: false, sizes: `(min-width: 960px) ${Math.round(Math.min(1.5, ratio(w.src)) * 460)}px, 72vw`
+  })).join("");
+  const clients = CONTENT.site.clients;
 
-  const sectors = ["Hostelería", "Comercio", "Construcción", "Transporte y reparto", "Eventos", "Clubes y asociaciones", "Administración"];
+  /* A 66 turned upside down is a 99: numbers made of 6 and 9 flip on hover */
+  const plates = numbered.map((w, i) => `<div class="plate reveal${/^[69]+$/.test(w.number) ? " is-flip" : ""}">
+        <a href="${imgLargest(0, w.src)}" data-lightbox-item="dorsal-${i}" data-caption="${esc(w.title)}" data-job="${esc(w.title)}">
+          <span class="plate-media">${pic(0, w.src, "", { sizes: "(min-width: 960px) 25vw, 50vw", attrs: focus(w.src) })}</span>
+          <span class="plate-num" aria-hidden="true"><span>${esc(w.number)}</span></span>
+          <strong>${esc(w.title)}</strong>
+        </a>${jobLinks(0, w, "dorsal-" + i)}
+      </div>`).join("");
 
   const body = [
     hero,
-    `  <section class="section">
-    <div class="container">
-      ${sectionHead({ kicker: "Qué hacemos", title: "Todo lo que tu marca necesita para verse", text: "Del vinilo de una furgoneta a la lona de una fachada: lo diseñamos, lo fabricamos y lo instalamos nosotros.", split: true })}
-      <div class="bento">${tiles}</div>
-      <div class="section-foot">${arrowLink(rel(0, "servicios.html"), "Ver todos los servicios")}</div>
-    </div>
+    `  <section class="doors-section" aria-labelledby="que-rotular">
+    <div class="container"><h2 id="que-rotular">¿Qué quieres rotular?</h2></div>
+    <div class="doors">${doors}</div>
+    <div class="container doors-more"><p>${others}</p>${arrowLink(rel(0, "servicios.html"), "Todos los servicios")}</div>
   </section>`,
-    when(CONTENT.compare, CONTENT.compare && compareBlock(CONTENT.compare)),
+    tryBlock(CONTENT.compare),
     when(CONTENT.project, CONTENT.project && projectBlock(CONTENT.project)),
-    when(homeWorks.length, `  <section class="section">
+    when(homeWorks.length, `  <section class="section works-strip" data-rail>
+    <div class="container rail-head">
+      <h2>Recién salido del taller</h2>
+      <div class="rail-nav">
+        ${arrowLink(rel(0, "trabajos.html"), "Ver todos los trabajos")}
+        <button class="round-btn" type="button" data-rail-prev aria-label="Trabajos anteriores">${svgIcon("prev", 22)}</button>
+        <button class="round-btn" type="button" data-rail-next aria-label="Más trabajos">${svgIcon("next", 22)}</button>
+      </div>
+    </div>
+    <div class="rail" data-rail-track tabindex="0" role="group" aria-label="Trabajos recientes">${rail}</div>
+    ${clients.length ? `<div class="container"><p class="clients">Han pasado por aquí ${clients.map((c) => `<span>${esc(c)}</span>`).join(" ")}</p></div>` : ""}
+  </section>`),
+    when(CONTENT.compare || plates, `  <section class="section racing">
     <div class="container">
-      ${sectionHead({ kicker: "Trabajos", title: "Recién salido del taller", link: arrowLink(rel(0, "trabajos.html"), "Ver todos los trabajos", "section-head-link") })}
-      ${works}
+      ${sectionHead({ title: "También rotulamos lo que corre", text: "Dorsales, patrocinadores y franjas para coches, cascos y motos de competición.", split: true })}
+      ${CONTENT.compare ? compareBlock(CONTENT.compare) : ""}
+      ${plates ? `<div class="plates">${plates}</div>` : ""}
+      <div class="section-foot">${arrowLink(rel(0, "trabajos.html") + "#competicion", "Ver todo lo de competición")}</div>
     </div>
   </section>`),
-    processBlock(0, { alt: true }),
-    `  <section class="section">
-    <div class="container about-split">
-      <div class="about-media reveal-wipe">${pic(0, CONTENT.about.homeImg, "Taller de Seriart en Dénia", { sizes: "(min-width: 960px) 50vw, 100vw" })}</div>
-      <div class="about-copy reveal">
-        <p class="kicker">El taller</p>
-        <h2>Un taller de Dénia con más de 20 años de oficio</h2>
-        <p>Desde ${BRAND.founded} ayudamos a empresas, comercios y particulares a mejorar su imagen. Un mismo equipo controla cada encargo, del diseño a la instalación, así que siempre sabes con quién hablar.</p>
-        <ul class="checklist is-compact">
-          <li>${svgIcon("check", 20)}<div><strong>Diseño, fabricación e instalación</strong></div></li>
-          <li>${svgIcon("check", 20)}<div><strong>Materiales profesionales para exterior</strong></div></li>
-          <li>${svgIcon("check", 20)}<div><strong>Tiradas cortas y pedidos grandes</strong></div></li>
-        </ul>
-        <p class="sectors"><span>Trabajamos para</span> ${sectors.map(esc).join(" · ")}</p>
-        ${arrowLink(rel(0, "nosotros.html"), "Conocer el taller")}
-      </div>
+    `  <section class="workshop">
+    <div class="workshop-media">${pic(0, CONTENT.about.homeImg, "Manos retirando el sobrante de un vinilo rojo en el taller", { sizes: "(min-width: 960px) 44vw, 100vw", cls: "drift", attrs: focus(CONTENT.about.homeImg) })}</div>
+    <div class="workshop-copy">
+      <h2>Un taller de Dénia, desde ${BRAND.founded}</h2>
+      <p class="section-lead">Empezamos con la serigrafía y hoy rotulamos de todo. Cada encargo lo lleva el mismo equipo, del diseño a la instalación.</p>
+      ${processSteps()}
+      ${arrowLink(rel(0, "nosotros.html"), "Conocer el taller")}
     </div>
   </section>`,
     contactCta(0)
@@ -299,7 +360,7 @@ function projectBlock(p) {
     title: "Seriart | Rotulación, vinilo y serigrafía en Dénia, Alicante",
     description: "Rotulación de vehículos y negocios, vinilo, serigrafía textil y gran formato en Dénia, Alicante. Diseño, fabricación e instalación desde 2002.",
     canonical: "", current: "inicio", overHero: true, bodyClass: "is-home",
-    ogImage: video.poster, preload: video.poster, preloadSizes: "100vw"
+    ogImage: video.poster, preload: video.poster, preloadSizes: HOME_HERO_SIZES
   }, body));
 })();
 
@@ -311,42 +372,39 @@ function projectBlock(p) {
   const items = CONTENT.works; // content/trabajos.json, in the order set in the panel
   const grid = items.map((it, i) => {
     const wide = ratio(it.src) > 1.15;
-    return workCard(0, it, "trabajo-" + i, { filter: true, cls: wide ? " is-wide" : "", sizes: wide ? "(min-width: 960px) 62vw, 100vw" : "(min-width: 960px) 30vw, 46vw" });
+    return workCard(0, it, "trabajo-" + i, { filter: true, eager: i === 0, cls: wide ? " is-wide" : "", sizes: wide ? "(min-width: 960px) 62vw, 82vw" : "(min-width: 960px) 30vw, 46vw" });
   }).join("");
   const P = CONTENT.project;
-  const featured = P ? `<a class="project-card reveal" href="${rel(0, P.href)}">
+  const featured = P ? `<a class="project-card" href="${rel(0, P.href)}">
         <span class="project-card-media">${(P.cover.length ? P.cover : P.blocks[0].photos).slice(0, 3).map((im) => `<span>${pic(0, im.src, "", { sizes: "(min-width: 960px) 20vw, 33vw" })}</span>`).join("")}</span>
         <span class="project-card-body">
-          <span class="tag">${esc([P.kind, P.client].filter(Boolean).join(" "))}</span>
           <strong>${esc(P.title)}</strong>
-          <span>${esc(P.lead)}</span>
+          <span>${esc([P.kind, P.client].filter(Boolean).join(" "))}. ${esc(P.lead)}</span>
           <span class="link-arrow">Ver el proyecto completo ${svgIcon("arrow", 18)}</span>
         </span>
       </a>` : "";
 
+  const howMany = (key) => key === "all" ? items.length : items.filter((it) => it.cat === key).length;
   const filters = [{ key: "all", filter: "Todos" }].concat(CONTENT.WORK_CATEGORIES.filter((c) => items.some((it) => it.cat === c.key)))
-    .map((f) => ({ key: f.key, label: f.filter })).map((f, i) => `<button class="chip${i === 0 ? " is-active" : ""}" type="button" data-filter="${f.key}" aria-pressed="${i === 0}">${esc(f.label)}</button>`).join("");
+    .map((f) => ({ key: f.key, label: f.filter })).map((f, i) => `<button class="chip${i === 0 ? " is-active" : ""}" type="button" data-filter="${f.key}" aria-pressed="${i === 0}">${esc(f.label)} <span>${howMany(f.key)}</span></button>`).join("");
 
   const body = [
-    pageHero(0, {
-      crumbs, kicker: "Trabajos", title: "Trabajos realizados",
-      lead: "Una muestra de lo que sale de nuestro taller: vehículos, fachadas, escaparates, textil y gran formato para clientes de Dénia y de toda España."
-    }),
-    `  <section class="section">
+    pageHero(0, { crumbs, title: "Trabajos", lead: "Furgonetas, fachadas, camisetas y algún coche de carreras. Todo hecho en el taller; pulsa cualquiera para ver más fotos.", cta: false }),
+    `  <section class="works-section">
     <div class="container">
-      ${featured}
       <div class="filter-bar" data-filter-bar role="group" aria-label="Filtrar trabajos por tipo">${filters}</div>
       <div class="works-grid" data-filter-grid>${grid}</div>
-      <p class="filter-empty" data-filter-empty${items.length ? " hidden" : ""}>Todavía no hay trabajos publicados en esta categoría.</p>
+      <p class="filter-empty" data-filter-empty role="status"${items.length ? " hidden" : ""}>Todavía no hay trabajos publicados en esta categoría.</p>
+      ${featured}
     </div>
   </section>`,
-    contactCta(0, { title: "¿Quieres un resultado así?", text: "Cuéntanos tu proyecto y te decimos cómo lo haríamos y cuánto costaría." })
+    contactCta(0, { title: "¿Has visto algo que te encaja?", text: "Dinos cuál, o mándanos una foto de lo que quieres rotular, y te decimos cómo lo haríamos y cuánto costaría." })
   ].join("\n");
 
   write("trabajos.html", page(0, {
     title: "Trabajos realizados | Rotulación y serigrafía — Seriart Dénia",
     description: "Trabajos de rotulación de vehículos, fachadas, escaparates, serigrafía textil y gran formato realizados por Seriart en Dénia, Alicante.",
-    canonical: "trabajos.html", current: "trabajos", ogImage: items.length ? items[0].src : undefined
+    canonical: "trabajos.html", current: "trabajos", ogImage: items.length ? items[0].src : undefined, crumbs
   }, body));
 })();
 
@@ -356,23 +414,21 @@ function projectBlock(p) {
 (function buildProject() {
   const p = CONTENT.project;
   if (!p) return;
+  const crumbs = [{ label: "Inicio", href: "index.html" }, { label: "Trabajos", href: "trabajos.html" }, { label: p.client }];
   const body = [
     pageHero(1, {
-      crumbs: [{ label: "Inicio", href: "index.html" }, { label: "Trabajos", href: "trabajos.html" }, { label: p.client }],
-      kicker: [p.kind, p.client].filter(Boolean).join(" "), title: esc(p.title), lead: p.lead, image: p.heroImg, imageAlt: p.heroAlt,
+      crumbs, title: esc(p.title), lead: [p.kind, p.client].filter(Boolean).join(" ") + ". " + p.lead, image: p.heroImg, imageAlt: p.heroAlt,
       secondary: { href: rel(1, "trabajos.html"), label: "Otros trabajos" }
     }),
-    ...p.blocks.map((b, i) => `  <section class="section${i % 2 ? " section-alt" : ""}">
-    <div class="container">
-      ${sectionHead({ title: esc(b.title), text: b.text, split: true })}
-      ${photoRows(1, b.photos, "proyecto", { captions: true, target: 2.9 })}
-    </div>
+    ...p.blocks.map((b, i) => `  <section class="section section-flush${i % 2 ? " section-alt" : ""}">
+    <div class="container">${sectionHead({ title: esc(b.title), text: b.text, split: true })}</div>
+    <div class="bleed">${photoRows(1, b.photos, "proyecto", { captions: true, target: 2.9, job: [p.client, b.title].join(": ") })}</div>
   </section>`),
     contactCta(1, { title: "¿Abres un negocio o cambias de imagen?", text: "Cuéntanos qué espacios hay que señalizar y preparamos una propuesta para todo el conjunto." })
   ].join("\n");
   write(p.href, page(1, {
-    title: p.metaTitle, description: p.metaDescription, canonical: p.href, current: "trabajos",
-    ogImage: p.heroImg, preload: p.heroImg, preloadSizes: "(min-width: 960px) 46vw, 100vw"
+    title: p.metaTitle, description: p.metaDescription, canonical: p.href, current: "trabajos", crumbs,
+    ogImage: p.heroImg, preload: p.heroImg, preloadSizes: HERO_SIZES
   }, body));
 })();
 
@@ -380,10 +436,10 @@ function projectBlock(p) {
    /nosotros.html (depth 0)
    =========================================================================== */
 (function buildNosotros() {
-  const crumbs = [{ label: "Inicio", href: "index.html" }, { label: "Nosotros" }];
+  const crumbs = [{ label: "Inicio", href: "index.html" }, { label: "El taller" }];
   const A = CONTENT.about; // content/nosotros.json
-  const areas = A.areas.map((a) => `<article class="area reveal">
-        <div class="area-media">${pic(0, a.img, "", { sizes: "(min-width: 960px) 30vw, 100vw", attrs: focus(a.img) })}</div>
+  const areas = A.areas.map((a) => `<article class="area">
+        <div class="area-media reveal-wipe">${pic(0, a.img, "", { sizes: "(min-width: 960px) 30vw, 100vw", attrs: focus(a.img) })}</div>
         <h3>${esc(a.title)}</h3>
         <p>${esc(a.desc)}</p>
       </article>`).join("");
@@ -393,55 +449,47 @@ function projectBlock(p) {
 
   const body = [
     pageHero(0, {
-      crumbs, kicker: "Nosotros", title: "Un taller de Dénia con más de 20 años de oficio",
-      lead: "Desde 2002 ayudamos a empresas, comercios y particulares a mejorar su imagen con rotulación, vinilo, serigrafía e impresión de gran formato.",
-      image: A.heroImg, imageAlt: "Letras recién pintadas en el taller"
+      crumbs, title: "Un taller de Dénia, desde " + BRAND.founded,
+      lead: "Más de veinte años poniendo nombres en furgonetas, fachadas, camisetas y coches de carreras.",
+      image: A.heroImg, imageAlt: "Retirando el sobrante de un vinilo rojo, en la mesa del taller",
+      secondary: { href: rel(0, "contacto.html"), label: "Cómo llegar" }
     }),
     `  <section class="section">
     <div class="container story">
-      <div class="story-copy reveal">
-        <p class="kicker">Nuestra historia</p>
-        <h2>${esc(A.storyTitle)}</h2>
-        ${A.story.map((p) => `<p>${esc(p)}</p>`).join("\n        ")}
-      </div>
-      <dl class="story-facts reveal">
-        <div><dt>${BRAND.founded}</dt><dd>Año en que abrimos el taller en Dénia</dd></div>
-        <div><dt>${ALL_SUBSERVICES.length}</dt><dd>Servicios de rotulación, serigrafía y gran formato</dd></div>
-        <div><dt>1</dt><dd>Único interlocutor para todo tu proyecto</dd></div>
-      </dl>
+      <h2 class="reveal">${esc(A.storyTitle)}</h2>
+      <div class="story-copy reveal">${A.story.map((p) => `<p>${esc(p)}</p>`).join("\n        ")}</div>
     </div>
   </section>`,
-    when(A.areas.length, `  <section class="section section-alt">
+    when(A.areas.length, `  <section class="section section-after">
     <div class="container">
-      ${sectionHead({ kicker: "Cómo nos organizamos", title: "Un mismo equipo, de principio a fin" })}
+      ${sectionHead({ title: "Un mismo equipo, de principio a fin" })}
       <div class="areas">${areas}</div>
     </div>
   </section>`),
-    when(A.workshop.length, `  <section class="section">
+    when(T.length, `  <section class="techs">
+    <div class="techs-media">${pic(0, BRAND.heroVideo.poster, "La furgoneta de Seriart", { sizes: "(min-width: 960px) 60vw, 100vw" })}</div>
     <div class="container">
-      ${sectionHead({ kicker: "El taller", title: "Nuestro espacio de trabajo", text: "Impresión textil, corte de vinilo e impresión de gran formato bajo el mismo techo: así controlamos cada fase sin depender de terceros." })}
-      ${workshop}
-    </div>
-  </section>`),
-    when(T.length, `  <section class="section section-alt">
-    <div class="container about-split">
-      <div class="about-media reveal-wipe">${pic(0, BRAND.heroVideo.poster, "La furgoneta de Seriart", { sizes: "(min-width: 960px) 50vw, 100vw" })}</div>
-      <div class="about-copy reveal">
-        <p class="kicker">Técnicas</p>
+      <div class="techs-copy reveal">
         <h2>Lo llevamos escrito en la furgoneta</h2>
         <ul class="tech-list">${T.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-        ${arrowLink(rel(0, "servicios.html"), "Ver los servicios")}
+        <a class="btn btn-ghost" href="${rel(0, "servicios.html")}">Ver los servicios ${svgIcon("arrow", 18)}</a>
       </div>
     </div>
   </section>`),
-    contactCta(0, { title: "Pásate por el taller", text: "Estamos en " + BRAND.street + ", " + BRAND.city + ". " + BRAND.hours + (BRAND.hoursNote ? " (" + BRAND.hoursNote.toLowerCase() + ")" : "") + ". O escríbenos y hablamos de tu proyecto." })
+    when(A.workshop.length, `  <section class="section section-flush">
+    <div class="container">
+      ${sectionHead({ title: "Sobre la mesa", text: "Impresión textil, corte de vinilo y gran formato, en el mismo sitio donde atendemos.", split: true })}
+    </div>
+    <div class="bleed">${workshop}</div>
+  </section>`),
+    contactCta(0, { title: "Pásate por el taller", text: "Estamos en " + BRAND.street + ", " + BRAND.city + ". " + BRAND.hours + (BRAND.hoursNote ? " (" + BRAND.hoursNote.toLowerCase() + ")" : "") + "." })
   ].join("\n");
 
   write("nosotros.html", page(0, {
-    title: "Nosotros | Taller de rotulación y serigrafía en Dénia — Seriart",
+    title: "El taller | Rotulación y serigrafía en Dénia desde 2002 — Seriart",
     description: "Seriart es un taller de rotulación, vinilo, serigrafía e impresión de gran formato en Dénia, Alicante, con más de 20 años de experiencia.",
-    canonical: "nosotros.html", current: "nosotros", ogImage: A.heroImg,
-    preload: A.heroImg, preloadSizes: "(min-width: 960px) 46vw, 100vw"
+    canonical: "nosotros.html", current: "nosotros", ogImage: A.heroImg, crumbs,
+    preload: A.heroImg, preloadSizes: HERO_SIZES
   }, body));
 })();
 
@@ -454,44 +502,28 @@ function projectBlock(p) {
   const mapEmbed = "https://www.google.com/maps?q=" + encodeURIComponent(BRAND.address) + "&output=embed";
   const body = [
     pageHero(0, {
-      crumbs, kicker: "Contacto", title: "Hablemos de tu proyecto",
-      lead: "Llámanos, escríbenos por WhatsApp o pásate por el taller. Si ya sabes lo que necesitas, pide presupuesto directamente.",
-      cta: { href: rel(0, "presupuesto.html"), label: "Pedir presupuesto" }
+      crumbs, title: "Hablemos",
+      lead: "Por WhatsApp, por teléfono o en el taller. Lo más rápido es mandarnos una foto por WhatsApp.",
+      image: "assets/uploads/furgoneta-seriart-frontal.jpg", imageAlt: "Si ves esta furgoneta, somos nosotros",
+      cta: { href: waHref(), label: "Escribir por WhatsApp" },
+      secondary: { href: "tel:" + BRAND.phoneHref, label: BRAND.phoneDisplay }
     }),
     `  <section class="section">
     <div class="container contact-grid">
-      <div class="contact-methods">
-        <a class="method reveal" href="${waHref()}" target="_blank" rel="noopener">
-          <span class="method-icon is-wa">${WHATSAPP_SVG}</span>
-          <span><strong>WhatsApp</strong><span>${esc(BRAND.whatsappDisplay)} · la forma más rápida</span></span>${svgIcon("arrow", 18)}
-        </a>
-        <a class="method reveal" href="tel:${BRAND.phoneHref}">
-          <span class="method-icon">${svgIcon("phone", 22)}</span>
-          <span><strong>Teléfono</strong><span>${esc(BRAND.phoneDisplay)}</span></span>${svgIcon("arrow", 18)}
-        </a>
-        <a class="method reveal" href="mailto:${BRAND.email}">
-          <span class="method-icon">${svgIcon("mail", 22)}</span>
-          <span><strong>Email</strong><span>${esc(BRAND.email)}</span></span>${svgIcon("arrow", 18)}
-        </a>
-        <div class="method is-static reveal">
-          <span class="method-icon">${svgIcon("pin", 22)}</span>
-          <span><strong>Taller</strong><span>${esc(BRAND.address)}</span></span>
-        </div>
-        <div class="method is-static reveal">
-          <span class="method-icon">${svgIcon("clock", 22)}</span>
-          <span><strong>Horario</strong><span>${esc(BRAND.hours)}${BRAND.hoursNote ? ". " + esc(BRAND.hoursNote) : ""}.</span></span>
-        </div>
-      </div>
-      <div class="form-card reveal">
+      <dl class="contact-list">
+        <div><dt>WhatsApp</dt><dd><a href="${waHref()}" target="_blank" rel="noopener">${esc(BRAND.whatsappDisplay)}</a></dd></div>
+        <div><dt>Teléfono</dt><dd><a href="tel:${BRAND.phoneHref}">${esc(BRAND.phoneDisplay)}</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:${BRAND.email}">${esc(BRAND.email)}</a></dd></div>
+        <div><dt>Horario</dt><dd>${esc(BRAND.hours)}${BRAND.hoursNote ? `<small>${esc(BRAND.hoursNote)}</small>` : ""}</dd></div>
+        <div><dt>Taller</dt><dd>${esc(BRAND.street)}<small>${esc(BRAND.postalCode)} ${esc(BRAND.city)} (${esc(BRAND.province)})</small></dd></div>
+      </dl>
+      <div class="form-card">
         <h2>Escríbenos</h2>
-        <p class="form-intro">Para un presupuesto detallado, mejor usa el <a href="${rel(0, "presupuesto.html")}">formulario de presupuesto</a>.</p>
+        <p class="form-intro">Si ya sabes lo que necesitas, ve directo al <a href="${rel(0, "presupuesto.html")}">formulario de presupuesto</a>.</p>
         <form class="form" data-form data-form-kind="contacto" data-thanks="gracias.html" action="https://api.web3forms.com/submit" method="POST" novalidate>
           ${formHidden("Nuevo mensaje desde la web (contacto)")}
-          <div class="form-row">
-            <div class="field"><label for="c-nombre">Nombre</label><input id="c-nombre" name="Nombre" type="text" autocomplete="name" required></div>
-            <div class="field"><label for="c-telefono">Teléfono <span class="opt">(opcional)</span></label><input id="c-telefono" name="Telefono" type="tel" autocomplete="tel"></div>
-          </div>
-          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="c-nombre">Tu nombre</label><input id="c-nombre" name="Nombre" type="text" autocomplete="name" required></div>
+          ${channelFields("c")}
           <div class="field"><label for="c-mensaje">Mensaje</label><textarea id="c-mensaje" name="Mensaje" rows="5" required></textarea></div>
           ${privacyCheck(0, "c-privacidad")}
           <button class="btn btn-primary btn-block btn-lg" type="submit" data-submit>Enviar mensaje</button>
@@ -502,8 +534,8 @@ function projectBlock(p) {
   </section>`,
     `  <section class="section section-alt">
     <div class="container">
-      ${sectionHead({ kicker: "Cómo llegar", title: "El taller, en el centro de Dénia", text: BRAND.address })}
-      <div class="map-facade reveal" data-map data-map-src="${esc(mapEmbed)}">
+      ${sectionHead({ title: "El taller, en Dénia" })}
+      <div class="map-facade" data-map data-map-src="${esc(mapEmbed)}">
         <div class="map-facade-inner">
           <span class="map-pin">${svgIcon("pin", 28)}</span>
           <p><strong>${esc(BRAND.street)}</strong><br>${esc(BRAND.postalCode)} ${esc(BRAND.city)} (${esc(BRAND.province)})</p>
@@ -521,7 +553,8 @@ function projectBlock(p) {
   write("contacto.html", page(0, {
     title: "Contacto | Seriart — Taller de rotulación en Dénia, Alicante",
     description: "Contacta con Seriart: taller en Ronda de les Muralles 20, Dénia (Alicante). Teléfono, WhatsApp, email y horario.",
-    canonical: "contacto.html", current: "contacto", ogImage: CONTENT.about.homeImg
+    canonical: "contacto.html", current: "contacto", ogImage: "assets/uploads/furgoneta-seriart-frontal.jpg", crumbs, noBar: true,
+    preload: "assets/uploads/furgoneta-seriart-frontal.jpg", preloadSizes: HERO_SIZES
   }, body));
 })();
 
@@ -538,71 +571,55 @@ function projectBlock(p) {
   }).join("");
 
   const body = [
-    pageHero(0, {
-      crumbs, kicker: "Presupuesto", title: "Pide presupuesto sin compromiso",
-      lead: "Cuéntanos qué necesitas. Cuantos más detalles nos des (medidas, cantidad, fecha), más ajustado será el presupuesto.",
-      cta: false
-    }),
-    `  <section class="section">
+    `  <section class="quote">
     <div class="container quote-grid">
-      <div class="form-card reveal">
+      <div class="quote-head">
+        ${breadcrumb(0, crumbs)}
+        <h1>Pide presupuesto</h1>
+        <p class="page-hero-lead">Sin compromiso. Con tres datos nos vale para empezar.</p>
+      </div>
+      <div class="form-card">
         <form class="form" data-form data-form-kind="presupuesto" data-thanks="gracias.html" action="https://api.web3forms.com/submit" method="POST" novalidate>
           ${formHidden("Nueva solicitud de presupuesto desde la web")}
-          <fieldset>
-            <legend><span>1</span> Tus datos</legend>
-            <div class="form-row">
-              <div class="field"><label for="p-nombre">Nombre</label><input id="p-nombre" name="Nombre" type="text" autocomplete="name" required></div>
-              <div class="field"><label for="p-empresa">Empresa <span class="opt">(opcional)</span></label><input id="p-empresa" name="Empresa" type="text" autocomplete="organization"></div>
-            </div>
-            <div class="form-row">
-              <div class="field"><label for="p-email">Email</label><input id="p-email" name="email" type="email" autocomplete="email" required></div>
-              <div class="field"><label for="p-telefono">Teléfono</label><input id="p-telefono" name="Telefono" type="tel" autocomplete="tel" required></div>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend><span>2</span> Tu proyecto</legend>
-            <div class="field">
-              <label for="p-servicio">¿Qué necesitas?</label>
-              <select id="p-servicio" name="Servicio" required data-service-select>
-                <option value="">Elige un servicio</option>
-                ${groups}
-                <option value="No lo tengo claro" data-slug="otro">No lo tengo claro / varios servicios</option>
-              </select>
-            </div>
-            <div class="field"><label for="p-descripcion">Descríbelo</label><textarea id="p-descripcion" name="Descripcion" rows="5" placeholder="Por ejemplo: rotular los laterales y la puerta trasera de una Renault Kangoo con nuestro logo y teléfono." required></textarea></div>
-            <div class="form-row is-three">
-              <div class="field"><label for="p-cantidad">Cantidad <span class="opt">(opcional)</span></label><input id="p-cantidad" name="Cantidad" type="text" placeholder="50 camisetas, 2 furgonetas…"></div>
-              <div class="field"><label for="p-medidas">Medidas <span class="opt">(opcional)</span></label><input id="p-medidas" name="Medidas" type="text" placeholder="3 × 2 m…"></div>
-              <div class="field"><label for="p-fecha">Lo necesito para <span class="opt">(opcional)</span></label><input id="p-fecha" name="Fecha" type="date"></div>
-            </div>
-            <div class="field">
-              <span class="label">¿Cómo prefieres que te contestemos?</span>
-              <div class="radio-row">
-                <label class="radio"><input type="radio" name="Contactar por" value="Email" checked> Email</label>
-                <label class="radio"><input type="radio" name="Contactar por" value="Teléfono"> Teléfono</label>
-                <label class="radio"><input type="radio" name="Contactar por" value="WhatsApp"> WhatsApp</label>
+          <div class="field">
+            <label for="p-servicio">¿Qué necesitas?</label>
+            <select id="p-servicio" name="Servicio" required data-service-select>
+              <option value="">Elige un servicio</option>
+              ${groups}
+              <option value="No lo tengo claro" data-slug="otro">No lo tengo claro / varios servicios</option>
+            </select>
+          </div>
+          <div class="field"><label for="p-descripcion">Cuéntanoslo</label><textarea id="p-descripcion" name="Descripcion" rows="4" placeholder="Por ejemplo: rotular los laterales y la puerta trasera de una Renault Kangoo con nuestro logo y teléfono." required data-idea></textarea></div>
+          <details class="more">
+            <summary>Añadir cantidad, medidas o fecha <span class="opt">(opcional)</span></summary>
+            <div class="more-body">
+              <div class="form-row">
+                <div class="field"><label for="p-cantidad">Cantidad</label><input id="p-cantidad" name="Cantidad" type="text" placeholder="50 camisetas, 2 furgonetas…"></div>
+                <div class="field"><label for="p-medidas">Medidas</label><input id="p-medidas" name="Medidas" type="text" placeholder="3 × 2 m…"></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="p-fecha">Lo necesito para</label><input id="p-fecha" name="Fecha" type="date"></div>
+                <div class="field"><label for="p-empresa">Empresa</label><input id="p-empresa" name="Empresa" type="text" autocomplete="organization"></div>
               </div>
             </div>
-          </fieldset>
+          </details>
+          <div class="field"><label for="p-nombre">Tu nombre</label><input id="p-nombre" name="Nombre" type="text" autocomplete="name" required></div>
+          ${channelFields("p")}
           ${privacyCheck(0, "p-privacidad")}
           <button class="btn btn-primary btn-block btn-lg" type="submit" data-submit>Enviar solicitud</button>
           ${formStatus()}
         </form>
       </div>
       <aside class="quote-aside">
-        <div class="aside-card reveal">
-          <h2>Qué pasa después</h2>
-          <ol class="mini-steps">
-            <li><strong>Revisamos tu solicitud</strong><span>Si nos falta algún dato, te llamamos o escribimos.</span></li>
-            <li><strong>Te enviamos el presupuesto</strong><span>Claro y detallado, sin compromiso.</span></li>
-            <li><strong>Diseño y prueba</strong><span>Si sigues adelante, preparamos una prueba antes de producir.</span></li>
-          </ol>
-        </div>
-        <div class="aside-card reveal">
-          <h2>¿Tienes logo o diseño?</h2>
-          <p>Envíanoslo por WhatsApp o email después de mandar el formulario (PDF, AI, SVG o una foto nos sirve para empezar).</p>
-          <a class="btn btn-outline btn-block" href="${waHref("Hola, os envío el logo/diseño para el presupuesto.")}" target="_blank" rel="noopener">${WHATSAPP_SVG} Enviar por WhatsApp</a>
-        </div>
+        <h2>¿Tienes una foto o el logo?</h2>
+        <p>Mándalos por WhatsApp o a <a href="mailto:${BRAND.email}">${esc(BRAND.email)}</a>. Un PDF, un AI, un SVG o una foto del móvil sirven para empezar.</p>
+        <a class="btn btn-outline" href="${waHref("Hola, os envío fotos o el logo para un presupuesto.")}" target="_blank" rel="noopener">${WHATSAPP_SVG} Enviar por WhatsApp</a>
+        <h2>Qué pasa después</h2>
+        <ol class="rows is-numbered">
+          <li><strong>Revisamos tu solicitud</strong><span>Si nos falta algún dato, te llamamos o escribimos.</span></li>
+          <li><strong>Te enviamos el presupuesto</strong><span>Claro y detallado, sin compromiso.</span></li>
+          <li><strong>Ves una prueba</strong><span>Si sigues adelante, te la enseñamos antes de producir.</span></li>
+        </ol>
       </aside>
     </div>
   </section>`
@@ -611,7 +628,7 @@ function projectBlock(p) {
   write("presupuesto.html", page(0, {
     title: "Pedir presupuesto | Seriart — Rotulación, serigrafía y gran formato",
     description: "Solicita presupuesto sin compromiso a Seriart: rotulación de vehículos y negocios, vinilo, serigrafía o impresión de gran formato en Dénia, Alicante.",
-    canonical: "presupuesto.html", current: "presupuesto", ogImage: CONTENT.about.homeImg
+    canonical: "presupuesto.html", current: "presupuesto", ogImage: CONTENT.about.homeImg, crumbs, noBar: true
   }, body));
 })();
 
@@ -633,16 +650,16 @@ function projectBlock(p) {
   </section>`;
   write("gracias.html", page(0, {
     title: "Mensaje enviado | Seriart", description: "Hemos recibido tu mensaje.",
-    canonical: "gracias.html", noindex: true
+    canonical: "gracias.html", noindex: true, noBar: true
   }, body));
 })();
 
 (function build404() {
   const body = `  <section class="status-page">
     <div class="container">
-      <p class="status-code">404</p>
-      <h1>Esta página no existe</h1>
-      <p>Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+      <p class="status-code" aria-hidden="true">404</p>
+      <h1>Este dorsal no corre hoy</h1>
+      <p>La página no existe: puede que el enlace esté mal escrito o que se haya movido.</p>
       <div class="status-actions">
         <a class="btn btn-primary" href="${rel(0, "index.html")}">Volver al inicio</a>
         <a class="btn btn-outline" href="${rel(0, "servicios.html")}">Ver servicios</a>
@@ -658,7 +675,7 @@ function projectBlock(p) {
 (function buildLegal() {
   const crumbs = [{ label: "Inicio", href: "index.html" }, { label: "Legal" }];
   const body = [
-    pageHero(0, { crumbs, kicker: "Legal", title: "Aviso legal, privacidad y cookies", lead: "Información sobre el uso de esta web y el tratamiento de tus datos.", cta: false }),
+    pageHero(0, { crumbs, title: "Aviso legal, privacidad y cookies", lead: "Información sobre el uso de esta web y el tratamiento de tus datos.", cta: false }),
     `  <section class="section">
     <div class="container prose">
       <h2 id="aviso-legal">Aviso legal</h2>
@@ -687,7 +704,7 @@ function projectBlock(p) {
   ].join("\n");
   write("legal.html", page(0, {
     title: "Aviso legal, privacidad y cookies | Seriart", description: "Aviso legal, política de privacidad y política de cookies de Seriart.",
-    canonical: "legal.html"
+    canonical: "legal.html", crumbs
   }, body));
 })();
 

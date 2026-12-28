@@ -4,6 +4,7 @@
   "entradilla": "Lonas de gran tamaño para fachadas, vallas y obras, impresas con materiales pensados para aguantar sol, lluvia y viento.",
   "foto": "/assets/uploads/techo-impreso-paneles.jpg",
   "pieFoto": "Techo revestido con una imagen del mar",
+  "subtitulo": "Para leerse desde el otro lado de la calle",
   "texto": "Una lona bien impresa cubre una fachada entera con la imagen de una campaña, una obra o un evento. Usamos lonas de PVC con ojales reforzados, preparadas para instalarse a la intemperie durante semanas o meses sin perder color.\n\nNos encargamos del diseño, la impresión y, si el proyecto lo requiere, del montaje en altura con los medios adecuados.",
   "tipos": [
     {
@@ -21,6 +22,24 @@
     {
       "titulo": "Vallas publicitarias",
       "texto": "Formato horizontal para exterior y grandes superficies."
+    }
+  ],
+  "precio": [
+    {
+      "titulo": "Los metros cuadrados",
+      "texto": "Ancho por alto, aunque sea aproximado."
+    },
+    {
+      "titulo": "El acabado",
+      "texto": "Ojales, dobladillo o listones, según cómo se vaya a sujetar."
+    },
+    {
+      "titulo": "Cuánto tiempo estará puesta",
+      "texto": "Un fin de semana o varios meses al sol."
+    },
+    {
+      "titulo": "El montaje",
+      "texto": "Si la cuelgas tú o hay que instalarla en altura."
     }
   ],
   "galeria": [
@@ -56,7 +75,7 @@
     }
   ],
   "seo": {
-    "titulo": "Lonas publicitarias en Denia | Impresión de gran formato — Seriart",
-    "descripcion": "Impresión y montaje de lonas publicitarias en Denia, Alicante: fachadas, vallas, andamios y obras. Materiales resistentes a la intemperie."
+    "titulo": "Lonas publicitarias en Dénia | Impresión de gran formato — Seriart",
+    "descripcion": "Impresión y montaje de lonas publicitarias en Dénia, Alicante: fachadas, vallas, andamios y obras. Materiales resistentes a la intemperie."
   }
 }

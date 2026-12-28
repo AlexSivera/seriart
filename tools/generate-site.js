@@ -34,6 +34,7 @@ const BRAND = {
   hoursNote: S.hoursNote,
   legalName: S.legalName,
   taxId: S.taxId,
+  social: S.social,
   founded: 2002,
   siteUrl: "https://www.seriart.es",
   /* Web3Forms access key (https://web3forms.com). While empty, forms fall back
@@ -106,7 +107,9 @@ function ratio(file) {
 /* Point of interest of photos whose subject isn't centred, for cropped frames */
 const FOCUS = {
   "impresora-mimaki": "50% 22%", "bambi-letras": "50% 45%", "furgoneta-seriart": "62% 42%",
-  "mena-rotulo": "50% 100%", "chaqueta-garcia-pellicer": "50% 59%"
+  "mena-rotulo": "50% 100%", "chaqueta-garcia-pellicer": "50% 59%", "furgoneta-seyma-perfil": "50% 38%",
+  "aplicando-vinilo": "50% 38%", "peugeot-106-capo": "50% 60%", "canita-brava": "50% 42%",
+  "techo-impreso-sala": "50% 40%", "camion-csr-lateral": "50% 80%", "trofeos-guadalest": "50% 50%", "villa-emilia-photocall": "50% 40%"
 };
 function focus(file) {
   const f = FOCUS[path.basename(file || "").replace(/\.\w+$/, "")];
@@ -124,7 +127,8 @@ function justified(items, render, target) {
     best[end] = Infinity;
     for (let start = end - 1, sum = 0; start >= 0; start--) {
       sum += rs[start];
-      const cost = best[start] + Math.pow(sum - target, 2);
+      /* A row with too little in it blows its photos up: worse than a tight one */
+      const cost = best[start] + Math.pow(sum - target, 2) * (sum < target ? 4 : 1);
       if (cost < best[end]) { best[end] = cost; cut[end] = start; }
     }
   }
@@ -141,7 +145,7 @@ function justified(items, render, target) {
     const sum = rs.slice(a, b).reduce((x, y) => x + y, 0);
     const cells = items.slice(a, b).map((it, k) => {
       const r = rs[a + k], share = r / sum;
-      const sizes = `(min-width: 1280px) ${Math.round(Math.min(1200, sum * 460) * share)}px, (min-width: 860px) ${Math.round(92 * share)}vw, ${full[a + k] ? 92 : 46}vw`;
+      const sizes = `(min-width: 860px) ${Math.round(100 * share)}vw, ${full[a + k] ? 100 : 50}vw`;
       return render(it, full[a + k] ? " is-full" : "", `--r:${r.toFixed(4)}`, sizes);
     }).join("");
     return `<div class="jrow" style="--sum:${sum.toFixed(3)}">${cells}</div>`;
@@ -150,17 +154,19 @@ function justified(items, render, target) {
 /* Plain photos in justified rows, opening in the lightbox */
 function photoRows(depth, images, group, opts) {
   opts = opts || {};
-  return justified(images, (im, cls, style, sizes) => `<a class="photo reveal-wipe${cls}" style="${style}" href="${imgLargest(depth, im.src)}" data-lightbox-item="${group}" data-caption="${esc(im.alt)}">${pic(depth, im.src, im.alt, { sizes })}${opts.captions ? `<span class="photo-cap">${esc(im.alt)}</span>` : ""}</a>`, opts.target);
+  return justified(images, (im, cls, style, sizes) => `<a class="photo reveal-wipe${cls}" style="${style}" href="${imgLargest(depth, im.src)}" data-lightbox-item="${group}" data-caption="${esc(im.alt)}" data-job="${esc(opts.job || im.alt)}">${pic(depth, im.src, im.alt, { sizes })}${opts.captions ? `<span class="photo-cap">${esc(im.alt)}</span>` : ""}</a>`, opts.target);
 }
 /* A job: cover photo + the rest of its photos, hidden, in the same lightbox group */
+function jobLinks(depth, w, group) {
+  return w.photos.map((p) => `<a hidden href="${imgLargest(depth, p.src)}" data-lightbox-item="${group}" data-caption="${esc(w.title + " · " + p.alt)}" data-job="${esc(w.title)}"></a>`).join("");
+}
 function workCard(depth, w, group, opts) {
   const n = w.photos.length + 1;
-  const extra = w.photos.map((p) => `<a hidden href="${imgLargest(depth, p.src)}" data-lightbox-item="${group}" data-caption="${esc(w.title + " · " + p.alt)}"></a>`).join("");
-  return `<div class="work reveal${opts.cls || ""}"${opts.style ? ` style="${opts.style}"` : ""}${opts.filter ? ` data-filter-item="${w.cat}"` : ""}>
-        <a class="work-link" href="${imgLargest(depth, w.src)}" data-lightbox-item="${group}" data-caption="${esc(w.title)}">
-          <span class="work-media">${pic(depth, w.src, w.title, { sizes: opts.sizes })}${n > 1 ? `<span class="work-count">${n} fotos</span>` : ""}</span>
-          <span class="work-meta"><span class="tag">${esc(w.tag)}</span><strong>${esc(w.title)}</strong></span>
-        </a>${extra}
+  return `<div class="work${opts.cls || ""}"${opts.style ? ` style="${opts.style}"` : ""}${opts.filter ? ` data-filter-item="${w.cat}"` : ""}>
+        <a class="work-link" href="${imgLargest(depth, w.src)}" data-lightbox-item="${group}" data-caption="${esc(w.title)}" data-job="${esc(w.title)}">
+          <span class="work-media">${pic(depth, w.src, w.title, { sizes: opts.sizes, eager: opts.eager })}${n > 1 ? `<span class="work-count">${n} fotos</span>` : ""}</span>
+          <span class="work-meta"><strong>${esc(w.title)}</strong>${opts.tag === false ? "" : `<span class="tag">${esc(w.tag)}</span>`}</span>
+        </a>${jobLinks(depth, w, group)}
       </div>`;
 }
 
@@ -177,17 +183,11 @@ const CATEGORIES = CONTENT.categories.map((cat) => ({
    Icons — one stroke weight (1.75) for the whole set
    --------------------------------------------------------------------------- */
 const ICONS = {
-  shirt: '<path d="M8 3 3 7l3 3 2-1.5V21h8V8.5L18 10l3-3-5-4-2 2h-4L8 3Z" stroke-linejoin="round"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/>',
   pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
   phone: '<path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z" stroke-linejoin="round"/>',
-  truck: '<path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
-  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z" stroke-linejoin="round"/><path d="m3 13 9 5 9-5" stroke-linejoin="round"/>',
-  ruler: '<path d="M3 16 16 3l5 5L8 21 3 16Z" stroke-linejoin="round"/><path d="m9 10 2 2M12 7l2 2M6 13l2 2" stroke-linecap="round"/>',
-  shield: '<path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3Z" stroke-linejoin="round"/>',
-  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8" stroke-linecap="round"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>',
   chevron: '<path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>',
   close: '<path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/>',
@@ -195,9 +195,7 @@ const ICONS = {
   next: '<path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>',
   play: '<path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor" stroke-linejoin="round"/>',
   pause: '<path d="M8 5v14M16 5v14" stroke-linecap="round" stroke-width="2.5"/>',
-  pen: '<path d="M4 20h4L19 9l-4-4L4 16v4Z" stroke-linejoin="round"/><path d="m13.5 6.5 4 4"/>',
-  chat: '<path d="M4 5h16v11H9l-5 4V5Z" stroke-linejoin="round"/>',
-  map: '<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z" stroke-linejoin="round"/><path d="M9 4v14M15 6v14"/>'
+  chat: '<path d="M4 5h16v11H9l-5 4V5Z" stroke-linejoin="round"/>'
 };
 function svgIcon(name, size) {
   const s = size || 20;
@@ -241,18 +239,19 @@ function headBlock(depth, opts) {
   <script>document.documentElement.classList.add("js")</script>`;
 }
 
-function schemaBlock() {
-  return `<script type="application/ld+json">
-${JSON.stringify({
-    "@context": "https://schema.org",
+/* Structured data: the business on every page, plus whatever the page adds
+   (breadcrumb, service, questions). opts.crumbs = same list the page shows. */
+function schemaBlock(opts) {
+  const abs = (p) => BRAND.siteUrl + "/" + (p === "index.html" ? "" : p);
+  const business = {
     "@type": "LocalBusiness",
+    "@id": BRAND.siteUrl + "/#negocio",
     "name": "Seriart",
     "image": imgAbsolute(BRAND.heroVideo.poster),
     "logo": BRAND.siteUrl + "/assets/img/logo-trim.png",
     "url": BRAND.siteUrl + "/",
     "telephone": BRAND.phoneHref,
     "email": BRAND.email,
-    "priceRange": "€€",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": BRAND.street,
@@ -270,7 +269,28 @@ ${JSON.stringify({
       "closes": "14:00"
     }],
     "description": "Rotulación de vehículos y negocios, vinilo, serigrafía textil, ropa laboral e impresión de gran formato en Dénia, Alicante. Diseño, fabricación e instalación desde 2002."
-  }, null, 2)}
+  };
+  if (BRAND.social.length) business.sameAs = BRAND.social.map((r) => r.url);
+  const graph = [business];
+  if (opts.crumbs) graph.push({
+    "@type": "BreadcrumbList",
+    "itemListElement": opts.crumbs.map((c, i) => ({ "@type": "ListItem", "position": i + 1, "name": c.label, "item": abs(c.href || opts.canonical || "") }))
+  });
+  if (opts.service) graph.push({
+    "@type": "Service",
+    "name": opts.service.label,
+    "serviceType": opts.service.label,
+    "description": opts.description,
+    "url": abs(opts.canonical),
+    "areaServed": "ES",
+    "provider": { "@id": BRAND.siteUrl + "/#negocio" }
+  });
+  if (opts.faqs && opts.faqs.length) graph.push({
+    "@type": "FAQPage",
+    "mainEntity": opts.faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+  });
+  return `<script type="application/ld+json">
+${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}
   </script>`;
 }
 
@@ -302,15 +322,15 @@ function headerNav(depth, current, overHero) {
   return `<a class="skip-link" href="#main">Ir al contenido</a>
   <header class="site-header${overHero ? " is-over-hero" : ""}" data-header>
     <div class="header-inner">
-      <a class="brand" href="${L("index.html")}" aria-label="Seriart, ir al inicio">
-        <img class="brand-logo brand-logo--color" src="${L("assets/img/logo-trim.png")}" alt="" width="177" height="160">
-        <img class="brand-logo brand-logo--white" src="${L("assets/img/logo-white.png")}" alt="" width="177" height="160">
+      <a class="brand" href="${L("index.html")}"><span class="sr-only">Seriart, inicio.</span>
+        <img class="brand-logo brand-logo--color" src="${L("assets/img/logo-trim.png")}" alt="" width="177" height="160" loading="lazy">
+        <img class="brand-logo brand-logo--white" src="${L("assets/img/logo-white.png")}" alt="" width="177" height="160" loading="lazy">
         <span class="brand-text"><strong>Rotulación y serigrafía</strong><span>Dénia · desde ${BRAND.founded}</span></span>
       </a>
       <nav class="nav-primary" aria-label="Principal">
         <button class="nav-link" type="button" data-mega-trigger aria-expanded="false" aria-controls="mega"${current === "servicios" ? ' data-current="true"' : ""}>Servicios ${svgIcon("chevron", 16)}</button>
         <a class="nav-link" href="${L("trabajos.html")}"${cur("trabajos")}>Trabajos</a>
-        <a class="nav-link" href="${L("nosotros.html")}"${cur("nosotros")}>Nosotros</a>
+        <a class="nav-link" href="${L("nosotros.html")}"${cur("nosotros")}>El taller</a>
         <a class="nav-link" href="${L("contacto.html")}"${cur("contacto")}>Contacto</a>
       </nav>
       <div class="header-actions">
@@ -326,7 +346,7 @@ function headerNav(depth, current, overHero) {
         ${megaCols}
         <a class="mega-promo" href="${L("servicios.html")}">
           ${pic(depth, CONTENT.about.homeImg || CONTENT.categories[0].heroImg, "", { sizes: "320px" })}
-          <span class="mega-promo-body"><strong>Todos los servicios</strong><span>Rotulación, vinilo, serigrafía y gran formato desde un mismo taller.</span></span>
+          <span class="mega-promo-body"><strong>Todos los servicios</strong><span>De un llavero a la furgoneta entera.</span></span>
         </a>
       </div>
     </div>
@@ -336,10 +356,11 @@ function headerNav(depth, current, overHero) {
       ${mobileGroups}
       <a class="mnav-link" href="${L("servicios.html")}">Todos los servicios</a>
       <a class="mnav-link" href="${L("trabajos.html")}">Trabajos</a>
-      <a class="mnav-link" href="${L("nosotros.html")}">Nosotros</a>
+      <a class="mnav-link" href="${L("nosotros.html")}">El taller</a>
       <a class="mnav-link" href="${L("contacto.html")}">Contacto</a>
       <div class="mnav-actions">
         <a class="btn btn-primary btn-block" href="${L("presupuesto.html")}">Pedir presupuesto</a>
+        <a class="btn btn-outline btn-block" href="${waHref()}" target="_blank" rel="noopener">${WHATSAPP_SVG} WhatsApp</a>
         <a class="btn btn-outline btn-block" href="tel:${BRAND.phoneHref}">${svgIcon("phone", 18)} Llamar al ${esc(BRAND.phoneDisplay)}</a>
       </div>
     </nav>
@@ -349,6 +370,7 @@ function headerNav(depth, current, overHero) {
 /* ---------------------------------------------------------------------------
    Footer
    --------------------------------------------------------------------------- */
+const SOCIAL_LABEL = { instagram: "Instagram", facebook: "Facebook" };
 function footer(depth) {
   const L = (p) => rel(depth, p);
   const services = CATEGORIES.map((cat) => `<li><a href="${L(cat.overview)}">${esc(cat.label)}</a></li>`).join("")
@@ -359,7 +381,8 @@ function footer(depth) {
       <div class="footer-grid">
         <div class="footer-brand">
           <img class="footer-logo" src="${L("assets/img/logo-white.png")}" alt="Seriart" width="177" height="160" loading="lazy">
-          <p>Rotulación, vinilo, serigrafía e impresión de gran formato. Diseñamos, fabricamos e instalamos desde nuestro taller de Dénia desde ${BRAND.founded}.</p>
+          <p>Taller de rotulación, vinilo, serigrafía y gran formato. En Dénia desde ${BRAND.founded}.</p>
+          ${BRAND.social.length ? `<p class="footer-social">${BRAND.social.map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener">${SOCIAL_LABEL[r.key]}</a>`).join("")}</p>` : ""}
         </div>
         <div class="footer-col">
           <h2>Servicios</h2>
@@ -369,7 +392,7 @@ function footer(depth) {
           <h2>Seriart</h2>
           <ul>
             <li><a href="${L("trabajos.html")}">Trabajos</a></li>
-            <li><a href="${L("nosotros.html")}">Nosotros</a></li>
+            <li><a href="${L("nosotros.html")}">El taller</a></li>
             <li><a href="${L("presupuesto.html")}">Pedir presupuesto</a></li>
             <li><a href="${L("contacto.html")}">Contacto y cómo llegar</a></li>
           </ul>
@@ -397,8 +420,15 @@ function footer(depth) {
   </footer>`;
 }
 
-function whatsappFloat() {
-  return `<a class="wa-float" href="${waHref()}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${WHATSAPP_SVG}</a>`;
+/* Always-at-hand contact. Phones: a two-button bar that slides in once the hero
+   is behind and steps aside at the closing block. Desktop: the WhatsApp circle.
+   Pages with a form go without the bar (opts.noBar). */
+function quickContact(depth, opts) {
+  return `<a class="wa-float" href="${waHref()}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${WHATSAPP_SVG}</a>${opts.noBar ? "" : `
+  <div class="cta-bar" data-cta-bar>
+    <a class="btn btn-wa" href="${waHref()}" target="_blank" rel="noopener">${WHATSAPP_SVG} WhatsApp</a>
+    <a class="btn btn-primary" href="${rel(depth, "presupuesto.html")}">Pedir presupuesto</a>
+  </div>`}`;
 }
 
 function lightboxMarkup() {
@@ -407,7 +437,10 @@ function lightboxMarkup() {
     <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="Imagen anterior">${svgIcon("prev", 24)}</button>
     <figure class="lb-figure">
       <img data-lb-img src="" alt="">
-      <figcaption><span data-lb-caption></span><span class="lb-count" data-lb-count></span></figcaption>
+      <figcaption>
+        <span class="lb-text"><span data-lb-caption></span><span class="lb-count" data-lb-count></span></span>
+        <a class="btn btn-sm btn-white" data-lb-cta href="${waHref()}" target="_blank" rel="noopener">${WHATSAPP_SVG} Quiero algo así</a>
+      </figcaption>
     </figure>
     <button class="lb-btn lb-next" type="button" data-lb-next aria-label="Imagen siguiente">${svgIcon("next", 24)}</button>
   </div>`;
@@ -427,21 +460,21 @@ function breadcrumb(depth, items) {
 }
 
 /* Full page shell. opts: title, description, canonical, ogImage, preload,
-   preloadSizes, current, overHero, noindex, bodyClass */
+   preloadSizes, current, overHero, noindex, bodyClass, noBar, crumbs, service, faqs */
 function page(depth, opts, bodyHtml) {
   return `<!doctype html>
 <html lang="es">
 <head>
   ${headBlock(depth, opts)}
-  ${schemaBlock()}
+  ${schemaBlock(opts)}
 </head>
-<body${opts.bodyClass ? ` class="${opts.bodyClass}"` : ""}>
+<body class="${[opts.bodyClass, opts.noBar ? "no-bar" : ""].filter(Boolean).join(" ")}">
   ${headerNav(depth, opts.current, opts.overHero)}
   <main id="main">
 ${bodyHtml}
   </main>
   ${footer(depth)}
-  ${whatsappFloat()}
+  ${quickContact(depth, opts)}
   ${lightboxMarkup()}
   ${scriptsBlock(depth)}
 </body>
@@ -466,61 +499,72 @@ function arrowLink(href, label, cls) {
   return `<a class="link-arrow${cls ? " " + cls : ""}" href="${href}">${esc(label)} ${svgIcon("arrow", 18)}</a>`;
 }
 
-/* Interior page hero. opts: crumbs, kicker, title, lead, image, imageAlt,
-   cta: {href,label} | false, secondary: {href,label} */
+/* Interior page hero. With a photo, it runs to the edge of the screen and the
+   colour meets it on the diagonal of the van's stripes. opts: crumbs, title,
+   lead, image, imageAlt, cta: {href,label} | false, secondary: {href,label,wa} */
+const HERO_SIZES = "(min-width: 960px) 54vw, 82vw";
 function pageHero(depth, opts) {
-  const cta = opts.cta === false ? "" : `<a class="btn btn-primary" href="${opts.cta ? opts.cta.href : rel(depth, "presupuesto.html")}">${esc(opts.cta ? opts.cta.label : "Pedir presupuesto")}</a>`;
-  const sec = opts.secondary ? `<a class="btn btn-outline" href="${opts.secondary.href}">${esc(opts.secondary.label)}</a>` : "";
+  const cta = opts.cta === false ? "" : `<a class="btn btn-primary btn-lg" href="${opts.cta ? opts.cta.href : rel(depth, "presupuesto.html")}">${esc(opts.cta ? opts.cta.label : "Pedir presupuesto")}</a>`;
+  const sec = !opts.secondary ? "" : opts.secondary.wa
+    ? `<a class="btn btn-outline btn-lg" href="${waHref(opts.secondary.wa)}" target="_blank" rel="noopener">${WHATSAPP_SVG} ${esc(opts.secondary.label)}</a>`
+    : `<a class="btn btn-outline btn-lg" href="${opts.secondary.href}">${esc(opts.secondary.label)}</a>`;
   const actions = cta || sec ? `<div class="page-hero-actions">${cta}${sec}</div>` : "";
   const media = opts.image
-    ? `<figure class="page-hero-figure${ratio(opts.image) < 1 ? " is-tall" : ""}">
-        <div class="page-hero-media">${pic(depth, opts.image, opts.imageAlt || "", { eager: true, sizes: "(min-width: 960px) 46vw, 100vw", attrs: focus(opts.image) })}</div>
-        ${opts.imageAlt ? `<figcaption>${esc(opts.imageAlt)}</figcaption>` : ""}
-      </figure>`
+    ? `<figure class="page-hero-figure">
+      <div class="page-hero-media">${pic(depth, opts.image, opts.imageAlt || "", { eager: true, sizes: HERO_SIZES, attrs: focus(opts.image) })}</div>
+      ${opts.imageAlt ? `<figcaption>${esc(opts.imageAlt)}</figcaption>` : ""}
+    </figure>`
     : "";
   return `  <section class="page-hero${opts.image ? " has-media" : ""}">
-    <div class="container page-hero-grid">
+    <div class="container">
       <div class="page-hero-text">
         ${breadcrumb(depth, opts.crumbs)}
-        ${opts.kicker ? `<p class="kicker">${esc(opts.kicker)}</p>` : ""}
         <h1>${opts.title}</h1>
         ${opts.lead ? `<p class="page-hero-lead">${esc(opts.lead)}</p>` : ""}
         ${actions}
       </div>
-      ${media}
     </div>
+    ${media}
   </section>`;
 }
 
-/* Two columns: copy on the left, "qué incluye" checklist on the right */
+/* Copy on the left, the kinds of work as a ruled list on the right */
 function introBlock(depth, opts) {
   const paras = opts.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
-  const list = (opts.types || []).map((t) => `<li>${svgIcon("check", 20)}<div><strong>${esc(t.title)}</strong><span>${esc(t.desc)}</span></div></li>`).join("");
+  const list = (opts.types || []).map((t) => `<li><strong>${esc(t.title)}</strong>${t.desc ? `<span>${esc(t.desc)}</span>` : ""}</li>`).join("");
   return `  <section class="section">
     <div class="container intro-split">
       <div class="intro-copy reveal">
-        <p class="kicker">${esc(opts.kicker || "En qué consiste")}</p>
         <h2>${esc(opts.heading)}</h2>
         ${paras}
       </div>
       ${list ? `<div class="intro-list reveal">
         <h3>${esc(opts.listTitle || "Qué hacemos")}</h3>
-        <ul class="checklist">${list}</ul>
+        <ul class="rows">${list}</ul>
       </div>` : ""}
     </div>
   </section>`;
 }
 
-function benefitsRow(depth, items, heading) {
-  const cells = items.map((it) => `<div class="benefit reveal">
-        <span class="benefit-icon">${svgIcon(it.icon, 22)}</span>
-        <h3>${esc(it.title)}</h3>
-        <p>${esc(it.desc)}</p>
-      </div>`).join("");
+/* Strong points of a category, as plain text */
+function pointsRow(items) {
+  return `<ul class="points">${items.map((it) => `<li class="reveal"><strong>${esc(it.title)}</strong><span>${esc(it.desc)}</span></li>`).join("")}</ul>`;
+}
+
+/* What makes the price go up or down, next to the two ways of asking for it */
+function priceBlock(depth, opts) {
+  const list = opts.factors.map((f) => `<li><strong>${esc(f.title)}</strong>${f.desc ? `<span>${esc(f.desc)}</span>` : ""}</li>`).join("");
   return `  <section class="section section-alt">
-    <div class="container">
-      ${sectionHead({ kicker: "Por qué Seriart", title: esc(heading || "Un solo taller, de principio a fin") })}
-      <div class="benefits">${cells}</div>
+    <div class="container price-split">
+      <div class="price-copy reveal">
+        <h2>De qué depende el precio</h2>
+        <p>Cada trabajo se presupuesta a medida. Si nos cuentas esto al escribirnos, te contestamos con un precio más ajustado.</p>
+        <div class="price-actions">
+          <a class="btn btn-primary" href="${rel(depth, "presupuesto.html")}?servicio=${opts.service}">Pedir presupuesto</a>
+          <a class="btn btn-outline" href="${waHref(opts.wa.text)}" target="_blank" rel="noopener">${WHATSAPP_SVG} ${esc(opts.wa.label)}</a>
+        </div>
+      </div>
+      <ol class="rows is-numbered reveal">${list}</ol>
     </div>
   </section>`;
 }
@@ -528,37 +572,31 @@ function benefitsRow(depth, items, heading) {
 /* Gallery that opens in the lightbox. images: [{src, alt}] */
 function galleryBlock(depth, opts) {
   const group = opts.group || "g";
-  return `  <section class="section">
+  return `  <section class="section section-flush">
     <div class="container">
-      ${sectionHead({ kicker: "Galería", title: esc(opts.heading), link: arrowLink(rel(depth, "trabajos.html"), "Ver todos los trabajos", "section-head-link") })}
-      ${photoRows(depth, opts.images, group)}
+      ${sectionHead({ title: esc(opts.heading), link: arrowLink(rel(depth, "trabajos.html") + (opts.filter ? "#" + opts.filter : ""), "Ver todos los trabajos", "section-head-link") })}
     </div>
+    <div class="bleed">${photoRows(depth, opts.images, group)}</div>
   </section>`;
 }
 
 const PROCESS_STEPS = [
-  { img: "peugeot-106-antes", title: "Nos cuentas la idea", desc: "Qué necesitas, en qué cantidad y para cuándo. Si hace falta, medimos o vemos el vehículo o la fachada." },
-  { img: "diseno-en-pantalla", title: "Diseño y prueba", desc: "Preparamos o adaptamos el diseño y te enseñamos una prueba antes de producir nada." },
-  { img: "villa-emilia-taller", title: "Fabricación en taller", desc: "Producimos en nuestro taller de Dénia, con control de calidad en cada pieza." },
-  { img: "canita-brava-instalacion", title: "Instalación y entrega", desc: "Instalamos en Dénia y alrededores o lo enviamos a cualquier punto de España." }
+  { title: "Nos cuentas la idea", desc: "Qué necesitas, en qué cantidad y para cuándo. Una foto y unas medidas aproximadas bastan para empezar." },
+  { title: "Ves una prueba", desc: "Preparamos o adaptamos el diseño y te lo enseñamos antes de producir nada." },
+  { title: "Lo hacemos y lo colocamos", desc: "Lo fabricamos en el taller. Instalamos en Dénia y alrededores, o te lo enviamos a cualquier punto de España." }
 ];
-function processPhoto(depth, name) {
-  const file = "assets/uploads/" + name + ".jpg";
-  if (!fs.existsSync(path.join(ROOT, file))) return ""; // deleted from the panel
-  return `<span class="step-media">${pic(depth, file, "", { sizes: "(min-width: 960px) 23vw, (min-width: 560px) 46vw, 100vw" })}</span>`;
+function processSteps() {
+  return `<ol class="steps">${PROCESS_STEPS.map((s, i) => `<li class="step">
+        <span class="step-num" aria-hidden="true">${i + 1}</span>
+        <div><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div>
+      </li>`).join("")}</ol>`;
 }
 function processBlock(depth, opts) {
   opts = opts || {};
-  const steps = PROCESS_STEPS.map((s, i) => `<li class="step reveal">
-        ${processPhoto(depth, s.img)}
-        <span class="step-num">${String(i + 1).padStart(2, "0")}</span>
-        <h3>${esc(s.title)}</h3>
-        <p>${esc(s.desc)}</p>
-      </li>`).join("");
   return `  <section class="section${opts.alt ? " section-alt" : ""}">
     <div class="container">
-      ${sectionHead({ kicker: "Cómo trabajamos", title: "De la idea a la instalación", text: opts.text || "Un único equipo se encarga de todo el proceso, así que siempre sabes con quién hablar." })}
-      <ol class="steps">${steps}</ol>
+      ${sectionHead({ title: "Tres pasos y colocado" })}
+      ${processSteps()}
     </div>
   </section>`;
 }
@@ -568,10 +606,9 @@ function faqBlock(depth, items) {
           <summary>${esc(it.q)}<span class="faq-icon" aria-hidden="true"></span></summary>
           <div class="faq-answer"><p>${esc(it.a)}</p></div>
         </details>`).join("");
-  return `  <section class="section section-alt">
+  return `  <section class="section">
     <div class="container faq-split">
       <div class="faq-aside">
-        <p class="kicker">Preguntas frecuentes</p>
         <h2>Lo que suelen preguntarnos</h2>
         <p>¿Tienes otra duda? Escríbenos y te contestamos lo antes posible.</p>
         <a class="btn btn-outline" href="${waHref("Hola, tengo una duda sobre un trabajo.")}" target="_blank" rel="noopener">${WHATSAPP_SVG} Preguntar por WhatsApp</a>
@@ -585,41 +622,36 @@ function faqBlock(depth, items) {
 function relatedBlock(depth, title, items) {
   const cards = items.map((it) => `<a class="related-card" href="${rel(depth, it.href)}">
         ${pic(depth, it.img, "", { sizes: "(min-width: 960px) 22vw, 50vw", attrs: focus(it.img) })}
-        <span>${esc(it.label)} ${svgIcon("arrow", 16)}</span>
+        <span>${esc(it.label)}&nbsp;${svgIcon("arrow", 16)}</span>
       </a>`).join("");
-  return `  <section class="section">
+  return `  <section class="section section-after">
     <div class="container">
-      ${sectionHead({ kicker: "Relacionado", title: esc(title) })}
+      ${sectionHead({ title: esc(title) })}
       <div class="related-grid">${cards}</div>
     </div>
   </section>`;
 }
 
-/* Closing contact block, same on every page. opts: title, text, service */
+/* Closing block, same on every page: the van's blue against the van itself.
+   opts: title, text, service */
+const CLOSING_PHOTO = "assets/uploads/furgoneta-seriart-trasera.jpg";
 function contactCta(depth, opts) {
   opts = opts || {};
   const q = opts.service ? "?servicio=" + opts.service : "";
-  return `  <section class="section section-cta">
+  const hasPhoto = fs.existsSync(path.join(ROOT, CLOSING_PHOTO));
+  return `  <section class="closing${hasPhoto ? " has-photo" : ""}" data-closing>
     <div class="container">
-      <div class="cta-box reveal">
-        <div class="cta-copy">
-          <p class="kicker">Presupuesto sin compromiso</p>
-          <h2>${esc(opts.title || "Cuéntanos tu proyecto")}</h2>
-          <p>${esc(opts.text || "Te respondemos con un presupuesto claro, detallado y sin compromiso.")}</p>
+      <div class="closing-copy reveal">
+        <h2>${esc(opts.title || "¿Empezamos con una foto?")}</h2>
+        <p>${esc(opts.text || "Mándanos la furgoneta, la fachada o la camiseta que tienes en la cabeza y te preparamos un presupuesto sin compromiso.")}</p>
+        <div class="closing-actions">
+          <a class="btn btn-white btn-lg" href="${waHref()}" target="_blank" rel="noopener">${WHATSAPP_SVG} WhatsApp</a>
+          <a class="btn btn-ghost btn-lg" href="${rel(depth, "presupuesto.html")}${q}">Pedir presupuesto</a>
         </div>
-        <div class="cta-actions">
-          <a class="cta-action is-primary" href="${rel(depth, "presupuesto.html")}${q}">
-            ${svgIcon("pen", 22)}<span><strong>Pedir presupuesto</strong><small>Formulario, 2 minutos</small></span>${svgIcon("arrow", 18)}
-          </a>
-          <a class="cta-action" href="${waHref()}" target="_blank" rel="noopener">
-            ${WHATSAPP_SVG}<span><strong>WhatsApp</strong><small>${esc(BRAND.whatsappDisplay)}</small></span>${svgIcon("arrow", 18)}
-          </a>
-          <a class="cta-action" href="tel:${BRAND.phoneHref}">
-            ${svgIcon("phone", 22)}<span><strong>Llamar</strong><small>${esc(BRAND.phoneDisplay)} · ${esc(BRAND.hours.replace("Lunes a viernes", "L–V"))}</small></span>${svgIcon("arrow", 18)}
-          </a>
-        </div>
+        <p class="closing-phone">O llámanos: <a href="tel:${BRAND.phoneHref}">${esc(BRAND.phoneDisplay)}</a><span>${esc(BRAND.hours)}</span></p>
       </div>
     </div>
+    ${hasPhoto ? `<div class="closing-media">${pic(depth, CLOSING_PHOTO, "", { sizes: "(min-width: 960px) 52vw, 100vw" })}</div>` : ""}
   </section>`;
 }
 
@@ -636,7 +668,7 @@ window.__SERIART__ = ${JSON.stringify(cfg, null, 2)};
 }
 
 module.exports = {
-  ROOT, OUT, V, BRAND, CONTENT, CATEGORIES, IMG_MANIFEST, usedOriginals, usedOpt, ratio, focus, justified, photoRows, workCard, esc, rel, write, waHref, pic, imgLargest, svgIcon, WHATSAPP_SVG,
-  page, pageHero, sectionHead, arrowLink, introBlock, benefitsRow, galleryBlock, processBlock, faqBlock,
+  ROOT, OUT, V, BRAND, CONTENT, CATEGORIES, IMG_MANIFEST, usedOriginals, usedOpt, ratio, focus, justified, photoRows, workCard, jobLinks, esc, rel, write, waHref, pic, imgLargest, svgIcon, WHATSAPP_SVG,
+  page, pageHero, sectionHead, arrowLink, introBlock, pointsRow, priceBlock, galleryBlock, processBlock, processSteps, faqBlock, HERO_SIZES,
   relatedBlock, contactCta, breadcrumb, writeRuntimeConfig
 };

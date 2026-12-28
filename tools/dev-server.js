@@ -4,6 +4,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const zlib = require("zlib");
 
 const root = path.join(__dirname, "..", "_site");
 const port = Number(process.argv[2] || process.env.PORT || 8765);
@@ -46,7 +47,13 @@ http.createServer(function (req, res) {
       return;
     }
     const ext = path.extname(filePath);
-    res.writeHead(200, { "Content-Type": TYPES[ext] || "application/octet-stream" });
+    const headers = { "Content-Type": TYPES[ext] || "application/octet-stream" };
+    /* Same compression as GitHub Pages, so local speed tests are realistic */
+    if (/\.(html|css|js|json|svg|xml|txt)$/.test(ext) && /gzip/.test(req.headers["accept-encoding"] || "")) {
+      headers["Content-Encoding"] = "gzip";
+      data = zlib.gzipSync(data);
+    }
+    res.writeHead(200, headers);
     res.end(data);
   });
 }).listen(port, function () {

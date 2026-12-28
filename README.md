@@ -18,13 +18,27 @@ _site/              ← web generada (no se sube a git)
 ## Cómo funciona
 
 1. Alguien guarda un cambio en el panel → Pages CMS hace un commit en `main`.
-2. El workflow `Publicar web` optimiza las fotos nuevas (WebP en 3 tamaños, con caché),
+2. El workflow `Publicar web` optimiza las fotos nuevas (WebP en 4 tamaños, con caché),
    genera las páginas en `_site/` y las publica en GitHub Pages. Tarda 1–2 minutos.
 
 La **estructura** (qué servicios existen, sus URLs y el diseño) está en el código
 (`tools/content.js`, `tools/generate-site.js`, `tools/build.js`). El panel solo
 edita contenido, así que no se puede romper la maqueta desde ahí. Si falta una
 foto o un campo, la web se genera igualmente y el aviso sale en el log del workflow.
+
+## Diseño
+
+La regla está al principio de `styles.css`: donde un color liso toca una foto, la junta es
+una diagonal con la inclinación de las franjas de la furgoneta. Las fotos van a sangre y
+sin esquinas redondeadas; solo se redondean botones y campos.
+
+Algunas piezas de la portada salen solas del contenido del panel:
+
+- **¿Qué quieres rotular?** usa la foto principal de cada servicio.
+- **Recién salido del taller**: trabajos marcados «Mostrar en inicio».
+- **Los números de carreras**: los 4 primeros trabajos de Competición con dorsal.
+  Si el dorsal solo tiene seises y nueves, gira al pasar el ratón.
+- **Pruébalo con tu nombre** usa la foto de «antes» del comparador para la opción «En el coche».
 
 ## Trabajar en local
 

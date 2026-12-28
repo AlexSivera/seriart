@@ -1,25 +1,21 @@
 [
   {
-    "imagen": "/assets/uploads/peugeot-106-capo.jpg",
-    "titulo": "Peugeot 106 de competición",
+    "imagen": "/assets/uploads/furgoneta-seyma-trasera.jpg",
+    "titulo": "Furgoneta de Seyma",
     "categoria": "vehiculos",
-    "inicio": false,
+    "inicio": true,
     "fotos": [
       {
-        "imagen": "/assets/uploads/peugeot-106-despues.jpg",
-        "pie": "El lateral, ya decorado"
+        "imagen": "/assets/uploads/furgoneta-seyma-lateral.jpg",
+        "pie": "Lateral"
       },
       {
-        "imagen": "/assets/uploads/peugeot-106-frontal.jpg",
+        "imagen": "/assets/uploads/furgoneta-seyma.jpg",
         "pie": "Frontal"
       },
       {
-        "imagen": "/assets/uploads/peugeot-106-trasera.jpg",
-        "pie": "Trasera"
-      },
-      {
-        "imagen": "/assets/uploads/peugeot-106-techo.jpg",
-        "pie": "Techo con dorsal"
+        "imagen": "/assets/uploads/furgoneta-seyma-perfil.jpg",
+        "pie": "Perfil completo"
       }
     ]
   },
@@ -48,22 +44,42 @@
     ]
   },
   {
-    "imagen": "/assets/uploads/vespa-73-escudo.jpg",
-    "titulo": "Vespa y casco con el 73",
-    "categoria": "vehiculos",
+    "imagen": "/assets/uploads/techo-impreso-paneles.jpg",
+    "titulo": "Techo impreso con el fondo del mar",
+    "categoria": "gran-formato",
     "inicio": true,
     "fotos": [
       {
-        "imagen": "/assets/uploads/vespa-73.jpg",
-        "pie": "La moto y el casco a juego"
+        "imagen": "/assets/uploads/techo-impreso.jpg",
+        "pie": "A medio montar"
       },
       {
-        "imagen": "/assets/uploads/vespa-73-casco.jpg",
-        "pie": "Dorsal en el cofano"
+        "imagen": "/assets/uploads/techo-impreso-montaje.jpg",
+        "pie": "Colocación de un paño"
       },
       {
-        "imagen": "/assets/uploads/vespa-73-casco-frontal.jpg",
-        "pie": "Franjas del casco"
+        "imagen": "/assets/uploads/techo-impreso-sala.jpg",
+        "pie": "Vista de la sala"
+      },
+      {
+        "imagen": "/assets/uploads/techo-impreso-detalle.jpg",
+        "pie": "Detalle"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/giuseppe-escaparate.jpg",
+    "titulo": "Escaparate de Giuseppe al Porto",
+    "categoria": "escaparates",
+    "inicio": true,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/giuseppe-perspectiva.jpg",
+        "pie": "La imagen cruza los tres cristales"
+      },
+      {
+        "imagen": "/assets/uploads/giuseppe-local.jpg",
+        "pie": "Vista desde el paseo"
       }
     ]
   },
@@ -84,64 +100,53 @@
     ]
   },
   {
-    "imagen": "/assets/uploads/furgoneta-seyma-trasera.jpg",
-    "titulo": "Furgoneta de Seyma",
-    "categoria": "vehiculos",
-    "inicio": false,
-    "fotos": [
-      {
-        "imagen": "/assets/uploads/furgoneta-seyma-lateral.jpg",
-        "pie": "Lateral"
-      },
-      {
-        "imagen": "/assets/uploads/furgoneta-seyma.jpg",
-        "pie": "Frontal"
-      },
-      {
-        "imagen": "/assets/uploads/furgoneta-seyma-perfil.jpg",
-        "pie": "Perfil completo"
-      }
-    ]
-  },
-  {
-    "imagen": "/assets/uploads/seat-clasico.jpg",
-    "titulo": "Nuestro SEAT clásico de rally",
-    "categoria": "vehiculos",
-    "inicio": false,
-    "fotos": [
-      {
-        "imagen": "/assets/uploads/seat-clasico-vinilo.jpg",
-        "pie": "Colocando el vinilo rojo"
-      },
-      {
-        "imagen": "/assets/uploads/seat-clasico-lateral.jpg",
-        "pie": "Lateral terminado"
-      },
-      {
-        "imagen": "/assets/uploads/seat-clasico-frontal.jpg",
-        "pie": "Frontal"
-      },
-      {
-        "imagen": "/assets/uploads/seat-clasico-derecha.jpg",
-        "pie": "Vista desde el otro lado"
-      }
-    ]
-  },
-  {
-    "imagen": "/assets/uploads/giuseppe-escaparate.jpg",
-    "titulo": "Escaparate de Giuseppe al Porto",
-    "categoria": "escaparates",
+    "imagen": "/assets/uploads/bolsas-sivera.jpg",
+    "titulo": "Bolsas serigrafiadas para Sivera",
+    "categoria": "serigrafia",
     "inicio": true,
     "fotos": [
       {
-        "imagen": "/assets/uploads/giuseppe-perspectiva.jpg",
-        "pie": "La imagen cruza los tres cristales"
-      },
-      {
-        "imagen": "/assets/uploads/giuseppe-local.jpg",
-        "pie": "Vista desde el paseo"
+        "imagen": "/assets/uploads/bolsas-sivera-secadero.jpg",
+        "pie": "En el secadero del taller"
       }
     ]
+  },
+  {
+    "imagen": "/assets/uploads/bambi-letras.jpg",
+    "titulo": "Escuela infantil Bambi",
+    "categoria": "fachadas",
+    "inicio": true,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/bambi-letras-calle.jpg",
+        "pie": "Letras corpóreas desde la calle"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/peugeot-106-capo.jpg",
+    "titulo": "Peugeot 106 de competición",
+    "categoria": "competicion",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/peugeot-106-despues.jpg",
+        "pie": "El lateral, ya decorado"
+      },
+      {
+        "imagen": "/assets/uploads/peugeot-106-frontal.jpg",
+        "pie": "Frontal"
+      },
+      {
+        "imagen": "/assets/uploads/peugeot-106-trasera.jpg",
+        "pie": "Trasera"
+      },
+      {
+        "imagen": "/assets/uploads/peugeot-106-techo.jpg",
+        "pie": "Techo con dorsal"
+      }
+    ],
+    "dorsal": "106"
   },
   {
     "imagen": "/assets/uploads/furgoneta-seriart.jpg",
@@ -164,50 +169,39 @@
     ]
   },
   {
-    "imagen": "/assets/uploads/bambi-letras.jpg",
-    "titulo": "Escuela infantil Bambi",
-    "categoria": "fachadas",
-    "inicio": true,
-    "fotos": [
-      {
-        "imagen": "/assets/uploads/bambi-letras-calle.jpg",
-        "pie": "Letras corpóreas desde la calle"
-      }
-    ]
-  },
-  {
-    "imagen": "/assets/uploads/bolsas-sivera.jpg",
-    "titulo": "Bolsas serigrafiadas para Sivera",
-    "categoria": "serigrafia",
+    "imagen": "/assets/uploads/vespa-73-escudo.jpg",
+    "titulo": "Vespa y casco con el 73",
+    "categoria": "competicion",
     "inicio": false,
     "fotos": [
       {
-        "imagen": "/assets/uploads/bolsas-sivera-secadero.jpg",
-        "pie": "En el secadero del taller"
+        "imagen": "/assets/uploads/vespa-73.jpg",
+        "pie": "La moto y el casco a juego"
+      },
+      {
+        "imagen": "/assets/uploads/vespa-73-casco.jpg",
+        "pie": "Dorsal en el cófano"
+      },
+      {
+        "imagen": "/assets/uploads/vespa-73-casco-frontal.jpg",
+        "pie": "Franjas del casco"
       }
-    ]
+    ],
+    "dorsal": "73"
   },
   {
-    "imagen": "/assets/uploads/casco-lezcano.jpg",
-    "titulo": "Casco y gorra de Lezcano",
+    "imagen": "/assets/uploads/camion-csr-cabina.jpg",
+    "titulo": "Camión de CSR Rallysport",
     "categoria": "vehiculos",
-    "inicio": true,
+    "inicio": false,
     "fotos": [
       {
-        "imagen": "/assets/uploads/casco-lezcano-visera.jpg",
-        "pie": "Frontal"
+        "imagen": "/assets/uploads/camion-csr-lateral.jpg",
+        "pie": "Lateral de la caja"
       },
       {
-        "imagen": "/assets/uploads/casco-lezcano-frontal.jpg",
-        "pie": "Lateral con la bandera"
-      },
-      {
-        "imagen": "/assets/uploads/casco-lezcano-detras.jpg",
-        "pie": "Parte trasera"
-      },
-      {
-        "imagen": "/assets/uploads/gorra-lezcano.jpg",
-        "pie": "La gorra a juego"
+        "imagen": "/assets/uploads/camion-csr-trasera.jpg",
+        "pie": "Plataforma trasera"
       }
     ]
   },
@@ -228,6 +222,27 @@
     ]
   },
   {
+    "imagen": "/assets/uploads/casco-66.jpg",
+    "titulo": "Casco 66, que del revés es 99",
+    "categoria": "competicion",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/casco-99.jpg",
+        "pie": "El otro lado"
+      },
+      {
+        "imagen": "/assets/uploads/casco-66-visera.jpg",
+        "pie": "Franjas"
+      },
+      {
+        "imagen": "/assets/uploads/casco-66-detras.jpg",
+        "pie": "Parte trasera"
+      }
+    ],
+    "dorsal": "66"
+  },
+  {
     "imagen": "/assets/uploads/trofeos-guadalest.jpg",
     "titulo": "Trofeos de metacrilato, Guadalest 2024",
     "categoria": "serigrafia",
@@ -240,66 +255,26 @@
     ]
   },
   {
-    "imagen": "/assets/uploads/techo-impreso-paneles.jpg",
-    "titulo": "Techo impreso con el fondo del mar",
-    "categoria": "gran-formato",
+    "imagen": "/assets/uploads/seat-clasico.jpg",
+    "titulo": "Nuestro SEAT clásico de rally",
+    "categoria": "competicion",
     "inicio": false,
     "fotos": [
       {
-        "imagen": "/assets/uploads/techo-impreso.jpg",
-        "pie": "A medio montar"
+        "imagen": "/assets/uploads/seat-clasico-vinilo.jpg",
+        "pie": "Colocando el vinilo rojo"
       },
       {
-        "imagen": "/assets/uploads/techo-impreso-montaje.jpg",
-        "pie": "Colocación de un paño"
+        "imagen": "/assets/uploads/seat-clasico-lateral.jpg",
+        "pie": "Lateral terminado"
       },
       {
-        "imagen": "/assets/uploads/techo-impreso-sala.jpg",
-        "pie": "Vista de la sala"
+        "imagen": "/assets/uploads/seat-clasico-frontal.jpg",
+        "pie": "Frontal"
       },
       {
-        "imagen": "/assets/uploads/techo-impreso-detalle.jpg",
-        "pie": "Detalle"
-      }
-    ]
-  },
-  {
-    "imagen": "/assets/uploads/camion-csr-cabina.jpg",
-    "titulo": "Camión de CSR Rallysport",
-    "categoria": "vehiculos",
-    "inicio": false,
-    "fotos": [
-      {
-        "imagen": "/assets/uploads/camion-csr-lateral.jpg",
-        "pie": "Lateral de la caja"
-      },
-      {
-        "imagen": "/assets/uploads/camion-csr-trasera.jpg",
-        "pie": "Plataforma trasera"
-      }
-    ]
-  },
-  {
-    "imagen": "/assets/uploads/agua-de-valencia.jpg",
-    "titulo": "Cartel de Agua de Valencia",
-    "categoria": "gran-formato",
-    "inicio": false,
-    "fotos": [
-      {
-        "imagen": "/assets/uploads/agua-de-valencia-calle.jpg",
-        "pie": "El cartel en la calle"
-      }
-    ]
-  },
-  {
-    "imagen": "/assets/uploads/tossal-gross-fachada.jpg",
-    "titulo": "Residencial Tossal Gross II",
-    "categoria": "fachadas",
-    "inicio": false,
-    "fotos": [
-      {
-        "imagen": "/assets/uploads/tossal-gross.jpg",
-        "pie": "Detalle del cajón"
+        "imagen": "/assets/uploads/seat-clasico-derecha.jpg",
+        "pie": "Vista desde el otro lado"
       }
     ]
   },
@@ -320,40 +295,41 @@
     ]
   },
   {
-    "imagen": "/assets/uploads/casco-66.jpg",
-    "titulo": "Casco 66, que del revés es 99",
-    "categoria": "vehiculos",
+    "imagen": "/assets/uploads/agua-de-valencia.jpg",
+    "titulo": "Cartel de Agua de Valencia",
+    "categoria": "gran-formato",
     "inicio": false,
     "fotos": [
       {
-        "imagen": "/assets/uploads/casco-99.jpg",
-        "pie": "El otro lado"
-      },
-      {
-        "imagen": "/assets/uploads/casco-66-visera.jpg",
-        "pie": "Franjas"
-      },
-      {
-        "imagen": "/assets/uploads/casco-66-detras.jpg",
-        "pie": "Parte trasera"
+        "imagen": "/assets/uploads/agua-de-valencia-calle.jpg",
+        "pie": "El cartel en la calle"
       }
     ]
   },
   {
-    "imagen": "/assets/uploads/prototipo-lateral.jpg",
-    "titulo": "Prototipo de competición",
-    "categoria": "vehiculos",
+    "imagen": "/assets/uploads/casco-lezcano.jpg",
+    "titulo": "Casco y gorra de Lezcano",
+    "categoria": "competicion",
     "inicio": false,
     "fotos": [
       {
-        "imagen": "/assets/uploads/prototipo-frontal.jpg",
+        "imagen": "/assets/uploads/casco-lezcano-visera.jpg",
         "pie": "Frontal"
       },
       {
-        "imagen": "/assets/uploads/prototipo-trasera.jpg",
-        "pie": "Trasera"
+        "imagen": "/assets/uploads/casco-lezcano-frontal.jpg",
+        "pie": "Lateral con la bandera"
+      },
+      {
+        "imagen": "/assets/uploads/casco-lezcano-detras.jpg",
+        "pie": "Parte trasera"
+      },
+      {
+        "imagen": "/assets/uploads/gorra-lezcano.jpg",
+        "pie": "La gorra a juego"
       }
-    ]
+    ],
+    "dorsal": "87"
   },
   {
     "imagen": "/assets/uploads/llaveros-villasmor-detalle.jpg",
@@ -364,6 +340,34 @@
       {
         "imagen": "/assets/uploads/llaveros-villasmor.jpg",
         "pie": "La serie completa"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/tossal-gross-fachada.jpg",
+    "titulo": "Residencial Tossal Gross II",
+    "categoria": "fachadas",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/tossal-gross.jpg",
+        "pie": "Detalle del cajón"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/prototipo-lateral.jpg",
+    "titulo": "Prototipo de competición",
+    "categoria": "competicion",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/prototipo-frontal.jpg",
+        "pie": "Frontal"
+      },
+      {
+        "imagen": "/assets/uploads/prototipo-trasera.jpg",
+        "pie": "Trasera"
       }
     ]
   },

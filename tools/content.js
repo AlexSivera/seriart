@@ -26,7 +26,8 @@ const WORK_CATEGORIES = [
   { key: "fachadas", label: "Fachadas y letras", filter: "Fachadas y letras" },
   { key: "escaparates", label: "Escaparates y vinilo", filter: "Escaparates y vinilo" },
   { key: "serigrafia", label: "Serigrafía y textil", filter: "Serigrafía" },
-  { key: "gran-formato", label: "Gran formato", filter: "Gran formato" }
+  { key: "gran-formato", label: "Gran formato", filter: "Gran formato" },
+  { key: "competicion", label: "Competición", filter: "Competición" }
 ];
 
 function readJson(rel, fallback) {
@@ -74,11 +75,13 @@ function loadPage(rel, slug, fallbackName) {
     lead: str(d.entradilla),
     heroImg: media(d.foto, rel + " (foto principal)"),
     heroAlt: str(d.pieFoto),
+    introTitle: str(d.subtitulo),
     intro: paragraphs(d.texto),
     types: textItems(d.tipos, "titulo", "texto"),
     gallery: gallery(d.galeria, rel),
     faqs: arr(d.preguntas).map((q) => ({ q: str(q && q.pregunta), a: str(q && q.respuesta) })).filter((q) => q.q && q.a),
-    benefits: arr(d.ventajas).map((v) => ({ icon: str(v && v.icono) || "check", title: str(v && v.titulo), desc: str(v && v.texto) })).filter((v) => v.title),
+    priceFactors: textItems(d.precio, "titulo", "texto"),
+    benefits: textItems(d.ventajas, "titulo", "texto"),
     metaTitle: str(seo.titulo) || nombre + " en Dénia — Seriart",
     metaDescription: str(seo.descripcion) || str(d.entradilla)
   };
@@ -107,6 +110,8 @@ function load() {
     hoursNote: str(s.horarioNota),
     legalName: str(empresa.nombreFiscal),
     taxId: str(empresa.nif),
+    social: ["instagram", "facebook"].map((k) => ({ key: k, url: str((s.redes || {})[k]) })).filter((r) => /^https?:\/\//.test(r.url)),
+    clients: arr(s.clientes).map(str).filter(Boolean),
     techniques: arr(s.tecnicas).map(str).filter(Boolean),
     /* Kept in config.json, outside the panel: Pages CMS drops hidden fields on save */
     web3formsKey: str(readJson("config.json", {}).web3formsKey),
@@ -141,6 +146,8 @@ function load() {
     const key = catKeys.indexOf(str(w.categoria)) !== -1 ? str(w.categoria) : "vehiculos";
     const cat = WORK_CATEGORIES.find((c) => c.key === key);
     return { src, title: str(w.titulo) || cat.label, cat: key, tag: cat.label, home: Boolean(w.inicio),
+      /* Race number: competition works that have one get a big number on the home */
+      number: str(w.dorsal).slice(0, 3),
       /* More photos of the same job: they open together in the lightbox */
       photos: gallery(w.fotos, "Trabajos (nº " + (i + 1) + ")") };
   }).filter(Boolean);

@@ -2,8 +2,9 @@
   "nombre": "Gran formato",
   "titulo": "Impresión de gran formato para eventos y comercios",
   "entradilla": "Lonas, banners, roll-ups y cartelería impresos a gran tamaño, listos para colgar en fachada, montar en un stand o instalar en la calle.",
-  "foto": "/assets/uploads/techo-impreso-detalle.jpg",
-  "pieFoto": "Detalle de la impresión del techo",
+  "foto": "/assets/uploads/techo-impreso-sala.jpg",
+  "pieFoto": "Techo impreso con el fondo del mar",
+  "subtitulo": "Lo que tiene que verse de lejos",
   "texto": "La impresión de gran formato cubre todo lo que necesita verse de lejos: una lona en una fachada, un roll-up en una feria o un cartel en un escaparate. Imprimimos en nuestro propio taller y controlamos el acabado de principio a fin.\n\nTrabajamos tanto proyectos puntuales, como un evento o una feria, como pedidos recurrentes para comercios y empresas que necesitan renovar su cartelería varias veces al año.",
   "tipos": [
     {
@@ -29,22 +30,18 @@
   ],
   "ventajas": [
     {
-      "icono": "layers",
       "titulo": "Impresión propia",
-      "texto": "Producción en nuestro taller, sin intermediarios."
+      "texto": "Imprimimos en nuestro taller de Dénia."
     },
     {
-      "icono": "clock",
       "titulo": "Plazos ajustados",
       "texto": "Útil para eventos y campañas con fecha fija."
     },
     {
-      "icono": "ruler",
       "titulo": "Grandes formatos",
       "texto": "Desde un roll-up hasta una lona de fachada."
     },
     {
-      "icono": "spark",
       "titulo": "Desde 2002",
       "texto": "Un único taller para todo el proyecto gráfico."
     }
@@ -61,10 +58,14 @@
     {
       "imagen": "/assets/uploads/etiquetas-ibrolux.jpg",
       "pie": "Adhesivos para Ibrolux"
+    },
+    {
+      "imagen": "/assets/uploads/techo-impreso-paneles.jpg",
+      "pie": "Techo impreso, ya montado"
     }
   ],
   "seo": {
-    "titulo": "Impresión de gran formato en Denia | Lonas, banners y roll-ups — Seriart",
-    "descripcion": "Impresión de gran formato en Denia, Alicante: lonas publicitarias, banners, roll-ups y cartelería para eventos, comercios y empresas."
+    "titulo": "Impresión de gran formato en Dénia | Lonas, banners y roll-ups — Seriart",
+    "descripcion": "Impresión de gran formato en Dénia, Alicante: lonas publicitarias, banners, roll-ups y cartelería para eventos, comercios y empresas."
   }
 }

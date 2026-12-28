@@ -4,6 +4,7 @@
   "entradilla": "Trofeos con la silueta y los colores de tu prueba, no los de un catálogo.",
   "foto": "/assets/uploads/trofeos-guadalest.jpg",
   "pieFoto": "Trofeos de metacrilato, Guadalest 2024",
+  "subtitulo": "Con la forma de tu prueba",
   "texto": "Un trofeo a medida cuenta de qué prueba viene. Recortamos el metacrilato con la forma que pida el evento, lo imprimimos a color y lo montamos sobre su base.\n\nLos preparamos por categorías y puestos, con todas las piezas de la misma familia.",
   "tipos": [
     {
@@ -21,6 +22,24 @@
     {
       "titulo": "Placas para fachada e interior",
       "texto": "Con separadores o adhesivas."
+    }
+  ],
+  "precio": [
+    {
+      "titulo": "Cuántos trofeos",
+      "texto": "Y en cuántas categorías y puestos se reparten."
+    },
+    {
+      "titulo": "El tamaño y el grosor",
+      "texto": "Del llavero al trofeo grande del primer puesto."
+    },
+    {
+      "titulo": "La forma",
+      "texto": "Un contorno propio lleva más trabajo de corte que un rectángulo."
+    },
+    {
+      "titulo": "La fecha de la entrega",
+      "texto": "Dinos el día de la prueba para organizar el trabajo."
     }
   ],
   "galeria": [

@@ -2,8 +2,9 @@
   "nombre": "Rótulos para negocios",
   "titulo": "Rótulos para negocios",
   "entradilla": "El rótulo de fachada es la primera impresión de tu negocio. Lo diseñamos, fabricamos e instalamos para que se vea bien de día y de noche.",
-  "foto": "/assets/uploads/mena-rotulo.jpg",
-  "pieFoto": "Rótulo del restaurante Mena",
+  "foto": "/assets/uploads/canita-brava.jpg",
+  "pieFoto": "Rótulo de Cañita Brava",
+  "subtitulo": "La fachada, como un conjunto",
   "texto": "Un rótulo mal resuelto pasa desapercibido; uno bien pensado hace que un negocio se identifique desde lejos. Trabajamos la fachada como un conjunto: rótulo principal, banderola lateral y señalética complementaria, con materiales adaptados a la exposición al sol y la lluvia.\n\nNos encargamos de la fabricación en taller y de la instalación en el propio local, coordinando horarios para no interferir con la actividad del negocio.",
   "tipos": [
     {
@@ -23,10 +24,28 @@
       "texto": "Cajones y letreros con iluminación LED para visibilidad nocturna."
     }
   ],
+  "precio": [
+    {
+      "titulo": "Las medidas",
+      "texto": "Una foto de la fachada con el ancho aproximado sirve para empezar."
+    },
+    {
+      "titulo": "Con luz o sin luz",
+      "texto": "Un rótulo luminoso lleva iluminación e instalación eléctrica."
+    },
+    {
+      "titulo": "El material",
+      "texto": "PVC, metacrilato u otros: cada uno se ve y envejece de una manera."
+    },
+    {
+      "titulo": "La altura",
+      "texto": "No se monta igual a dos metros del suelo que en una primera planta."
+    }
+  ],
   "galeria": [
     {
-      "imagen": "/assets/uploads/canita-brava.jpg",
-      "pie": "Rótulo redondo de Cañita Brava"
+      "imagen": "/assets/uploads/mena-rotulo.jpg",
+      "pie": "Rótulo del restaurante Mena"
     },
     {
       "imagen": "/assets/uploads/punta-benimaquia.jpg",
@@ -68,7 +87,7 @@
     }
   ],
   "seo": {
-    "titulo": "Rótulos para negocios en Denia | Fachadas y señalética — Seriart",
-    "descripcion": "Diseño, fabricación e instalación de rótulos para negocios en Denia, Alicante: fachadas, banderolas y señalética exterior."
+    "titulo": "Rótulos para negocios en Dénia | Fachadas y señalética — Seriart",
+    "descripcion": "Diseño, fabricación e instalación de rótulos para negocios en Dénia, Alicante: fachadas, banderolas y señalética exterior."
   }
 }

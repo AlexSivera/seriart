@@ -1,9 +1,10 @@
 {
   "nombre": "Letras corpóreas",
   "titulo": "Letras corpóreas",
-  "entradilla": "Letras en volumen que dan a tu fachada un acabado más sólido y profesional que un simple vinilo impreso.",
+  "entradilla": "Letras en volumen, con cuerpo y con sombra. Las de Villa Emilia salieron de nuestra mesa; las tuyas también pueden.",
   "foto": "/assets/uploads/bambi-letras.jpg",
   "pieFoto": "Letras corpóreas de la escuela infantil Bambi",
+  "subtitulo": "Letras que hacen sombra",
   "texto": "Las letras corpóreas aportan profundidad y presencia a una fachada. Las fabricamos a medida en PVC, metacrilato u otros materiales, con o sin iluminación interior, ajustando tamaño y tipografía al espacio disponible.\n\nEs una solución habitual para negocios que quieren un acabado más duradero y de mayor calidad percibida que la rotulación plana, especialmente en fachadas con buena visibilidad.",
   "tipos": [
     {
@@ -21,6 +22,24 @@
     {
       "titulo": "Logotipos en volumen",
       "texto": "Símbolos e iconos corporativos en 3D, a juego con las letras."
+    }
+  ],
+  "precio": [
+    {
+      "titulo": "Cuántas letras y de qué tamaño",
+      "texto": "Es lo que más pesa en el presupuesto."
+    },
+    {
+      "titulo": "El grosor y el material",
+      "texto": "PVC, metacrilato u otros, pintados en el color que necesites."
+    },
+    {
+      "titulo": "Con luz o sin luz",
+      "texto": "La luz puede salir por delante o por detrás, contra la pared."
+    },
+    {
+      "titulo": "Dónde van",
+      "texto": "Interior o exterior, y a qué altura hay que montarlas."
     }
   ],
   "galeria": [
@@ -64,7 +83,7 @@
     }
   ],
   "seo": {
-    "titulo": "Letras corpóreas en Denia | Rótulos 3D para fachadas — Seriart",
-    "descripcion": "Fabricación e instalación de letras corpóreas para fachadas de negocios en Denia, Alicante. Con y sin iluminación, a medida."
+    "titulo": "Letras corpóreas en Dénia | Rótulos 3D para fachadas — Seriart",
+    "descripcion": "Fabricación e instalación de letras corpóreas para fachadas de negocios en Dénia, Alicante. Con y sin iluminación, a medida."
   }
 }

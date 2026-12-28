@@ -4,6 +4,7 @@
   "entradilla": "Estampamos camisetas, sudaderas, polos y textil promocional con tintas de calidad que aguantan el lavado y el uso diario.",
   "foto": "/assets/uploads/bolsas-sivera.jpg",
   "pieFoto": "Bolsas serigrafiadas para Sivera",
+  "subtitulo": "El color se queda en la tela",
   "texto": "La serigrafía textil sigue siendo, después de más de veinte años, la técnica que mejor resultado da en prendas de uso continuo: el color queda integrado en la fibra y aguanta muchos más lavados que un vinilo o una impresión digital directa.\n\nPreparamos cada pedido a medida: elegimos el tipo de tinta según el tejido, hacemos una prueba de color si el pedido lo requiere y ajustamos el número de pantallas al diseño, desde un logotipo a una tinta hasta ilustraciones más complejas.",
   "tipos": [
     {
@@ -25,6 +26,24 @@
     {
       "titulo": "Bolsas y totebags",
       "texto": "Para tiendas, ferias y campañas de comunicación."
+    }
+  ],
+  "precio": [
+    {
+      "titulo": "Cuántas prendas",
+      "texto": "En serigrafía, cuantas más piezas iguales, menos cuesta cada una."
+    },
+    {
+      "titulo": "Cuántas tintas",
+      "texto": "Cada color lleva su pantalla."
+    },
+    {
+      "titulo": "Dónde va el dibujo",
+      "texto": "Pecho, espalda, manga o varias posiciones a la vez."
+    },
+    {
+      "titulo": "La prenda",
+      "texto": "Puedes traerla tú o la buscamos nosotros."
     }
   ],
   "galeria": [
@@ -60,7 +79,7 @@
     }
   ],
   "seo": {
-    "titulo": "Serigrafía textil en Denia | Camisetas y ropa personalizada — Seriart",
-    "descripcion": "Estampación serigráfica sobre camisetas, sudaderas y textil para empresas, comercios y eventos en Denia, Alicante. Tiradas cortas y grandes."
+    "titulo": "Serigrafía textil en Dénia | Camisetas y ropa personalizada — Seriart",
+    "descripcion": "Estampación serigráfica sobre camisetas, sudaderas y textil para empresas, comercios y eventos en Dénia, Alicante. Tiradas cortas y grandes."
   }
 }

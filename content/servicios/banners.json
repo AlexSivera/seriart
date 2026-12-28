@@ -4,6 +4,7 @@
   "entradilla": "Banners y pancartas para eventos, competiciones y campañas puntuales, listos para colgar o instalar el mismo día.",
   "foto": "/assets/uploads/villa-emilia-photocall.jpg",
   "pieFoto": "Photocall de Villa Emilia",
+  "subtitulo": "Colgarlo tiene que ser lo fácil",
   "texto": "Para un evento, una carrera popular o una campaña de pocos días, un banner o una pancarta resuelven la comunicación sin necesidad de una instalación permanente. Los preparamos con materiales ligeros, fáciles de transportar y de montar.\n\nAjustamos el acabado (ojales, dobladillo, varilla) al tipo de instalación que vayas a hacer, para que el montaje sea sencillo el día del evento.",
   "tipos": [
     {
@@ -21,6 +22,24 @@
     {
       "titulo": "Banderolas con varilla",
       "texto": "Fácil montaje en soportes verticales."
+    }
+  ],
+  "precio": [
+    {
+      "titulo": "Las medidas",
+      "texto": "Ancho por alto, aunque sea aproximado."
+    },
+    {
+      "titulo": "Cuántos",
+      "texto": "Uno para la meta o una serie para todo el recorrido."
+    },
+    {
+      "titulo": "Cómo se sujeta",
+      "texto": "Ojales, dobladillo o varilla."
+    },
+    {
+      "titulo": "La fecha",
+      "texto": "Dinos qué día es el evento y lo tenemos en cuenta."
     }
   ],
   "galeria": [
@@ -56,7 +75,7 @@
     }
   ],
   "seo": {
-    "titulo": "Banners y pancartas en Denia | Impresión para eventos — Seriart",
-    "descripcion": "Impresión de banners y pancartas en Denia, Alicante para eventos, exteriores y campañas publicitarias puntuales."
+    "titulo": "Banners y pancartas en Dénia | Impresión para eventos — Seriart",
+    "descripcion": "Impresión de banners y pancartas en Dénia, Alicante para eventos, exteriores y campañas publicitarias puntuales."
   }
 }
