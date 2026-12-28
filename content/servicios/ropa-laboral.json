@@ -2,7 +2,8 @@
   "nombre": "Ropa laboral personalizada",
   "titulo": "Ropa laboral personalizada",
   "entradilla": "Uniformes y prendas de trabajo con el logotipo de tu empresa, pensados para durar tantas jornadas como haga falta.",
-  "foto": "/assets/uploads/workwear.jpeg",
+  "foto": "/assets/uploads/chaqueta-garcia-pellicer.jpg",
+  "pieFoto": "Chaqueta de García Pellicer",
   "texto": "Una plantilla con la imagen de empresa bien puesta transmite algo que ningún cartel consigue: profesionalidad de un vistazo. Personalizamos polos, camisas, chaquetas, chalecos y ropa técnica con tu logotipo, en la posición y el tamaño que mejor encaje con cada prenda.\n\nTrabajamos tanto con prendas que nos facilita el cliente como con proveedores de ropa laboral, para que un mismo pedido incluya la prenda y la personalización sin que tengas que gestionar dos proveedores distintos.",
   "tipos": [
     {
@@ -24,16 +25,16 @@
   ],
   "galeria": [
     {
-      "imagen": "/assets/uploads/workwear.jpeg",
-      "pie": "Trabajadores con ropa laboral personalizada"
+      "imagen": "/assets/uploads/taller-mesa.jpg",
+      "pie": "Pedido de ropa en la mesa del taller"
     },
     {
-      "imagen": "/assets/uploads/about-team.jpg",
-      "pie": "Equipo con uniforme de empresa"
+      "imagen": "/assets/uploads/chaqueta-garcia-pellicer-entera.jpg",
+      "pie": "Logotipo a una tinta sobre la espalda"
     },
     {
-      "imagen": "/assets/uploads/workshop-machine.jpg",
-      "pie": "Taller de personalización textil"
+      "imagen": "/assets/uploads/gorras-seriart.jpg",
+      "pie": "Gorras con el logotipo de Seriart"
     }
   ],
   "preguntas": [

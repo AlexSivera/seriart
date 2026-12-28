@@ -1,0 +1,58 @@
+{
+  "nombre": "Trofeos y placas",
+  "titulo": "Trofeos y placas de metacrilato",
+  "entradilla": "Trofeos con la silueta y los colores de tu prueba, no los de un catálogo.",
+  "foto": "/assets/uploads/trofeos-guadalest.jpg",
+  "pieFoto": "Trofeos de metacrilato, Guadalest 2024",
+  "texto": "Un trofeo a medida cuenta de qué prueba viene. Recortamos el metacrilato con la forma que pida el evento, lo imprimimos a color y lo montamos sobre su base.\n\nLos preparamos por categorías y puestos, con todas las piezas de la misma familia.",
+  "tipos": [
+    {
+      "titulo": "Trofeos para pruebas deportivas",
+      "texto": "Por categoría y clasificación."
+    },
+    {
+      "titulo": "Placas de homenaje",
+      "texto": "Con nombre, fecha y dedicatoria."
+    },
+    {
+      "titulo": "Formas a medida",
+      "texto": "La silueta de un castillo, un logotipo o lo que necesites."
+    },
+    {
+      "titulo": "Placas para fachada e interior",
+      "texto": "Con separadores o adhesivas."
+    }
+  ],
+  "galeria": [
+    {
+      "imagen": "/assets/uploads/trofeos-guadalest-mesa.jpg",
+      "pie": "Todos los trofeos, listos para entregar"
+    },
+    {
+      "imagen": "/assets/uploads/trofeos-guadalest.jpg",
+      "pie": "Trofeos de metacrilato, Guadalest 2024"
+    },
+    {
+      "imagen": "/assets/uploads/placa-calle-mallol.jpg",
+      "pie": "Placa con separadores en la calle Mallol"
+    },
+    {
+      "imagen": "/assets/uploads/llaveros-villasmor-detalle.jpg",
+      "pie": "Detalle de los llaveros de VillasMor"
+    }
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Qué necesitáis para preparar los trofeos?",
+      "respuesta": "El cartel o logotipo de la prueba, la lista de categorías y puestos, y la fecha de entrega."
+    },
+    {
+      "pregunta": "¿Se puede poner el nombre de cada persona?",
+      "respuesta": "Sí, cada pieza puede llevar un texto distinto."
+    }
+  ],
+  "seo": {
+    "titulo": "Trofeos y placas de metacrilato en Dénia — Seriart",
+    "descripcion": "Trofeos y placas de metacrilato a medida en Dénia, Alicante, para pruebas deportivas, clubes y homenajes."
+  }
+}

@@ -1,74 +1,446 @@
 [
   {
-    "imagen": "/assets/uploads/hero-vehicle-wrap.jpg",
-    "titulo": "Rotulación integral de camión de reparto",
+    "imagen": "/assets/uploads/peugeot-106-capo.jpg",
+    "titulo": "Peugeot 106 de competición",
     "categoria": "vehiculos",
-    "inicio": true
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/peugeot-106-despues.jpg",
+        "pie": "El lateral, ya decorado"
+      },
+      {
+        "imagen": "/assets/uploads/peugeot-106-frontal.jpg",
+        "pie": "Frontal"
+      },
+      {
+        "imagen": "/assets/uploads/peugeot-106-trasera.jpg",
+        "pie": "Trasera"
+      },
+      {
+        "imagen": "/assets/uploads/peugeot-106-techo.jpg",
+        "pie": "Techo con dorsal"
+      }
+    ]
   },
   {
-    "imagen": "/assets/uploads/shop-storefront.jpg",
-    "titulo": "Rótulo de fachada para comercio",
+    "imagen": "/assets/uploads/canita-brava.jpg",
+    "titulo": "Rótulo de Cañita Brava",
     "categoria": "fachadas",
-    "inicio": true
+    "inicio": true,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/canita-brava-montaje.jpg",
+        "pie": "Montaje a pie de fachada"
+      },
+      {
+        "imagen": "/assets/uploads/canita-brava-instalacion.jpg",
+        "pie": "Instalación"
+      },
+      {
+        "imagen": "/assets/uploads/canita-brava-banderola.jpg",
+        "pie": "Banderola lateral"
+      },
+      {
+        "imagen": "/assets/uploads/canita-brava-pared.jpg",
+        "pie": "Rótulo colocado"
+      }
+    ]
   },
   {
-    "imagen": "/assets/uploads/workwear.jpeg",
-    "titulo": "Ropa laboral con logotipo",
-    "categoria": "serigrafia",
-    "inicio": true
+    "imagen": "/assets/uploads/vespa-73-escudo.jpg",
+    "titulo": "Vespa y casco con el 73",
+    "categoria": "vehiculos",
+    "inicio": true,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/vespa-73.jpg",
+        "pie": "La moto y el casco a juego"
+      },
+      {
+        "imagen": "/assets/uploads/vespa-73-casco.jpg",
+        "pie": "Dorsal en el cofano"
+      },
+      {
+        "imagen": "/assets/uploads/vespa-73-casco-frontal.jpg",
+        "pie": "Franjas del casco"
+      }
+    ]
   },
   {
-    "imagen": "/assets/uploads/channel-letters.jpg",
-    "titulo": "Letras corpóreas iluminadas",
+    "imagen": "/assets/uploads/mena-fachada.jpg",
+    "titulo": "Rótulo del restaurante Mena",
     "categoria": "fachadas",
-    "inicio": true
+    "inicio": true,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/mena-rotulo.jpg",
+        "pie": "Vista frontal"
+      },
+      {
+        "imagen": "/assets/uploads/mena-rotulo-cielo.jpg",
+        "pie": "Detalle del rótulo"
+      }
+    ]
   },
   {
-    "imagen": "/assets/uploads/outdoor-banner.jpg",
-    "titulo": "Pancarta para exterior",
-    "categoria": "gran-formato",
-    "inicio": true
-  },
-  {
-    "imagen": "/assets/uploads/car-wrap-detail.jpg",
-    "titulo": "Vinilo de color en turismo",
+    "imagen": "/assets/uploads/furgoneta-seyma-trasera.jpg",
+    "titulo": "Furgoneta de Seyma",
     "categoria": "vehiculos",
-    "inicio": false
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/furgoneta-seyma-lateral.jpg",
+        "pie": "Lateral"
+      },
+      {
+        "imagen": "/assets/uploads/furgoneta-seyma.jpg",
+        "pie": "Frontal"
+      },
+      {
+        "imagen": "/assets/uploads/furgoneta-seyma-perfil.jpg",
+        "pie": "Perfil completo"
+      }
+    ]
   },
   {
-    "imagen": "/assets/uploads/van-signage.jpg",
-    "titulo": "Rotulación parcial con logotipo",
+    "imagen": "/assets/uploads/seat-clasico.jpg",
+    "titulo": "Nuestro SEAT clásico de rally",
     "categoria": "vehiculos",
-    "inicio": false
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/seat-clasico-vinilo.jpg",
+        "pie": "Colocando el vinilo rojo"
+      },
+      {
+        "imagen": "/assets/uploads/seat-clasico-lateral.jpg",
+        "pie": "Lateral terminado"
+      },
+      {
+        "imagen": "/assets/uploads/seat-clasico-frontal.jpg",
+        "pie": "Frontal"
+      },
+      {
+        "imagen": "/assets/uploads/seat-clasico-derecha.jpg",
+        "pie": "Vista desde el otro lado"
+      }
+    ]
   },
   {
-    "imagen": "/assets/uploads/shop-window-vinyl.jpg",
-    "titulo": "Vinilo decorativo en escaparate",
+    "imagen": "/assets/uploads/giuseppe-escaparate.jpg",
+    "titulo": "Escaparate de Giuseppe al Porto",
     "categoria": "escaparates",
-    "inicio": false
+    "inicio": true,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/giuseppe-perspectiva.jpg",
+        "pie": "La imagen cruza los tres cristales"
+      },
+      {
+        "imagen": "/assets/uploads/giuseppe-local.jpg",
+        "pie": "Vista desde el paseo"
+      }
+    ]
   },
   {
-    "imagen": "/assets/uploads/tshirt-stack.jpg",
-    "titulo": "Camisetas serigrafiadas para evento",
+    "imagen": "/assets/uploads/furgoneta-seriart.jpg",
+    "titulo": "Nuestra propia furgoneta",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/furgoneta-seriart-trasera.jpg",
+        "pie": "Trasera"
+      },
+      {
+        "imagen": "/assets/uploads/furgoneta-seriart-puertas.jpg",
+        "pie": "Puertas traseras"
+      },
+      {
+        "imagen": "/assets/uploads/furgoneta-seriart-frontal.jpg",
+        "pie": "Frontal"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/bambi-letras.jpg",
+    "titulo": "Escuela infantil Bambi",
+    "categoria": "fachadas",
+    "inicio": true,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/bambi-letras-calle.jpg",
+        "pie": "Letras corpóreas desde la calle"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/bolsas-sivera.jpg",
+    "titulo": "Bolsas serigrafiadas para Sivera",
     "categoria": "serigrafia",
-    "inicio": false
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/bolsas-sivera-secadero.jpg",
+        "pie": "En el secadero del taller"
+      }
+    ]
   },
   {
-    "imagen": "/assets/uploads/screen-printing-process.jpg",
-    "titulo": "Estampación textil a una tinta",
+    "imagen": "/assets/uploads/casco-lezcano.jpg",
+    "titulo": "Casco y gorra de Lezcano",
+    "categoria": "vehiculos",
+    "inicio": true,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/casco-lezcano-visera.jpg",
+        "pie": "Frontal"
+      },
+      {
+        "imagen": "/assets/uploads/casco-lezcano-frontal.jpg",
+        "pie": "Lateral con la bandera"
+      },
+      {
+        "imagen": "/assets/uploads/casco-lezcano-detras.jpg",
+        "pie": "Parte trasera"
+      },
+      {
+        "imagen": "/assets/uploads/gorra-lezcano.jpg",
+        "pie": "La gorra a juego"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/aula-campus.jpg",
+    "titulo": "Letras de Aula Campus",
+    "categoria": "fachadas",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/aula-campus-lateral.jpg",
+        "pie": "Relieve de las letras"
+      },
+      {
+        "imagen": "/assets/uploads/aula-campus-recepcion.jpg",
+        "pie": "Vista completa"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/trofeos-guadalest.jpg",
+    "titulo": "Trofeos de metacrilato, Guadalest 2024",
     "categoria": "serigrafia",
-    "inicio": false
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/trofeos-guadalest-mesa.jpg",
+        "pie": "Listos para entregar"
+      }
+    ]
   },
   {
-    "imagen": "/assets/uploads/merch-items.jpg",
-    "titulo": "Merchandising personalizado",
-    "categoria": "serigrafia",
-    "inicio": false
-  },
-  {
-    "imagen": "/assets/uploads/large-format-banner.jpg",
-    "titulo": "Lona publicitaria de gran formato",
+    "imagen": "/assets/uploads/techo-impreso-paneles.jpg",
+    "titulo": "Techo impreso con el fondo del mar",
     "categoria": "gran-formato",
-    "inicio": false
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/techo-impreso.jpg",
+        "pie": "A medio montar"
+      },
+      {
+        "imagen": "/assets/uploads/techo-impreso-montaje.jpg",
+        "pie": "Colocación de un paño"
+      },
+      {
+        "imagen": "/assets/uploads/techo-impreso-sala.jpg",
+        "pie": "Vista de la sala"
+      },
+      {
+        "imagen": "/assets/uploads/techo-impreso-detalle.jpg",
+        "pie": "Detalle"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/camion-csr-cabina.jpg",
+    "titulo": "Camión de CSR Rallysport",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/camion-csr-lateral.jpg",
+        "pie": "Lateral de la caja"
+      },
+      {
+        "imagen": "/assets/uploads/camion-csr-trasera.jpg",
+        "pie": "Plataforma trasera"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/agua-de-valencia.jpg",
+    "titulo": "Cartel de Agua de Valencia",
+    "categoria": "gran-formato",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/agua-de-valencia-calle.jpg",
+        "pie": "El cartel en la calle"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/tossal-gross-fachada.jpg",
+    "titulo": "Residencial Tossal Gross II",
+    "categoria": "fachadas",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/tossal-gross.jpg",
+        "pie": "Detalle del cajón"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/punta-benimaquia.jpg",
+    "titulo": "Restaurante Punta Benimaquia",
+    "categoria": "fachadas",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/punta-benimaquia-arco.jpg",
+        "pie": "Arco de entrada"
+      },
+      {
+        "imagen": "/assets/uploads/punta-benimaquia-entrada.jpg",
+        "pie": "Acceso al restaurante"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/casco-66.jpg",
+    "titulo": "Casco 66, que del revés es 99",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/casco-99.jpg",
+        "pie": "El otro lado"
+      },
+      {
+        "imagen": "/assets/uploads/casco-66-visera.jpg",
+        "pie": "Franjas"
+      },
+      {
+        "imagen": "/assets/uploads/casco-66-detras.jpg",
+        "pie": "Parte trasera"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/prototipo-lateral.jpg",
+    "titulo": "Prototipo de competición",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/prototipo-frontal.jpg",
+        "pie": "Frontal"
+      },
+      {
+        "imagen": "/assets/uploads/prototipo-trasera.jpg",
+        "pie": "Trasera"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/llaveros-villasmor-detalle.jpg",
+    "titulo": "Llaveros de VillasMor",
+    "categoria": "serigrafia",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/llaveros-villasmor.jpg",
+        "pie": "La serie completa"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/life-concept.jpg",
+    "titulo": "Tienda Life Concept",
+    "categoria": "escaparates",
+    "inicio": false,
+    "fotos": []
+  },
+  {
+    "imagen": "/assets/uploads/circulos-retroiluminados.jpg",
+    "titulo": "Círculos retroiluminados para una oficina",
+    "categoria": "fachadas",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/oficina-circulos.jpg",
+        "pie": "En la oficina"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/franjas-deportivo.jpg",
+    "titulo": "Franjas para un deportivo",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/franjas-deportivo-techo.jpg",
+        "pie": "Franjas en el techo"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/chaqueta-garcia-pellicer-entera.jpg",
+    "titulo": "Chaquetas de García Pellicer",
+    "categoria": "serigrafia",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/chaqueta-garcia-pellicer.jpg",
+        "pie": "Detalle del logotipo"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/etiquetas-ibrolux.jpg",
+    "titulo": "Adhesivos para Ibrolux",
+    "categoria": "gran-formato",
+    "inicio": false,
+    "fotos": []
+  },
+  {
+    "imagen": "/assets/uploads/gorras-seriart.jpg",
+    "titulo": "Gorras del taller",
+    "categoria": "serigrafia",
+    "inicio": false,
+    "fotos": []
+  },
+  {
+    "imagen": "/assets/uploads/etiquetas-los-arcos.jpg",
+    "titulo": "Etiquetas del 50 aniversario de Los Arcos",
+    "categoria": "gran-formato",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/etiquetas-los-arcos-pliego.jpg",
+        "pie": "El pliego, antes de cortar"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/adhesivos-videovigilancia.jpg",
+    "titulo": "Adhesivos de videovigilancia",
+    "categoria": "gran-formato",
+    "inicio": false,
+    "fotos": []
   }
 ]

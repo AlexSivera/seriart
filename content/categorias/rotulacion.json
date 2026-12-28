@@ -2,7 +2,8 @@
   "nombre": "Rotulación y vinilo",
   "titulo": "Rotulación para vehículos, negocios y espacios",
   "entradilla": "Diseñamos, fabricamos e instalamos la rotulación de tu vehículo, tu fachada o tu escaparate, con materiales pensados para durar a la intemperie.",
-  "foto": "/assets/uploads/hero-vehicle-wrap.jpg",
+  "foto": "/assets/uploads/furgoneta-seriart.jpg",
+  "pieFoto": "La furgoneta de Seriart",
   "texto": "La rotulación es la parte más visible de una imagen de marca: un vehículo, una fachada o un escaparate bien rotulado comunica antes de que nadie lea una sola palabra. Nos encargamos de todo el proceso, desde el diseño hasta la instalación final.\n\nTrabajamos con vinilos, PVC, metacrilato y otros materiales resistentes a la intemperie, y nos desplazamos para instalar en Denia y alrededores, además de coordinar envíos e instalaciones en otros puntos de España.",
   "tipos": [
     {
@@ -24,6 +25,14 @@
     {
       "titulo": "Vinilos decorativos",
       "texto": "Interiores de oficina, comercio y espacios de trabajo."
+    },
+    {
+      "titulo": "Cascos y motos",
+      "texto": "Franjas, dorsales y logotipos a medida."
+    },
+    {
+      "titulo": "Señalética interior",
+      "texto": "Números, direcciones y placas para hoteles y oficinas."
     }
   ],
   "ventajas": [
@@ -50,16 +59,20 @@
   ],
   "galeria": [
     {
-      "imagen": "/assets/uploads/hero-vehicle-wrap.jpg",
-      "pie": "Rotulación de vehículo comercial"
+      "imagen": "/assets/uploads/peugeot-106-capo.jpg",
+      "pie": "Capó y techo del Peugeot 106"
     },
     {
-      "imagen": "/assets/uploads/channel-letters.jpg",
-      "pie": "Letras corpóreas iluminadas"
+      "imagen": "/assets/uploads/bambi-letras.jpg",
+      "pie": "Letras corpóreas de la escuela infantil Bambi"
     },
     {
-      "imagen": "/assets/uploads/shop-storefront.jpg",
-      "pie": "Rótulo de negocio"
+      "imagen": "/assets/uploads/giuseppe-escaparate.jpg",
+      "pie": "Escaparate de Giuseppe al Porto"
+    },
+    {
+      "imagen": "/assets/uploads/vespa-73-escudo.jpg",
+      "pie": "Vespa con franjas y dorsal 73"
     }
   ],
   "seo": {

@@ -2,7 +2,8 @@
   "nombre": "Gran formato",
   "titulo": "Impresión de gran formato para eventos y comercios",
   "entradilla": "Lonas, banners, roll-ups y cartelería impresos a gran tamaño, listos para colgar en fachada, montar en un stand o instalar en la calle.",
-  "foto": "/assets/uploads/large-format-banner.jpg",
+  "foto": "/assets/uploads/techo-impreso-detalle.jpg",
+  "pieFoto": "Detalle de la impresión del techo",
   "texto": "La impresión de gran formato cubre todo lo que necesita verse de lejos: una lona en una fachada, un roll-up en una feria o un cartel en un escaparate. Imprimimos en nuestro propio taller y controlamos el acabado de principio a fin.\n\nTrabajamos tanto proyectos puntuales, como un evento o una feria, como pedidos recurrentes para comercios y empresas que necesitan renovar su cartelería varias veces al año.",
   "tipos": [
     {
@@ -20,6 +21,10 @@
     {
       "titulo": "Cartelería",
       "texto": "Carteles y paneles para escaparates e interiores."
+    },
+    {
+      "titulo": "Etiquetas y adhesivos",
+      "texto": "Tiradas de pegatinas para producto, empresa y avisos."
     }
   ],
   "ventajas": [
@@ -46,16 +51,16 @@
   ],
   "galeria": [
     {
-      "imagen": "/assets/uploads/large-format-banner.jpg",
-      "pie": "Impresión de lona de gran formato"
+      "imagen": "/assets/uploads/agua-de-valencia.jpg",
+      "pie": "Cartel de Agua de Valencia en su marco"
     },
     {
-      "imagen": "/assets/uploads/poster-display.jpg",
-      "pie": "Roll-up para feria o evento"
+      "imagen": "/assets/uploads/villa-emilia-photocall.jpg",
+      "pie": "Photocall de Villa Emilia"
     },
     {
-      "imagen": "/assets/uploads/poster-display.jpg",
-      "pie": "Cartelería de gran formato"
+      "imagen": "/assets/uploads/etiquetas-ibrolux.jpg",
+      "pie": "Adhesivos para Ibrolux"
     }
   ],
   "seo": {

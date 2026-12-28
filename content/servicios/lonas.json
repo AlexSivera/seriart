@@ -2,7 +2,8 @@
   "nombre": "Lonas publicitarias",
   "titulo": "Lonas publicitarias",
   "entradilla": "Lonas de gran tamaño para fachadas, vallas y obras, impresas con materiales pensados para aguantar sol, lluvia y viento.",
-  "foto": "/assets/uploads/large-format-banner.jpg",
+  "foto": "/assets/uploads/techo-impreso-paneles.jpg",
+  "pieFoto": "Techo revestido con una imagen del mar",
   "texto": "Una lona bien impresa cubre una fachada entera con la imagen de una campaña, una obra o un evento. Usamos lonas de PVC con ojales reforzados, preparadas para instalarse a la intemperie durante semanas o meses sin perder color.\n\nNos encargamos del diseño, la impresión y, si el proyecto lo requiere, del montaje en altura con los medios adecuados.",
   "tipos": [
     {
@@ -24,16 +25,16 @@
   ],
   "galeria": [
     {
-      "imagen": "/assets/uploads/large-format-banner.jpg",
-      "pie": "Lona publicitaria de gran formato"
+      "imagen": "/assets/uploads/techo-impreso.jpg",
+      "pie": "El techo impreso, a medio montar"
     },
     {
-      "imagen": "/assets/uploads/outdoor-banner.jpg",
-      "pie": "Lona instalada en fachada"
+      "imagen": "/assets/uploads/techo-impreso-montaje.jpg",
+      "pie": "Colocación de uno de los paños"
     },
     {
-      "imagen": "/assets/uploads/workshop-machine.jpg",
-      "pie": "Impresión de gran formato en taller"
+      "imagen": "/assets/uploads/techo-impreso-detalle.jpg",
+      "pie": "Detalle de la impresión del techo"
     }
   ],
   "preguntas": [

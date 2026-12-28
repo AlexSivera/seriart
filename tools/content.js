@@ -15,9 +15,9 @@ function warn(msg) { warnings.push(msg); }
 
 /* Fixed structure: category → services (order = order on the site) */
 const STRUCTURE = [
-  { slug: "rotulacion", subs: ["vehiculos", "rotulos-negocios", "letras-corporeas", "escaparates", "vinilos"] },
-  { slug: "serigrafia", subs: ["textil", "ropa-laboral", "merchandising"] },
-  { slug: "gran-formato", subs: ["lonas", "banners", "roll-ups", "carteleria"] }
+  { slug: "rotulacion", subs: ["vehiculos", "rotulos-negocios", "letras-corporeas", "escaparates", "vinilos", "cascos-motos", "senaletica"] },
+  { slug: "serigrafia", subs: ["textil", "ropa-laboral", "merchandising", "trofeos-placas"] },
+  { slug: "gran-formato", subs: ["lonas", "banners", "roll-ups", "carteleria", "etiquetas"] }
 ];
 
 /* Portfolio categories (keys must match the select in .pages.yml) */
@@ -73,6 +73,7 @@ function loadPage(rel, slug, fallbackName) {
     title: str(d.titulo) || nombre,
     lead: str(d.entradilla),
     heroImg: media(d.foto, rel + " (foto principal)"),
+    heroAlt: str(d.pieFoto),
     intro: paragraphs(d.texto),
     types: textItems(d.tipos, "titulo", "texto"),
     gallery: gallery(d.galeria, rel),
@@ -106,11 +107,12 @@ function load() {
     hoursNote: str(s.horarioNota),
     legalName: str(empresa.nombreFiscal),
     taxId: str(empresa.nif),
+    techniques: arr(s.tecnicas).map(str).filter(Boolean),
     /* Kept in config.json, outside the panel: Pages CMS drops hidden fields on save */
     web3formsKey: str(readJson("config.json", {}).web3formsKey),
     heroVideo: {
       src: media(portada.video, "Datos generales (vídeo de portada)") || "",
-      poster: media(portada.imagen, "Datos generales (imagen de portada)") || "assets/uploads/hero-vehicle-wrap.jpg",
+      poster: media(portada.imagen, "Datos generales (imagen de portada)") || "assets/uploads/furgoneta-seriart.jpg",
       caption: str(portada.textoVideo)
     }
   };
@@ -138,7 +140,9 @@ function load() {
     }
     const key = catKeys.indexOf(str(w.categoria)) !== -1 ? str(w.categoria) : "vehiculos";
     const cat = WORK_CATEGORIES.find((c) => c.key === key);
-    return { src, title: str(w.titulo) || cat.label, cat: key, tag: cat.label, home: Boolean(w.inicio) };
+    return { src, title: str(w.titulo) || cat.label, cat: key, tag: cat.label, home: Boolean(w.inicio),
+      /* More photos of the same job: they open together in the lightbox */
+      photos: gallery(w.fotos, "Trabajos (nº " + (i + 1) + ")") };
   }).filter(Boolean);
 
   /* About page */
@@ -154,7 +158,26 @@ function load() {
     workshop: arr(n.fotosTaller).map((f, i) => media(f, "Nosotros (foto del taller " + (i + 1) + ")")).filter(Boolean)
   };
 
-  return { site, categories, services, works, about, WORK_CATEGORIES, warnings };
+  /* Featured project (home section + its own page) and before/after slider.
+     Both are left out of the site when their photos or titles are missing. */
+  const pr = readJson("content/proyecto.json", {});
+  const client = str(pr.cliente);
+  const blocks = arr(pr.bloques).map((b, i) => ({
+    title: str(b && b.titulo), text: str(b && b.texto), photos: gallery(b && b.fotos, "Proyecto destacado (bloque " + (i + 1) + ")")
+  })).filter((b) => b.title && b.photos.length);
+  const project = client && str(pr.titulo) && blocks.length ? {
+    client, kind: str(pr.tipo), title: str(pr.titulo), lead: str(pr.entradilla),
+    href: "trabajos/" + (client.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "proyecto") + ".html",
+    heroImg: media(pr.foto, "Proyecto destacado (foto principal)") || blocks[0].photos[0].src, heroAlt: str(pr.pieFoto),
+    cover: gallery(pr.portada, "Proyecto destacado (fotos para el inicio)"), blocks,
+    metaTitle: str((pr.seo || {}).titulo) || client + " — Seriart",
+    metaDescription: str((pr.seo || {}).descripcion) || str(pr.entradilla)
+  } : null;
+  const ad = readJson("content/antes-despues.json", {});
+  const compare = { title: str(ad.titulo), text: str(ad.texto), caption: str(ad.pie),
+    before: media(ad.antes, "Antes y después (antes)"), after: media(ad.despues, "Antes y después (después)") };
+
+  return { site, categories, services, works, about, project, compare: compare.before && compare.after ? compare : null, WORK_CATEGORIES, warnings };
 }
 
 module.exports = { load, STRUCTURE, WORK_CATEGORIES, warnings };

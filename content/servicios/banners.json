@@ -2,7 +2,8 @@
   "nombre": "Banners y pancartas",
   "titulo": "Banners y pancartas",
   "entradilla": "Banners y pancartas para eventos, competiciones y campañas puntuales, listos para colgar o instalar el mismo día.",
-  "foto": "/assets/uploads/outdoor-banner.jpg",
+  "foto": "/assets/uploads/villa-emilia-photocall.jpg",
+  "pieFoto": "Photocall de Villa Emilia",
   "texto": "Para un evento, una carrera popular o una campaña de pocos días, un banner o una pancarta resuelven la comunicación sin necesidad de una instalación permanente. Los preparamos con materiales ligeros, fáciles de transportar y de montar.\n\nAjustamos el acabado (ojales, dobladillo, varilla) al tipo de instalación que vayas a hacer, para que el montaje sea sencillo el día del evento.",
   "tipos": [
     {
@@ -24,16 +25,16 @@
   ],
   "galeria": [
     {
-      "imagen": "/assets/uploads/outdoor-banner.jpg",
-      "pie": "Pancarta de gran formato instalada"
+      "imagen": "/assets/uploads/villa-emilia-valla.jpg",
+      "pie": "Valla de carretera de Villa Emilia"
     },
     {
-      "imagen": "/assets/uploads/large-format-banner.jpg",
-      "pie": "Impresión de banner en taller"
+      "imagen": "/assets/uploads/villa-emilia-entrada.jpg",
+      "pie": "Carteles de la entrada de Villa Emilia"
     },
     {
-      "imagen": "/assets/uploads/poster-display.jpg",
-      "pie": "Banner para evento"
+      "imagen": "/assets/uploads/villa-emilia-cartel.jpg",
+      "pie": "Cartel de despedida de Villa Emilia"
     }
   ],
   "preguntas": [

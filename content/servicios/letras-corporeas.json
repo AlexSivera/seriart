@@ -2,7 +2,8 @@
   "nombre": "Letras corpóreas",
   "titulo": "Letras corpóreas",
   "entradilla": "Letras en volumen que dan a tu fachada un acabado más sólido y profesional que un simple vinilo impreso.",
-  "foto": "/assets/uploads/channel-letters.jpg",
+  "foto": "/assets/uploads/bambi-letras.jpg",
+  "pieFoto": "Letras corpóreas de la escuela infantil Bambi",
   "texto": "Las letras corpóreas aportan profundidad y presencia a una fachada. Las fabricamos a medida en PVC, metacrilato u otros materiales, con o sin iluminación interior, ajustando tamaño y tipografía al espacio disponible.\n\nEs una solución habitual para negocios que quieren un acabado más duradero y de mayor calidad percibida que la rotulación plana, especialmente en fachadas con buena visibilidad.",
   "tipos": [
     {
@@ -24,16 +25,24 @@
   ],
   "galeria": [
     {
-      "imagen": "/assets/uploads/channel-letters.jpg",
-      "pie": "Letras corpóreas iluminadas en fachada"
+      "imagen": "/assets/uploads/villa-emilia-taller-letras.jpg",
+      "pie": "Letras de Villa Emilia recién pintadas en el taller"
     },
     {
-      "imagen": "/assets/uploads/shop-storefront.jpg",
-      "pie": "Fachada con letras corpóreas"
+      "imagen": "/assets/uploads/aula-campus.jpg",
+      "pie": "Letras corpóreas de Aula Campus"
     },
     {
-      "imagen": "/assets/uploads/workshop-machine.jpg",
-      "pie": "Fabricación de letras en taller"
+      "imagen": "/assets/uploads/villa-emilia-103.jpg",
+      "pie": "Número de habitación en relieve, hotel Villa Emilia"
+    },
+    {
+      "imagen": "/assets/uploads/villa-emilia-bodega.jpg",
+      "pie": "Señal de la bodega, hotel Villa Emilia"
+    },
+    {
+      "imagen": "/assets/uploads/circulos-retroiluminados.jpg",
+      "pie": "Círculos retroiluminados en una oficina"
     }
   ],
   "preguntas": [

@@ -67,8 +67,9 @@ function waHref(text) {
 let IMG_MANIFEST = {};
 try { IMG_MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, ".cache/img/manifest.json"), "utf8")); } catch (e) { /* not generated yet */ }
 const usedOriginals = new Set();
+const usedOpt = new Set(); // optimised photos that some page shows: only these are deployed
 
-function optUrl(depth, m, w) { return rel(depth, "assets/opt/" + m.base + "-" + w + ".webp"); }
+function optUrl(depth, m, w) { usedOpt.add(m); return rel(depth, "assets/opt/" + m.base + "-" + w + ".webp"); }
 function srcUrl(depth, file) { usedOriginals.add(file); return rel(depth, file.split("/").map(encodeURIComponent).join("/")); }
 function imgLargest(depth, file) {
   const m = IMG_MANIFEST[file];
@@ -79,6 +80,7 @@ function imgLargest(depth, file) {
 function imgAbsolute(file) {
   const m = IMG_MANIFEST[file];
   if (!m || !m.widths.length) { usedOriginals.add(file); return BRAND.siteUrl + "/" + file; }
+  usedOpt.add(m);
   return BRAND.siteUrl + "/assets/opt/" + m.base + "-" + m.widths[Math.min(1, m.widths.length - 1)] + ".webp";
 }
 /* <img> with srcset. file = repo path; opts: sizes, eager, cls, attrs */
@@ -94,6 +96,72 @@ function pic(depth, file, alt, opts) {
   }
   const srcset = m.widths.map((w) => `${optUrl(depth, m, w)} ${w}w`).join(", ");
   return `<img${cls} src="${optUrl(depth, m, m.widths[0])}" srcset="${srcset}" sizes="${opts.sizes || "100vw"}" width="${m.w}" height="${m.h}" alt="${esc(alt)}" ${load} decoding="async"${extra}>`;
+}
+
+/* Width / height of a photo (4:3 when it isn't optimised yet) */
+function ratio(file) {
+  const m = IMG_MANIFEST[file];
+  return m && m.w && m.h ? m.w / m.h : 4 / 3;
+}
+/* Point of interest of photos whose subject isn't centred, for cropped frames */
+const FOCUS = {
+  "impresora-mimaki": "50% 22%", "bambi-letras": "50% 45%", "furgoneta-seriart": "62% 42%",
+  "mena-rotulo": "50% 100%", "chaqueta-garcia-pellicer": "50% 59%"
+};
+function focus(file) {
+  const f = FOCUS[path.basename(file || "").replace(/\.\w+$/, "")];
+  return f ? `style="object-position:${f}"` : "";
+}
+
+/* Justified photo rows: every photo keeps its own proportions and each row fills
+   the full width. On small screens the rows dissolve into a two-column grid.
+   items need a `src`; render(item, cls, style, sizes) returns the cell. */
+function justified(items, render, target) {
+  target = target || 3.2;
+  const rs = items.map((it) => Math.min(2, Math.max(0.56, ratio(it.src))));
+  const best = [0], cut = [0];
+  for (let end = 1; end <= rs.length; end++) {
+    best[end] = Infinity;
+    for (let start = end - 1, sum = 0; start >= 0; start--) {
+      sum += rs[start];
+      const cost = best[start] + Math.pow(sum - target, 2);
+      if (cost < best[end]) { best[end] = cost; cut[end] = start; }
+    }
+  }
+  const rows = [];
+  for (let end = rs.length; end > 0; end = cut[end]) rows.unshift([cut[end], end]);
+  /* Two-column packing for phones: a photo that would leave a hole takes the row */
+  const full = rs.map((r) => r > 1.15);
+  let open = -1;
+  rs.forEach((r, i) => {
+    if (r > 1.15) { if (open >= 0) full[open] = true; open = -1; } else open = open >= 0 ? -1 : i;
+  });
+  if (open >= 0) full[open] = true;
+  return `<div class="jgrid">${rows.map(([a, b]) => {
+    const sum = rs.slice(a, b).reduce((x, y) => x + y, 0);
+    const cells = items.slice(a, b).map((it, k) => {
+      const r = rs[a + k], share = r / sum;
+      const sizes = `(min-width: 1280px) ${Math.round(Math.min(1200, sum * 460) * share)}px, (min-width: 860px) ${Math.round(92 * share)}vw, ${full[a + k] ? 92 : 46}vw`;
+      return render(it, full[a + k] ? " is-full" : "", `--r:${r.toFixed(4)}`, sizes);
+    }).join("");
+    return `<div class="jrow" style="--sum:${sum.toFixed(3)}">${cells}</div>`;
+  }).join("")}</div>`;
+}
+/* Plain photos in justified rows, opening in the lightbox */
+function photoRows(depth, images, group, opts) {
+  opts = opts || {};
+  return justified(images, (im, cls, style, sizes) => `<a class="photo reveal-wipe${cls}" style="${style}" href="${imgLargest(depth, im.src)}" data-lightbox-item="${group}" data-caption="${esc(im.alt)}">${pic(depth, im.src, im.alt, { sizes })}${opts.captions ? `<span class="photo-cap">${esc(im.alt)}</span>` : ""}</a>`, opts.target);
+}
+/* A job: cover photo + the rest of its photos, hidden, in the same lightbox group */
+function workCard(depth, w, group, opts) {
+  const n = w.photos.length + 1;
+  const extra = w.photos.map((p) => `<a hidden href="${imgLargest(depth, p.src)}" data-lightbox-item="${group}" data-caption="${esc(w.title + " · " + p.alt)}"></a>`).join("");
+  return `<div class="work reveal${opts.cls || ""}"${opts.style ? ` style="${opts.style}"` : ""}${opts.filter ? ` data-filter-item="${w.cat}"` : ""}>
+        <a class="work-link" href="${imgLargest(depth, w.src)}" data-lightbox-item="${group}" data-caption="${esc(w.title)}">
+          <span class="work-media">${pic(depth, w.src, w.title, { sizes: opts.sizes })}${n > 1 ? `<span class="work-count">${n} fotos</span>` : ""}</span>
+          <span class="work-meta"><span class="tag">${esc(w.tag)}</span><strong>${esc(w.title)}</strong></span>
+        </a>${extra}
+      </div>`;
 }
 
 /* ---------------------------------------------------------------------------
@@ -323,7 +391,6 @@ function footer(depth) {
           <a href="${L("legal.html")}#aviso-legal">Aviso legal</a>
           <a href="${L("legal.html")}#privacidad">Privacidad</a>
           <a href="${L("legal.html")}#cookies">Cookies</a>
-          <a href="${L("creditos.html")}">Créditos</a>
         </nav>
       </div>
     </div>
@@ -406,7 +473,10 @@ function pageHero(depth, opts) {
   const sec = opts.secondary ? `<a class="btn btn-outline" href="${opts.secondary.href}">${esc(opts.secondary.label)}</a>` : "";
   const actions = cta || sec ? `<div class="page-hero-actions">${cta}${sec}</div>` : "";
   const media = opts.image
-    ? `<div class="page-hero-media">${pic(depth, opts.image, opts.imageAlt || "", { eager: true, sizes: "(min-width: 960px) 46vw, 100vw" })}</div>`
+    ? `<figure class="page-hero-figure${ratio(opts.image) < 1 ? " is-tall" : ""}">
+        <div class="page-hero-media">${pic(depth, opts.image, opts.imageAlt || "", { eager: true, sizes: "(min-width: 960px) 46vw, 100vw", attrs: focus(opts.image) })}</div>
+        ${opts.imageAlt ? `<figcaption>${esc(opts.imageAlt)}</figcaption>` : ""}
+      </figure>`
     : "";
   return `  <section class="page-hero${opts.image ? " has-media" : ""}">
     <div class="container page-hero-grid">
@@ -458,26 +528,29 @@ function benefitsRow(depth, items, heading) {
 /* Gallery that opens in the lightbox. images: [{src, alt}] */
 function galleryBlock(depth, opts) {
   const group = opts.group || "g";
-  const items = opts.images.map((im) => `<a class="gallery-item reveal-wipe" href="${imgLargest(depth, im.src)}" data-lightbox-item="${group}" data-caption="${esc(im.alt)}">
-        ${pic(depth, im.src, im.alt, { sizes: "(min-width: 960px) 30vw, (min-width: 640px) 45vw, 100vw" })}
-      </a>`).join("");
   return `  <section class="section">
     <div class="container">
       ${sectionHead({ kicker: "Galería", title: esc(opts.heading), link: arrowLink(rel(depth, "trabajos.html"), "Ver todos los trabajos", "section-head-link") })}
-      <div class="gallery-grid">${items}</div>
+      ${photoRows(depth, opts.images, group)}
     </div>
   </section>`;
 }
 
 const PROCESS_STEPS = [
-  { title: "Nos cuentas la idea", desc: "Qué necesitas, en qué cantidad y para cuándo. Si hace falta, medimos o vemos el vehículo o la fachada." },
-  { title: "Diseño y prueba", desc: "Preparamos o adaptamos el diseño y te enseñamos una prueba antes de producir nada." },
-  { title: "Fabricación en taller", desc: "Producimos en nuestro taller de Dénia, con control de calidad en cada pieza." },
-  { title: "Instalación y entrega", desc: "Instalamos en Dénia y alrededores o lo enviamos a cualquier punto de España." }
+  { img: "peugeot-106-antes", title: "Nos cuentas la idea", desc: "Qué necesitas, en qué cantidad y para cuándo. Si hace falta, medimos o vemos el vehículo o la fachada." },
+  { img: "diseno-en-pantalla", title: "Diseño y prueba", desc: "Preparamos o adaptamos el diseño y te enseñamos una prueba antes de producir nada." },
+  { img: "villa-emilia-taller", title: "Fabricación en taller", desc: "Producimos en nuestro taller de Dénia, con control de calidad en cada pieza." },
+  { img: "canita-brava-instalacion", title: "Instalación y entrega", desc: "Instalamos en Dénia y alrededores o lo enviamos a cualquier punto de España." }
 ];
+function processPhoto(depth, name) {
+  const file = "assets/uploads/" + name + ".jpg";
+  if (!fs.existsSync(path.join(ROOT, file))) return ""; // deleted from the panel
+  return `<span class="step-media">${pic(depth, file, "", { sizes: "(min-width: 960px) 23vw, (min-width: 560px) 46vw, 100vw" })}</span>`;
+}
 function processBlock(depth, opts) {
   opts = opts || {};
   const steps = PROCESS_STEPS.map((s, i) => `<li class="step reveal">
+        ${processPhoto(depth, s.img)}
         <span class="step-num">${String(i + 1).padStart(2, "0")}</span>
         <h3>${esc(s.title)}</h3>
         <p>${esc(s.desc)}</p>
@@ -511,7 +584,7 @@ function faqBlock(depth, items) {
 /* Related services strip. items: [{label, href, img}] */
 function relatedBlock(depth, title, items) {
   const cards = items.map((it) => `<a class="related-card" href="${rel(depth, it.href)}">
-        ${pic(depth, it.img, "", { sizes: "(min-width: 960px) 22vw, 50vw" })}
+        ${pic(depth, it.img, "", { sizes: "(min-width: 960px) 22vw, 50vw", attrs: focus(it.img) })}
         <span>${esc(it.label)} ${svgIcon("arrow", 16)}</span>
       </a>`).join("");
   return `  <section class="section">
@@ -563,7 +636,7 @@ window.__SERIART__ = ${JSON.stringify(cfg, null, 2)};
 }
 
 module.exports = {
-  ROOT, OUT, V, BRAND, CONTENT, CATEGORIES, IMG_MANIFEST, usedOriginals, esc, rel, write, waHref, pic, imgLargest, svgIcon, WHATSAPP_SVG,
+  ROOT, OUT, V, BRAND, CONTENT, CATEGORIES, IMG_MANIFEST, usedOriginals, usedOpt, ratio, focus, justified, photoRows, workCard, esc, rel, write, waHref, pic, imgLargest, svgIcon, WHATSAPP_SVG,
   page, pageHero, sectionHead, arrowLink, introBlock, benefitsRow, galleryBlock, processBlock, faqBlock,
   relatedBlock, contactCta, breadcrumb, writeRuntimeConfig
 };

@@ -2,7 +2,8 @@
   "nombre": "Roll-ups",
   "titulo": "Roll-ups",
   "entradilla": "Expositores enrollables, ligeros y fáciles de transportar, listos para montar en cualquier feria, tienda o presentación.",
-  "foto": "/assets/uploads/poster-display.jpg",
+  "foto": "/assets/uploads/impresora-mimaki.jpg",
+  "pieFoto": "Nuestra impresora de gran formato, en marcha",
   "texto": "El roll-up es el soporte más práctico para quien necesita comunicar en distintos sitios: cabe en su propia bolsa de transporte, se monta en menos de un minuto y se puede reutilizar tantas veces como haga falta.\n\nImprimimos la lona y montamos el mecanismo, listo para usar nada más recibirlo. También podemos preparar varias unidades con el mismo diseño para stands o puntos de venta múltiples.",
   "tipos": [
     {
@@ -22,20 +23,7 @@
       "texto": "Mismo diseño replicado en varias unidades."
     }
   ],
-  "galeria": [
-    {
-      "imagen": "/assets/uploads/poster-display.jpg",
-      "pie": "Roll-up montado en feria"
-    },
-    {
-      "imagen": "/assets/uploads/poster-display.jpg",
-      "pie": "Expositor de gran formato"
-    },
-    {
-      "imagen": "/assets/uploads/outdoor-banner.jpg",
-      "pie": "Soporte publicitario portátil"
-    }
-  ],
+  "galeria": [],
   "preguntas": [
     {
       "pregunta": "¿El roll-up incluye el mecanismo o solo la lona?",

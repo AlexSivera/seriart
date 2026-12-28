@@ -2,7 +2,8 @@
   "nombre": "Serigrafía",
   "titulo": "Serigrafía textil y merchandising con acabado de taller",
   "entradilla": "Impresión serigráfica sobre prendas y objetos promocionales, pensada para que la imagen de tu marca aguante lavados, uso diario y jornadas de trabajo.",
-  "foto": "/assets/uploads/screen-printing-process.jpg",
+  "foto": "/assets/uploads/bolsas-sivera-secadero.jpg",
+  "pieFoto": "Las bolsas en el secadero del taller",
   "texto": "La serigrafía es nuestro oficio desde 2002. Trabajamos con tintas de calidad textil e industrial que resisten el lavado y el roce, y con procesos que se adaptan tanto a una tirada de diez camisetas como a un pedido de varios cientos de prendas.\n\nCada encargo pasa por el mismo taller de Denia donde preparamos las pantallas, ajustamos los colores y revisamos la calidad prenda a prenda antes de entregarlo. Trabajamos con comercios, empresas, asociaciones, clubes y particulares de toda España.",
   "tipos": [
     {
@@ -28,6 +29,10 @@
     {
       "titulo": "Textil deportivo",
       "texto": "Equipaciones de clubes y grupos con numeración."
+    },
+    {
+      "titulo": "Trofeos y placas",
+      "texto": "Metacrilato cortado e impreso para pruebas y homenajes."
     }
   ],
   "ventajas": [
@@ -54,16 +59,20 @@
   ],
   "galeria": [
     {
-      "imagen": "/assets/uploads/tshirt-stack.jpg",
-      "pie": "Camisetas serigrafiadas apiladas"
+      "imagen": "/assets/uploads/bolsas-sivera.jpg",
+      "pie": "Bolsas serigrafiadas para Sivera"
     },
     {
-      "imagen": "/assets/uploads/screen-printing-process.jpg",
-      "pie": "Detalle de estampación textil"
+      "imagen": "/assets/uploads/gorras-seriart.jpg",
+      "pie": "Gorras con el logotipo de Seriart"
     },
     {
-      "imagen": "/assets/uploads/workshop-machine.jpg",
-      "pie": "Taller de serigrafía de Seriart"
+      "imagen": "/assets/uploads/chaqueta-garcia-pellicer-entera.jpg",
+      "pie": "Logotipo a una tinta sobre la espalda"
+    },
+    {
+      "imagen": "/assets/uploads/trofeos-guadalest.jpg",
+      "pie": "Trofeos de metacrilato, Guadalest 2024"
     }
   ],
   "seo": {

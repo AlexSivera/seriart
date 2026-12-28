@@ -11,8 +11,19 @@
   "horario": "Lunes a viernes, 8:00–14:00",
   "horarioNota": "Tardes con cita previa",
   "portada": {
-    "video": "/assets/video/timelapse-rotulacion-furgoneta.mp4",
-    "imagen": "/assets/uploads/hero-vehicle-wrap.jpg",
-    "textoVideo": "Timelapse: rotulación de una furgoneta en el taller"
-  }
+    "video": "",
+    "imagen": "/assets/uploads/furgoneta-seriart.jpg",
+    "textoVideo": "Nuestra furgoneta: también nos rotulamos a nosotros mismos"
+  },
+  "tecnicas": [
+    "Serigrafía",
+    "Tampografía",
+    "Rótulos",
+    "Vinilo termosoldable",
+    "Reclamos publicitarios",
+    "Impresión digital UVI",
+    "Laminado de gran formato",
+    "Impresión DTF",
+    "Rotulación de vehículos"
+  ]
 }

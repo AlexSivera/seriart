@@ -2,7 +2,8 @@
   "nombre": "Vehículos",
   "titulo": "Rotulación de vehículos",
   "entradilla": "Convierte tu furgoneta, coche o flota en un anuncio que se mueve por toda la ciudad, con vinilo resistente y una instalación cuidada.",
-  "foto": "/assets/uploads/hero-vehicle-wrap.jpg",
+  "foto": "/assets/uploads/peugeot-106-trasera.jpg",
+  "pieFoto": "Peugeot 106 de competición, terminado",
   "texto": "Un vehículo rotulado trabaja para tu marca cada vez que sale a la calle. Diseñamos la composición gráfica adaptada a la carrocería de cada vehículo y usamos vinilo de calidad profesional, resistente al sol, la lluvia y el lavado habitual.\n\nPodemos rotular un vehículo puntual o coordinar la imagen de una flota completa, manteniendo el mismo diseño y los mismos materiales en todas las unidades para que la imagen de empresa sea homogénea.",
   "tipos": [
     {
@@ -24,16 +25,40 @@
   ],
   "galeria": [
     {
-      "imagen": "/assets/uploads/car-wrap-detail.jpg",
-      "pie": "Vehículo con acabado personalizado"
+      "imagen": "/assets/uploads/furgoneta-seriart.jpg",
+      "pie": "La furgoneta de Seriart"
     },
     {
-      "imagen": "/assets/uploads/van-signage.jpg",
-      "pie": "Detalle de vinilo aplicado sobre carrocería"
+      "imagen": "/assets/uploads/furgoneta-seyma-lateral.jpg",
+      "pie": "Lateral de la furgoneta de Seyma"
     },
     {
-      "imagen": "/assets/uploads/hero-vehicle-wrap.jpg",
-      "pie": "Ejemplo de rotulación integral de vehículo"
+      "imagen": "/assets/uploads/furgoneta-seyma-trasera.jpg",
+      "pie": "Puertas traseras de la furgoneta de Seyma"
+    },
+    {
+      "imagen": "/assets/uploads/camion-csr-cabina.jpg",
+      "pie": "Cabina del camión de CSR Rallysport"
+    },
+    {
+      "imagen": "/assets/uploads/camion-csr-lateral.jpg",
+      "pie": "Lateral del camión de CSR Rallysport"
+    },
+    {
+      "imagen": "/assets/uploads/prototipo-frontal.jpg",
+      "pie": "Prototipo de competición decorado en rojo y negro"
+    },
+    {
+      "imagen": "/assets/uploads/peugeot-106-capo.jpg",
+      "pie": "Capó y techo del Peugeot 106"
+    },
+    {
+      "imagen": "/assets/uploads/franjas-deportivo.jpg",
+      "pie": "Franjas de capó en gris y rojo"
+    },
+    {
+      "imagen": "/assets/uploads/furgoneta-seriart-trasera.jpg",
+      "pie": "Trasera de la furgoneta de Seriart"
     }
   ],
   "preguntas": [

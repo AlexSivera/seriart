@@ -5,7 +5,7 @@ El contenido se edita desde **Pages CMS** y GitHub publica la web sola en cada c
 
 ```
 content/            ← textos y datos editables (JSON), los edita Pages CMS
-assets/uploads/     ← fotos (las sube Pages CMS)
+assets/uploads/     ← fotos (las sube Pages CMS); inventario en docs/image-sources.md
 assets/video/       ← vídeo de portada (lo sube Pages CMS)
 assets/img/         ← logo y favicon
 styles.css, main.js ← diseño y comportamiento

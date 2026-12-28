@@ -1,0 +1,66 @@
+{
+  "nombre": "Señalética interior",
+  "titulo": "Señalética para hoteles, oficinas y locales",
+  "entradilla": "Números de habitación, direcciones, placas y nombres de sala con la misma imagen que tu marca.",
+  "foto": "/assets/uploads/villa-emilia-bodega.jpg",
+  "pieFoto": "Señal de la bodega, hotel Villa Emilia",
+  "texto": "Una buena señal se entiende sin pararse a leerla y, además, parece parte del edificio. Preparamos números, flechas, placas y letras en relieve con la tipografía y el acabado de tu marca.\n\nPodemos resolver una sola placa o el recorrido completo de un hotel: de la carretera a la recepción y de la recepción a la habitación.",
+  "tipos": [
+    {
+      "titulo": "Números y nombres de sala",
+      "texto": "Habitaciones, despachos, consultas."
+    },
+    {
+      "titulo": "Direcciones y flechas",
+      "texto": "Para que nadie tenga que preguntar."
+    },
+    {
+      "titulo": "Placas",
+      "texto": "Con separadores, para fachada o interior."
+    },
+    {
+      "titulo": "Carteles indicadores",
+      "texto": "En el exterior, desde la carretera hasta la puerta."
+    }
+  ],
+  "galeria": [
+    {
+      "imagen": "/assets/uploads/villa-emilia-pasillo.jpg",
+      "pie": "Direcciones a las habitaciones, hotel Villa Emilia"
+    },
+    {
+      "imagen": "/assets/uploads/villa-emilia-restaurante.jpg",
+      "pie": "Entrada al restaurante, hotel Villa Emilia"
+    },
+    {
+      "imagen": "/assets/uploads/villa-emilia-103.jpg",
+      "pie": "Número de habitación en relieve, hotel Villa Emilia"
+    },
+    {
+      "imagen": "/assets/uploads/villa-emilia-habitaciones.jpg",
+      "pie": "Subida a las habitaciones, hotel Villa Emilia"
+    },
+    {
+      "imagen": "/assets/uploads/placa-calle-mallol.jpg",
+      "pie": "Placa con separadores en la calle Mallol"
+    },
+    {
+      "imagen": "/assets/uploads/villa-emilia-cartel.jpg",
+      "pie": "Cartel de despedida de Villa Emilia"
+    }
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Hacéis la señalización completa de un edificio?",
+      "respuesta": "Sí. En el hotel Villa Emilia preparamos desde los carteles de la carretera hasta los números de las habitaciones."
+    },
+    {
+      "pregunta": "¿Puedo pedir solo una placa?",
+      "respuesta": "Claro. Dinos el texto, la medida aproximada y dónde irá colocada."
+    }
+  ],
+  "seo": {
+    "titulo": "Señalética para hoteles y oficinas en Dénia — Seriart",
+    "descripcion": "Números de habitación, placas, flechas y letras en relieve para hoteles, oficinas y locales en Dénia, Alicante."
+  }
+}

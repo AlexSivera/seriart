@@ -7,7 +7,7 @@ const path = require("path");
 const G = require("./generate-site.js");
 const { esc, rel, write, waHref, pic, imgLargest, svgIcon, WHATSAPP_SVG, page, pageHero, sectionHead, arrowLink,
   introBlock, benefitsRow, galleryBlock, processBlock, faqBlock, relatedBlock, contactCta, BRAND, CATEGORIES,
-  CONTENT, ROOT, OUT } = G;
+  CONTENT, ROOT, OUT, ratio, focus, justified, photoRows, workCard } = G;
 
 console.log("Building Seriart static site...\n");
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -55,7 +55,7 @@ ALL_SUBSERVICES.forEach(function (sub) {
     .map((s) => ({ label: s.label, href: subHref(s), img: s.heroImg }));
   const body = [
     pageHero(1, {
-      crumbs, kicker: cat.label, title: esc(sub.title), lead: sub.lead, image: sub.heroImg, imageAlt: sub.label,
+      crumbs, kicker: cat.label, title: esc(sub.title), lead: sub.lead, image: sub.heroImg, imageAlt: sub.heroAlt,
       cta: { href: rel(1, "presupuesto.html") + "?servicio=" + sub.slug, label: "Pedir presupuesto" },
       secondary: { href: rel(1, "trabajos.html"), label: "Ver trabajos" }
     }),
@@ -80,7 +80,7 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
   const subs = ALL_SUBSERVICES.filter((s) => s.cat.slug === slug);
   const crumbs = [{ label: "Inicio", href: "index.html" }, { label: "Servicios", href: "servicios.html" }, { label: cat.label }];
   const cards = subs.map((s) => `<a class="svc-card reveal" href="${rel(1, subHref(s))}">
-        <span class="svc-card-media">${pic(1, s.heroImg, "", { sizes: "(min-width: 960px) 30vw, (min-width: 640px) 45vw, 100vw" })}</span>
+        <span class="svc-card-media">${pic(1, s.heroImg, "", { sizes: "(min-width: 960px) 30vw, (min-width: 640px) 45vw, 100vw", attrs: focus(s.heroImg) })}</span>
         <span class="svc-card-body">
           <h3>${esc(s.label)}</h3>
           <span>${esc(s.lead)}</span>
@@ -90,7 +90,7 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
 
   const body = [
     pageHero(1, {
-      crumbs, kicker: "Servicios", title: esc(cat.title), lead: cat.lead, image: cat.heroImg, imageAlt: cat.label,
+      crumbs, kicker: "Servicios", title: esc(cat.title), lead: cat.lead, image: cat.heroImg, imageAlt: cat.heroAlt,
       cta: { href: rel(1, "presupuesto.html") + "?servicio=" + slug, label: "Pedir presupuesto" }
     }),
     `  <section class="section">
@@ -154,13 +154,54 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
 /* ===========================================================================
    Home (depth 0)
    =========================================================================== */
+/* Before / after slider. Works with mouse, touch and keyboard (main.js) */
+function compareBlock(c) {
+  const sizes = "(min-width: 1280px) 1200px, 94vw";
+  return `  <section class="section section-alt">
+    <div class="container">
+      ${sectionHead({ kicker: "Antes y después", title: esc(c.title), text: c.text, split: true })}
+      <figure class="compare-figure reveal">
+        <div class="compare" data-compare style="--r:${ratio(c.after).toFixed(4)}">
+          ${pic(0, c.after, c.caption + ", después de rotularlo", { sizes })}
+          ${pic(0, c.before, c.caption + ", antes de rotularlo", { sizes, cls: "compare-before" })}
+          <span class="compare-label is-before" aria-hidden="true">Antes</span><span class="compare-label is-after" aria-hidden="true">Después</span>
+          <span class="compare-line" aria-hidden="true"><span>${svgIcon("prev", 18)}${svgIcon("next", 18)}</span></span>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+        </div>
+        ${c.caption ? `<figcaption>${esc(c.caption)}</figcaption>` : ""}
+      </figure>
+    </div>
+  </section>`;
+}
+
+/* Featured project: dark band with its four cover photos */
+function projectBlock(p) {
+  const href = rel(0, p.href);
+  const photos = p.cover.length ? p.cover : p.blocks[0].photos;
+  return `  <section class="section section-dark">
+    <div class="container">
+      <div class="project-head">
+        <div>
+          <p class="kicker">${esc([p.kind, p.client].filter(Boolean).join(" "))}</p>
+          <h2><a href="${href}">${esc(p.title)}</a></h2>
+        </div>
+        <div>
+          <p class="section-lead">${esc(p.lead)}</p>
+          <a class="btn btn-light" href="${href}">Ver el proyecto completo ${svgIcon("arrow", 18)}</a>
+        </div>
+      </div>
+      ${justified(photos, (im, cls, style, sizes) => `<a class="photo reveal-wipe${cls}" style="${style}" href="${href}">${pic(0, im.src, "", { sizes })}<span class="photo-cap">${esc(im.alt)}</span></a>`, 3.4)}
+    </div>
+  </section>`;
+}
+
 (function buildHome() {
   const video = BRAND.heroVideo;
   const hasVideo = Boolean(video.src);
 
   const hero = `  <section class="hero${hasVideo ? " has-video" : ""}">
     <div class="hero-media">
-      ${pic(0, video.poster, "Rotulación de un vehículo comercial", { eager: true, sizes: "100vw", cls: "hero-poster" })}
+      ${pic(0, video.poster, hasVideo ? "Rotulación de un vehículo comercial" : video.caption, { eager: true, sizes: "100vw", cls: "hero-poster", attrs: focus(video.poster) })}
       ${hasVideo ? `<video class="hero-video" data-hero-video muted loop playsinline preload="none" aria-hidden="true">
         <source src="${rel(0, video.src)}" type="${/\.webm$/i.test(video.src) ? "video/webm" : "video/mp4"}">
       </video>` : ""}
@@ -181,7 +222,7 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
           <span class="i-pause">${svgIcon("pause", 18)}</span><span class="i-play">${svgIcon("play", 18)}</span>
         </button>
         <span>${esc(video.caption)}</span>
-      </div>` : ""}
+      </div>` : video.caption ? `<p class="hero-caption">${esc(video.caption)}</p>` : ""}
     </div>
     <div class="hero-facts">
       <ul class="container">
@@ -202,7 +243,7 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
     { label: "Serigrafía y ropa laboral", desc: "Camisetas, uniformes y merchandising.", href: "servicios/serigrafia.html", img: svc("ropa-laboral").heroImg, size: "wide" },
     { label: "Gran formato", desc: "Lonas, banners, roll-ups y cartelería.", href: "servicios/gran-formato.html", img: CATEGORY_CONTENT["gran-formato"].heroImg, size: "wide" }
   ].map((t) => `<a class="tile tile-${t.size} reveal-wipe" href="${rel(0, t.href)}">
-        ${pic(0, t.img, "", { sizes: t.size === "xl" ? "(min-width: 960px) 50vw, 100vw" : t.size === "wide" ? "(min-width: 960px) 50vw, 100vw" : "(min-width: 960px) 25vw, 50vw" })}
+        ${pic(0, t.img, "", { sizes: t.size === "xl" ? "(min-width: 960px) 50vw, 100vw" : t.size === "wide" ? "(min-width: 960px) 50vw, 100vw" : "(min-width: 960px) 25vw, 50vw", attrs: focus(t.img) })}
         <span class="tile-body">
           <strong>${esc(t.label)}</strong>
           ${t.desc ? `<span>${esc(t.desc)}</span>` : ""}
@@ -210,12 +251,9 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
         <span class="tile-arrow">${svgIcon("arrow", 20)}</span>
       </a>`).join("");
 
-  /* Works marked "mostrar en inicio" first, topped up with the rest, max 5 */
-  const homeWorks = CONTENT.works.filter((w) => w.home).concat(CONTENT.works.filter((w) => !w.home)).slice(0, 5);
-  const works = homeWorks.map((w, i) => `<a class="work${i === 0 ? " work-lead" : ""} reveal" href="${imgLargest(0, w.src)}" data-lightbox-item="home" data-caption="${esc(w.title)}">
-        <span class="work-media">${pic(0, w.src, w.title, { sizes: i === 0 ? "(min-width: 960px) 58vw, 100vw" : "(min-width: 960px) 20vw, 50vw" })}</span>
-        <span class="work-meta"><span class="tag">${esc(w.tag)}</span><strong>${esc(w.title)}</strong></span>
-      </a>`).join("");
+  /* Works marked "mostrar en inicio" first, topped up with the rest, max 6 */
+  const homeWorks = CONTENT.works.filter((w) => w.home).concat(CONTENT.works.filter((w) => !w.home)).slice(0, 6);
+  const works = justified(homeWorks, (w, cls, style, sizes) => workCard(0, w, "home-" + homeWorks.indexOf(w), { cls, style, sizes }), 2.6);
 
   const sectors = ["Hostelería", "Comercio", "Construcción", "Transporte y reparto", "Eventos", "Clubes y asociaciones", "Administración"];
 
@@ -228,14 +266,16 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
       <div class="section-foot">${arrowLink(rel(0, "servicios.html"), "Ver todos los servicios")}</div>
     </div>
   </section>`,
-    processBlock(0, { alt: true }),
+    when(CONTENT.compare, CONTENT.compare && compareBlock(CONTENT.compare)),
+    when(CONTENT.project, CONTENT.project && projectBlock(CONTENT.project)),
     when(homeWorks.length, `  <section class="section">
     <div class="container">
       ${sectionHead({ kicker: "Trabajos", title: "Recién salido del taller", link: arrowLink(rel(0, "trabajos.html"), "Ver todos los trabajos", "section-head-link") })}
-      <div class="works">${works}</div>
+      ${works}
     </div>
   </section>`),
-    `  <section class="section section-alt">
+    processBlock(0, { alt: true }),
+    `  <section class="section">
     <div class="container about-split">
       <div class="about-media reveal-wipe">${pic(0, CONTENT.about.homeImg, "Taller de Seriart en Dénia", { sizes: "(min-width: 960px) 50vw, 100vw" })}</div>
       <div class="about-copy reveal">
@@ -269,10 +309,20 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
 (function buildTrabajos() {
   const crumbs = [{ label: "Inicio", href: "index.html" }, { label: "Trabajos" }];
   const items = CONTENT.works; // content/trabajos.json, in the order set in the panel
-  const grid = items.map((it) => `<a class="work reveal" href="${imgLargest(0, it.src)}" data-lightbox-item="trabajos" data-caption="${esc(it.title)}" data-filter-item="${it.cat}">
-        <span class="work-media">${pic(0, it.src, it.title, { sizes: "(min-width: 960px) 30vw, (min-width: 640px) 45vw, 100vw" })}</span>
-        <span class="work-meta"><span class="tag">${esc(it.tag)}</span><strong>${esc(it.title)}</strong></span>
-      </a>`).join("");
+  const grid = items.map((it, i) => {
+    const wide = ratio(it.src) > 1.15;
+    return workCard(0, it, "trabajo-" + i, { filter: true, cls: wide ? " is-wide" : "", sizes: wide ? "(min-width: 960px) 62vw, 100vw" : "(min-width: 960px) 30vw, 46vw" });
+  }).join("");
+  const P = CONTENT.project;
+  const featured = P ? `<a class="project-card reveal" href="${rel(0, P.href)}">
+        <span class="project-card-media">${(P.cover.length ? P.cover : P.blocks[0].photos).slice(0, 3).map((im) => `<span>${pic(0, im.src, "", { sizes: "(min-width: 960px) 20vw, 33vw" })}</span>`).join("")}</span>
+        <span class="project-card-body">
+          <span class="tag">${esc([P.kind, P.client].filter(Boolean).join(" "))}</span>
+          <strong>${esc(P.title)}</strong>
+          <span>${esc(P.lead)}</span>
+          <span class="link-arrow">Ver el proyecto completo ${svgIcon("arrow", 18)}</span>
+        </span>
+      </a>` : "";
 
   const filters = [{ key: "all", filter: "Todos" }].concat(CONTENT.WORK_CATEGORIES.filter((c) => items.some((it) => it.cat === c.key)))
     .map((f) => ({ key: f.key, label: f.filter })).map((f, i) => `<button class="chip${i === 0 ? " is-active" : ""}" type="button" data-filter="${f.key}" aria-pressed="${i === 0}">${esc(f.label)}</button>`).join("");
@@ -284,6 +334,7 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
     }),
     `  <section class="section">
     <div class="container">
+      ${featured}
       <div class="filter-bar" data-filter-bar role="group" aria-label="Filtrar trabajos por tipo">${filters}</div>
       <div class="works-grid" data-filter-grid>${grid}</div>
       <p class="filter-empty" data-filter-empty${items.length ? " hidden" : ""}>Todavía no hay trabajos publicados en esta categoría.</p>
@@ -300,25 +351,51 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
 })();
 
 /* ===========================================================================
+   /trabajos/<cliente>.html — featured project (depth 1)
+   =========================================================================== */
+(function buildProject() {
+  const p = CONTENT.project;
+  if (!p) return;
+  const body = [
+    pageHero(1, {
+      crumbs: [{ label: "Inicio", href: "index.html" }, { label: "Trabajos", href: "trabajos.html" }, { label: p.client }],
+      kicker: [p.kind, p.client].filter(Boolean).join(" "), title: esc(p.title), lead: p.lead, image: p.heroImg, imageAlt: p.heroAlt,
+      secondary: { href: rel(1, "trabajos.html"), label: "Otros trabajos" }
+    }),
+    ...p.blocks.map((b, i) => `  <section class="section${i % 2 ? " section-alt" : ""}">
+    <div class="container">
+      ${sectionHead({ title: esc(b.title), text: b.text, split: true })}
+      ${photoRows(1, b.photos, "proyecto", { captions: true, target: 2.9 })}
+    </div>
+  </section>`),
+    contactCta(1, { title: "¿Abres un negocio o cambias de imagen?", text: "Cuéntanos qué espacios hay que señalizar y preparamos una propuesta para todo el conjunto." })
+  ].join("\n");
+  write(p.href, page(1, {
+    title: p.metaTitle, description: p.metaDescription, canonical: p.href, current: "trabajos",
+    ogImage: p.heroImg, preload: p.heroImg, preloadSizes: "(min-width: 960px) 46vw, 100vw"
+  }, body));
+})();
+
+/* ===========================================================================
    /nosotros.html (depth 0)
    =========================================================================== */
 (function buildNosotros() {
   const crumbs = [{ label: "Inicio", href: "index.html" }, { label: "Nosotros" }];
   const A = CONTENT.about; // content/nosotros.json
   const areas = A.areas.map((a) => `<article class="area reveal">
-        <div class="area-media">${pic(0, a.img, "", { sizes: "(min-width: 960px) 30vw, 100vw" })}</div>
+        <div class="area-media">${pic(0, a.img, "", { sizes: "(min-width: 960px) 30vw, 100vw", attrs: focus(a.img) })}</div>
         <h3>${esc(a.title)}</h3>
         <p>${esc(a.desc)}</p>
       </article>`).join("");
 
-  const workshop = A.workshop.map((im) =>
-    `<a class="gallery-item reveal-wipe" href="${imgLargest(0, im)}" data-lightbox-item="taller" data-caption="El taller de Seriart en Dénia">${pic(0, im, "El taller de Seriart en Dénia", { sizes: "(min-width: 960px) 25vw, 50vw" })}</a>`).join("");
+  const workshop = photoRows(0, A.workshop.map((src) => ({ src, alt: "El taller de Seriart en Dénia" })), "taller");
+  const T = CONTENT.site.techniques;
 
   const body = [
     pageHero(0, {
       crumbs, kicker: "Nosotros", title: "Un taller de Dénia con más de 20 años de oficio",
       lead: "Desde 2002 ayudamos a empresas, comercios y particulares a mejorar su imagen con rotulación, vinilo, serigrafía e impresión de gran formato.",
-      image: A.heroImg, imageAlt: "Equipo de Seriart en el taller"
+      image: A.heroImg, imageAlt: "Letras recién pintadas en el taller"
     }),
     `  <section class="section">
     <div class="container story">
@@ -343,7 +420,18 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
     when(A.workshop.length, `  <section class="section">
     <div class="container">
       ${sectionHead({ kicker: "El taller", title: "Nuestro espacio de trabajo", text: "Impresión textil, corte de vinilo e impresión de gran formato bajo el mismo techo: así controlamos cada fase sin depender de terceros." })}
-      <div class="gallery-grid is-four">${workshop}</div>
+      ${workshop}
+    </div>
+  </section>`),
+    when(T.length, `  <section class="section section-alt">
+    <div class="container about-split">
+      <div class="about-media reveal-wipe">${pic(0, BRAND.heroVideo.poster, "La furgoneta de Seriart", { sizes: "(min-width: 960px) 50vw, 100vw" })}</div>
+      <div class="about-copy reveal">
+        <p class="kicker">Técnicas</p>
+        <h2>Lo llevamos escrito en la furgoneta</h2>
+        <ul class="tech-list">${T.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+        ${arrowLink(rel(0, "servicios.html"), "Ver los servicios")}
+      </div>
     </div>
   </section>`),
     contactCta(0, { title: "Pásate por el taller", text: "Estamos en " + BRAND.street + ", " + BRAND.city + ". " + BRAND.hours + (BRAND.hoursNote ? " (" + BRAND.hoursNote.toLowerCase() + ")" : "") + ". O escríbenos y hablamos de tu proyecto." })
@@ -528,7 +616,7 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
 })();
 
 /* ===========================================================================
-   /gracias.html, 404, legal, créditos
+   /gracias.html, 404, legal
    =========================================================================== */
 (function buildGracias() {
   const body = `  <section class="status-page">
@@ -591,6 +679,9 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
         <li><strong>Mapa de Google:</strong> en la página de contacto el mapa solo se carga si pulsas «Ver mapa aquí». En ese momento Google puede instalar sus propias cookies, sujetas a su política de privacidad.</li>
         <li><strong>WhatsApp y enlaces externos:</strong> al abrir WhatsApp, Google Maps u otros sitios externos se aplican las políticas de esos servicios.</li>
       </ul>
+
+      <h2 id="imagenes">Fotografías y marcas</h2>
+      <p>Las fotografías muestran trabajos y el taller de Seriart. Los logotipos y marcas que aparecen en ellas pertenecen a sus respectivos titulares. Tipografía Barlow, de Jeremy Tribby, bajo licencia SIL Open Font License.</p>
     </div>
   </section>`
   ].join("\n");
@@ -600,28 +691,12 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
   }, body));
 })();
 
-(function buildCreditos() {
-  const crumbs = [{ label: "Inicio", href: "index.html" }, { label: "Créditos" }];
-  const body = [
-    pageHero(0, { crumbs, kicker: "Créditos", title: "Créditos fotográficos", lead: "Mientras incorporamos fotografía real del taller y de nuestros proyectos, esta web usa imágenes de archivo bajo licencia Creative Commons.", cta: false }),
-    `  <section class="section">
-    <div class="container prose">
-      <p>Imágenes bajo licencias Creative Commons vía <a href="https://openverse.org" target="_blank" rel="noopener">Openverse</a>. Tipografía Barlow, de Jeremy Tribby, bajo licencia SIL Open Font License.</p>
-      <ul class="credits-list" data-credits data-credits-base="${rel(0, "assets/credits.json")}"><li>Cargando créditos…</li></ul>
-    </div>
-  </section>`
-  ].join("\n");
-  write("creditos.html", page(0, {
-    title: "Créditos fotográficos | Seriart", description: "Créditos y licencias de las imágenes de archivo utilizadas en la web de Seriart.",
-    canonical: "creditos.html", noindex: true
-  }, body));
-})();
-
 /* ===========================================================================
    sitemap.xml + robots.txt + runtime config
    =========================================================================== */
 (function buildSeoFiles() {
   const pages = ["", "servicios.html", "trabajos.html", "nosotros.html", "contacto.html", "presupuesto.html", "legal.html"];
+  if (CONTENT.project) pages.push(CONTENT.project.href);
   Object.keys(CATEGORY_CONTENT).forEach((slug) => pages.push("servicios/" + slug + ".html"));
   ALL_SUBSERVICES.forEach((s) => pages.push(subHref(s)));
   const urlset = pages.map((p) => `  <url><loc>${BRAND.siteUrl}/${p}</loc><changefreq>monthly</changefreq></url>`).join("\n");
@@ -639,19 +714,17 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
     if (!fs.existsSync(src)) return;
     fs.cpSync(src, path.join(OUT, to || from), { recursive: true });
   };
-  ["styles.css", "main.js", ".htaccess", "CNAME", "assets/fonts", "assets/credits.json", "assets/video",
+  ["styles.css", "main.js", ".htaccess", "CNAME", "assets/fonts", BRAND.heroVideo.src || "assets/none",
     "assets/img/favicon.svg", "assets/img/logo-trim.png", "assets/img/logo-white.png"].forEach((f) => copy(f));
-  /* Optimised WebP versions of every photo that still exists */
-  Object.keys(G.IMG_MANIFEST).forEach((src) => {
-    const m = G.IMG_MANIFEST[src];
-    if (!fs.existsSync(path.join(ROOT, src))) return;
+  /* Optimised WebP versions, only of the photos that some page shows */
+  G.usedOpt.forEach((m) => {
     m.widths.forEach((w) => copy(path.join(".cache", "img", m.base + "-" + w + ".webp"), "assets/opt/" + m.base + "-" + w + ".webp"));
   });
   /* Originals only when a page links to them directly (no optimised version yet) */
   G.usedOriginals.forEach((f) => copy(f));
 })();
 
-console.log("Done: " + (ALL_SUBSERVICES.length + Object.keys(CATEGORY_CONTENT).length + 10) + " páginas en _site/");
+console.log("Done: " + (ALL_SUBSERVICES.length + Object.keys(CATEGORY_CONTENT).length + (CONTENT.project ? 9 : 8)) + " páginas en _site/");
 if (CONTENT.warnings.length) {
   console.log("\nAvisos del contenido (la web se ha generado igualmente):");
   CONTENT.warnings.forEach((w) => console.log("  - " + w));

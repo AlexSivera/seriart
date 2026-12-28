@@ -2,7 +2,8 @@
   "nombre": "Rótulos para negocios",
   "titulo": "Rótulos para negocios",
   "entradilla": "El rótulo de fachada es la primera impresión de tu negocio. Lo diseñamos, fabricamos e instalamos para que se vea bien de día y de noche.",
-  "foto": "/assets/uploads/shop-storefront.jpg",
+  "foto": "/assets/uploads/mena-rotulo.jpg",
+  "pieFoto": "Rótulo del restaurante Mena",
   "texto": "Un rótulo mal resuelto pasa desapercibido; uno bien pensado hace que un negocio se identifique desde lejos. Trabajamos la fachada como un conjunto: rótulo principal, banderola lateral y señalética complementaria, con materiales adaptados a la exposición al sol y la lluvia.\n\nNos encargamos de la fabricación en taller y de la instalación en el propio local, coordinando horarios para no interferir con la actividad del negocio.",
   "tipos": [
     {
@@ -24,16 +25,28 @@
   ],
   "galeria": [
     {
-      "imagen": "/assets/uploads/shop-storefront.jpg",
-      "pie": "Fachada de negocio con rótulo"
+      "imagen": "/assets/uploads/canita-brava.jpg",
+      "pie": "Rótulo redondo de Cañita Brava"
     },
     {
-      "imagen": "/assets/uploads/channel-letters.jpg",
-      "pie": "Rótulo luminoso de negocio"
+      "imagen": "/assets/uploads/punta-benimaquia.jpg",
+      "pie": "Cartel de carretera de Punta Benimaquia"
     },
     {
-      "imagen": "/assets/uploads/van-signage.jpg",
-      "pie": "Detalle de acabado de vinilo"
+      "imagen": "/assets/uploads/mena-fachada.jpg",
+      "pie": "Fachada del restaurante Mena"
+    },
+    {
+      "imagen": "/assets/uploads/tossal-gross-fachada.jpg",
+      "pie": "Rótulo del residencial Tossal Gross II"
+    },
+    {
+      "imagen": "/assets/uploads/canita-brava-banderola.jpg",
+      "pie": "Banderola de Cañita Brava"
+    },
+    {
+      "imagen": "/assets/uploads/life-concept.jpg",
+      "pie": "Rótulo, toldo y cristal de Life Concept"
     }
   ],
   "preguntas": [

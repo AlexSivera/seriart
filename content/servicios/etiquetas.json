@@ -1,0 +1,54 @@
+{
+  "nombre": "Etiquetas y adhesivos",
+  "titulo": "Etiquetas y adhesivos",
+  "entradilla": "Pegatinas para tu producto, tus instalaciones o tus avisos, en el tamaño y la cantidad que necesites.",
+  "foto": "/assets/uploads/etiquetas-ibrolux.jpg",
+  "pieFoto": "Adhesivos para Ibrolux",
+  "texto": "Una etiqueta es la publicidad más pequeña que existe y muchas veces la que más dura. Las imprimimos y cortamos a medida, desde la pegatina de un instalador hasta la etiqueta de una botella de aniversario.\n\nDinos dónde irán pegadas (interior, exterior, vidrio, metal) y te recomendamos el material.",
+  "tipos": [
+    {
+      "titulo": "Adhesivos de empresa",
+      "texto": "Con logotipo y teléfono, para cuadros, máquinas e instalaciones."
+    },
+    {
+      "titulo": "Etiquetas de producto",
+      "texto": "Botellas, tarros y cajas."
+    },
+    {
+      "titulo": "Avisos y señalización",
+      "texto": "Videovigilancia, seguridad, normas de uso."
+    },
+    {
+      "titulo": "Series y ediciones especiales",
+      "texto": "Aniversarios, bodas y eventos."
+    }
+  ],
+  "galeria": [
+    {
+      "imagen": "/assets/uploads/adhesivos-videovigilancia.jpg",
+      "pie": "Adhesivos de zona videovigilada"
+    },
+    {
+      "imagen": "/assets/uploads/etiquetas-los-arcos-pliego.jpg",
+      "pie": "Pliego de etiquetas del 50 aniversario de Los Arcos"
+    },
+    {
+      "imagen": "/assets/uploads/etiquetas-los-arcos.jpg",
+      "pie": "Etiquetas de vino para Los Arcos"
+    }
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Se pueden pegar en el exterior?",
+      "respuesta": "Sí, pero el material cambia. Cuéntanos dónde irán y lo tenemos en cuenta en el presupuesto."
+    },
+    {
+      "pregunta": "¿Necesito el diseño hecho?",
+      "respuesta": "No. Con tu logotipo y el texto preparamos nosotros la etiqueta."
+    }
+  ],
+  "seo": {
+    "titulo": "Etiquetas y adhesivos personalizados en Dénia — Seriart",
+    "descripcion": "Impresión de etiquetas, pegatinas y adhesivos personalizados para empresas, producto y avisos en Dénia, Alicante."
+  }
+}

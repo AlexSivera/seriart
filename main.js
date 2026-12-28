@@ -246,7 +246,7 @@
       img.classList.add("is-loading");
       img.onload = function () { img.classList.remove("is-loading"); };
       img.src = a.getAttribute("href");
-      img.alt = thumb ? thumb.alt : "";
+      img.alt = (thumb && thumb.alt) || a.getAttribute("data-caption") || "";
       caption.textContent = a.getAttribute("data-caption") || "";
       count.textContent = list.length > 1 ? (index + 1) + " / " + list.length : "";
       prevBtn.hidden = nextBtn.hidden = list.length < 2;
@@ -434,31 +434,54 @@
     });
   }
 
-  /* Credits page */
-  function initCredits() {
-    var list = $("[data-credits]");
-    if (!list) return;
-    fetch(list.getAttribute("data-credits-base")).then(function (r) { return r.json(); }).then(function (credits) {
-      list.innerHTML = "";
-      Object.keys(credits).forEach(function (id) {
-        var c = credits[id];
-        var li = document.createElement("li");
-        var strong = document.createElement("strong");
-        strong.textContent = c.title || id;
-        li.appendChild(strong);
-        li.appendChild(document.createTextNode(" — " + c.creator + " (" + c.source + ") · "));
-        var lic = document.createElement("a");
-        lic.href = c.license_url; lic.target = "_blank"; lic.rel = "noopener";
-        lic.textContent = String(c.license).toUpperCase();
-        li.appendChild(lic);
-        li.appendChild(document.createTextNode(" · "));
-        var orig = document.createElement("a");
-        orig.href = c.foreign_landing_url; orig.target = "_blank"; orig.rel = "noopener";
-        orig.textContent = "Ver original";
-        li.appendChild(orig);
-        list.appendChild(li);
+  /* ---------------------------------------------------------------------
+     Before / after slider: drag anywhere on the photo, or use the arrow keys.
+     The first time it is seen, the "after" is uncovered like a vinyl.
+     --------------------------------------------------------------------- */
+  function initCompare() {
+    $$("[data-compare]").forEach(function (box) {
+      var range = $("input", box);
+      var dragging = false, touched = false;
+      function set(v) {
+        v = Math.max(0, Math.min(100, v));
+        box.style.setProperty("--p", v + "%");
+        box.classList.toggle("at-end", v > 74);
+        box.classList.toggle("at-start", v < 26);
+        range.value = Math.round(v);
+        range.setAttribute("aria-valuetext", Math.round(100 - v) + " % del después");
+      }
+      function fromPointer(e) {
+        var r = box.getBoundingClientRect();
+        set((e.clientX - r.left) / r.width * 100);
+      }
+      function take() { touched = true; box.classList.remove("is-intro"); }
+      box.addEventListener("pointerdown", function (e) {
+        if (e.button) return;
+        take(); dragging = true;
+        box.setPointerCapture(e.pointerId);
+        /* On touch wait for the first horizontal move, so scrolling past never moves it */
+        if (e.pointerType !== "touch") fromPointer(e);
       });
-    }).catch(function () { list.innerHTML = "<li>No se pudieron cargar los créditos.</li>"; });
+      box.addEventListener("pointermove", function (e) { if (dragging) fromPointer(e); });
+      box.addEventListener("click", fromPointer);
+      ["pointerup", "pointercancel"].forEach(function (n) { box.addEventListener(n, function () { dragging = false; }); });
+      box.addEventListener("dragstart", function (e) { e.preventDefault(); });
+      range.addEventListener("input", function () { take(); set(Number(range.value)); });
+
+      if (reduced || typeof IntersectionObserver === "undefined") return set(50);
+      set(100);
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        setTimeout(function () {
+          if (touched) return;
+          box.classList.add("is-intro");
+          set(42);
+          setTimeout(function () { box.classList.remove("is-intro"); }, 1700);
+        }, 350);
+      }, { threshold: 0.45 });
+      io.observe(box);
+    });
   }
 
   function boot() {
@@ -473,7 +496,7 @@
     safe(initServicePreselect, "servicePreselect");
     safe(initThanks, "thanks");
     safe(initMap, "map");
-    safe(initCredits, "credits");
+    safe(initCompare, "compare");
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

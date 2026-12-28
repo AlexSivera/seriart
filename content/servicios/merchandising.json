@@ -2,7 +2,8 @@
   "nombre": "Merchandising",
   "titulo": "Merchandising publicitario",
   "entradilla": "Objetos y textil personalizados para ferias, eventos, campañas de comunicación y regalo de empresa.",
-  "foto": "/assets/uploads/merch-items.jpg",
+  "foto": "/assets/uploads/gorras-seriart.jpg",
+  "pieFoto": "Gorras con el logotipo de Seriart",
   "texto": "El merchandising bien hecho es publicidad que la gente se queda con gusto. Personalizamos bolsas de tela, textil, y otros soportes con tu marca para que sean algo más que un objeto de usar y tirar.\n\nTe ayudamos a elegir soportes que encajen con el presupuesto y el objetivo del proyecto, ya sea una feria puntual, el regalo de fin de año o una campaña de comunicación más amplia.",
   "tipos": [
     {
@@ -24,16 +25,20 @@
   ],
   "galeria": [
     {
-      "imagen": "/assets/uploads/merch-items.jpg",
-      "pie": "Objetos de merchandising personalizados"
+      "imagen": "/assets/uploads/llaveros-villasmor-detalle.jpg",
+      "pie": "Detalle de los llaveros de VillasMor"
     },
     {
-      "imagen": "/assets/uploads/screen-printing-process.jpg",
-      "pie": "Textil promocional serigrafiado"
+      "imagen": "/assets/uploads/llaveros-villasmor.jpg",
+      "pie": "Llaveros con forma de casa para VillasMor"
     },
     {
-      "imagen": "/assets/uploads/tshirt-stack.jpg",
-      "pie": "Camisetas de campaña"
+      "imagen": "/assets/uploads/bolsas-sivera.jpg",
+      "pie": "Bolsas serigrafiadas para Sivera"
+    },
+    {
+      "imagen": "/assets/uploads/gorra-lezcano.jpg",
+      "pie": "Gorra personalizada de Lezcano"
     }
   ],
   "preguntas": [

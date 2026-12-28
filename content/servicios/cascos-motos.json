@@ -1,0 +1,70 @@
+{
+  "nombre": "Cascos y motos",
+  "titulo": "Vinilo para cascos y motos",
+  "entradilla": "Franjas, dorsales y logotipos para tu casco, tu moto o las dos cosas a juego.",
+  "foto": "/assets/uploads/vespa-73-escudo.jpg",
+  "pieFoto": "Vespa con franjas y dorsal 73",
+  "texto": "Una curva cerrada no perdona un vinilo mal cortado. En cascos y motos trabajamos pieza a pieza: adaptamos el dibujo a la forma, lo cortamos a medida y lo aplicamos a mano en el taller.\n\nPuede ser una franja sencilla con un número o la decoración completa de un piloto, con patrocinadores, nombre y bandera.",
+  "tipos": [
+    {
+      "titulo": "Franjas y dorsales",
+      "texto": "El mismo número en la moto y en el casco."
+    },
+    {
+      "titulo": "Cascos de competición",
+      "texto": "Nombre del piloto, patrocinadores y bandera."
+    },
+    {
+      "titulo": "Scooters y motos clásicas",
+      "texto": "Líneas que respetan el color original."
+    },
+    {
+      "titulo": "Diseño a medida",
+      "texto": "Partimos de tu idea o de un boceto."
+    }
+  ],
+  "galeria": [
+    {
+      "imagen": "/assets/uploads/vespa-73.jpg",
+      "pie": "Vespa y casco a juego"
+    },
+    {
+      "imagen": "/assets/uploads/vespa-73-casco.jpg",
+      "pie": "El dorsal 73, en la moto y en el casco"
+    },
+    {
+      "imagen": "/assets/uploads/casco-66.jpg",
+      "pie": "Casco mate con estrella y dorsal 66"
+    },
+    {
+      "imagen": "/assets/uploads/casco-99.jpg",
+      "pie": "El mismo casco, por el otro lado"
+    },
+    {
+      "imagen": "/assets/uploads/casco-lezcano.jpg",
+      "pie": "Casco de competición de Lezcano"
+    },
+    {
+      "imagen": "/assets/uploads/casco-lezcano-visera.jpg",
+      "pie": "Frontal del casco de Lezcano"
+    },
+    {
+      "imagen": "/assets/uploads/casco-66-visera.jpg",
+      "pie": "Detalle de las franjas sobre el casco"
+    }
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Tengo que llevar el casco al taller?",
+      "respuesta": "Sí. Cada casco tiene una curvatura distinta y necesitamos tenerlo delante para medir y aplicar el vinilo."
+    },
+    {
+      "pregunta": "¿Podéis hacer el casco y la moto a juego?",
+      "respuesta": "Sí, es un encargo habitual: preparamos los dos con los mismos colores y la misma tipografía."
+    }
+  ],
+  "seo": {
+    "titulo": "Vinilo para cascos y motos en Dénia — Seriart",
+    "descripcion": "Personalización de cascos y motos con vinilo en Dénia, Alicante: franjas, dorsales, nombres y patrocinadores a medida."
+  }
+}

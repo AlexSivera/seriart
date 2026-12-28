@@ -1,0 +1,132 @@
+{
+  "cliente": "Villa Emilia",
+  "tipo": "Hotel boutique",
+  "titulo": "Un hotel entero, letra a letra",
+  "entradilla": "Los carteles de la carretera, los números de las habitaciones, los cristales y hasta los aseos del exterior. Todo con la misma letra y el mismo dorado.",
+  "foto": "/assets/uploads/villa-emilia-bodega.jpg",
+  "pieFoto": "La señal de la bodega, ya en la pared",
+  "portada": [
+    {
+      "imagen": "/assets/uploads/villa-emilia-taller-letras.jpg",
+      "pie": "En el taller"
+    },
+    {
+      "imagen": "/assets/uploads/villa-emilia-103.jpg",
+      "pie": "En la habitación"
+    },
+    {
+      "imagen": "/assets/uploads/villa-emilia-restaurante.jpg",
+      "pie": "En el restaurante"
+    },
+    {
+      "imagen": "/assets/uploads/villa-emilia-contenedor.jpg",
+      "pie": "En el exterior"
+    }
+  ],
+  "bloques": [
+    {
+      "titulo": "Primero, en el taller",
+      "texto": "Letras, números y aros en relieve, repartidos por las mesas y pintados de dorado antes de salir hacia el hotel.",
+      "fotos": [
+        {
+          "imagen": "/assets/uploads/villa-emilia-taller-letras.jpg",
+          "pie": "Letras y aros recién pintados"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-taller.jpg",
+          "pie": "La mesa, llena de una punta a otra"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-taller-aro.jpg",
+          "pie": "Aro con el nombre del hotel"
+        }
+      ]
+    },
+    {
+      "titulo": "Después, en cada pared",
+      "texto": "El huésped encuentra la bodega, el restaurante o su habitación sin tener que preguntar.",
+      "fotos": [
+        {
+          "imagen": "/assets/uploads/villa-emilia-restaurante.jpg",
+          "pie": "Restaurante"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-103.jpg",
+          "pie": "Habitación 103"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-pasillo.jpg",
+          "pie": "Direcciones del pasillo"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-coffee-time.jpg",
+          "pie": "Coffee Time"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-habitaciones.jpg",
+          "pie": "Subida a las habitaciones"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-aseos.jpg",
+          "pie": "Aseos"
+        }
+      ]
+    },
+    {
+      "titulo": "Los cristales",
+      "texto": "El estampado de celosía sale de nuestra impresora y acaba en puertas y ventanas: da intimidad y deja pasar la luz.",
+      "fotos": [
+        {
+          "imagen": "/assets/uploads/impresora-mimaki.jpg",
+          "pie": "El estampado, saliendo de la impresora"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-vinilo-puerta.jpg",
+          "pie": "Colocado en la puerta"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-vinilo-ventana.jpg",
+          "pie": "Ventana con logotipo y celosía"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-vinilo-puertas.jpg",
+          "pie": "Puertas con el monograma"
+        }
+      ]
+    },
+    {
+      "titulo": "Y de puertas afuera",
+      "texto": "Un contenedor convertido en aseos, los carteles de la entrada y las vallas que guían desde la carretera.",
+      "fotos": [
+        {
+          "imagen": "/assets/uploads/villa-emilia-contenedor.jpg",
+          "pie": "Aseos exteriores"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-contenedor-farola.jpg",
+          "pie": "Farola en vinilo dorado"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-punto-agua.jpg",
+          "pie": "Punto de bebidas"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-valla.jpg",
+          "pie": "Valla de carretera"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-entrada.jpg",
+          "pie": "Entrada"
+        },
+        {
+          "imagen": "/assets/uploads/villa-emilia-cartel.jpg",
+          "pie": "Cartel de despedida"
+        }
+      ]
+    }
+  ],
+  "seo": {
+    "titulo": "Hotel Villa Emilia: rotulación completa — Seriart Dénia",
+    "descripcion": "Letras en relieve, señalética, vinilo para cristales y carteles del hotel boutique Villa Emilia, fabricados por Seriart en Dénia."
+  }
+}
