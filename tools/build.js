@@ -648,10 +648,15 @@ function projectBlock(p) {
       </div>
     </div>
   </section>`;
-  write("404.html", page(0, {
+  const html = page(0, {
     title: "Página no encontrada | Seriart", description: "La página que buscas no existe o se ha movido.",
     canonical: "404.html", noindex: true
-  }, body));
+  }, body);
+  // GitHub Pages sirve este archivo en cualquier dirección mal escrita, también dentro
+  // de carpetas, así que sus rutas tienen que partir de la raíz del dominio.
+  write("404.html", html
+    .replace(/(\s(?:href|src)=")(?!["#/]|[a-z]+:)/g, "$1/")
+    .replace(/(\s(?:image)?srcset=")([^"]*)"/g, (m, a, list) => a + list.split(/,\s*/).map((u) => "/" + u).join(", ") + '"'));
 })();
 
 (function buildLegal() {
