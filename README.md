@@ -62,13 +62,16 @@ Necesita Node 22 y Chrome instalado (se usa en modo headless para convertir las 
    **por email**: no necesita cuenta de GitHub, entra con un enlace que le llega al correo.
 3. En *Settings → Pages* del repositorio, la fuente debe ser **GitHub Actions**.
 
+## Dominio
+
+`seriart.es` está en DonDominio, apuntando a GitHub Pages, y redirige a
+`https://www.seriart.es`. El dominio y *Enforce HTTPS* se configuran en *Settings → Pages*.
+No hace falta ningún archivo `CNAME`: al publicar con GitHub Actions se ignora.
+
 ## Pendiente
 
 - **Web3Forms**: crea la clave en <https://web3forms.com> con el email que recibirá
   las solicitudes y ponla en `web3formsKey` de `config.json` (fuera del panel a propósito,
   para que nadie la borre al guardar). Sin clave, los formularios abren el correo del visitante.
-- **Dominio**: `www.seriart.es` ya está puesto en *Settings → Pages*. Falta apuntar allí
-  los DNS desde DonDominio y, cuando GitHub lo permita, marcar *Enforce HTTPS*. No hace
-  falta ningún archivo `CNAME`: al publicar con GitHub Actions se ignora.
 - Si algún día se aloja en otro sitio (p. ej. Hostinger), basta con subir el
   contenido de `_site/`.
