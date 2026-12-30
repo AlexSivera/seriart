@@ -488,7 +488,9 @@ div.hero-note { display: flex; align-items: center; gap: 12px; }
 }
 @media (min-width: 860px) {
   /* A short last row keeps the size of the others instead of blowing up */
-  .jrow { max-width: calc(var(--sum) * 780px); }
+  /* Always edge to edge; a row with few photos is trimmed instead of growing without limit */
+  .jrow { height: min(100vw / var(--sum), max(780px, 36vw)); }
+  .jrow .photo { aspect-ratio: auto; height: 100%; }
 }
 @media (max-width: 859px) {
   .jgrid { grid-template-columns: 1fr 1fr; }
@@ -1132,6 +1134,19 @@ body.lb-open { overflow: hidden; }
   .reveal-on .reveal-wipe::before { display: none; }
   .hero-media::before, .hero-media::after, .page-hero-media::before, .page-hero-media::after { display: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Big screens (2K and up): everything grows with the window instead of staying in the middle.
+   The values meet the normal ones at 1920px, so nothing jumps. */
+@media (min-width: 1921px) {
+  :root { --maxw: min(70.8333vw, 2200px); }
+  html { font-size: min(100% + (100vw - 1920px) / 160, 144%); }
+  .show { min-height: min(100svh, 51vw); --index-h: clamp(176px, 23svh, 17rem); }
+  .page-hero.has-media { min-height: min(74svh, 36.5vw); }
+  .project-lead { height: min(66svh, 39.5vw); }
+  .cat-row { min-height: min(86svh, 40.6vw); }
+  .works-grid { --h: 18.3vw; }
+  .rail .work { --h: 24.5vw; }
 }
 
 @media print {

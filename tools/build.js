@@ -331,7 +331,7 @@ function logoStrip(logos) {
   const pool = CONTENT.works.filter((w) => numbered.indexOf(w) === -1);
   const homeWorks = pool.filter((w) => w.home).concat(pool.filter((w) => !w.home && w.cat !== "competicion")).slice(0, 8);
   const rail = homeWorks.map((w, i) => workCard(0, w, "home-" + i, {
-    style: "--r:" + Math.min(1.5, ratio(w.src)).toFixed(4), tag: false, sizes: `(min-width: 960px) ${Math.round(Math.min(1.5, ratio(w.src)) * 460)}px, 72vw`
+    style: "--r:" + Math.min(1.5, ratio(w.src)).toFixed(4), tag: false, sizes: `(min-width: 1921px) ${Math.round(Math.min(1.5, ratio(w.src)) * 24.5)}vw, (min-width: 960px) ${Math.round(Math.min(1.5, ratio(w.src)) * 460)}px, 72vw`
   })).join("");
   const logos = logoStrip(CONTENT.site.logos);
 
@@ -404,7 +404,7 @@ ${logos}  </section>`),
   const grid = items.map((it, i) => {
     const wide = ratio(it.src) > 1.15;
     const r = Math.max(0.68, Math.min(1.78, ratio(it.src))); /* shape of the card on wide screens */
-    return workCard(0, it, "trabajo-" + i, { id: jobId(it), filter: true, eager: i === 0, cls: wide ? " is-wide" : "", style: "--r:" + r.toFixed(4), sizes: `(min-width: 960px) ${Math.round(r * 440)}px, ${wide ? "82vw" : "46vw"}` });
+    return workCard(0, it, "trabajo-" + i, { id: jobId(it), filter: true, eager: i === 0, cls: wide ? " is-wide" : "", style: "--r:" + r.toFixed(4), sizes: `(min-width: 1921px) ${Math.round(r * 24)}vw, (min-width: 960px) ${Math.round(r * 440)}px, ${wide ? "82vw" : "46vw"}` });
   }).join("");
   const P = CONTENT.project;
   const featured = P ? `<a class="project-card" href="${rel(0, P.href)}">
