@@ -13,6 +13,9 @@ Tratamiento aplicado:
 - Las matrículas de los vehículos rotulados se ven: los clientes han dado permiso (confirmado el 28/12/2026 y el 30/12/2026).
 - Solo van difuminadas las de otros coches que salen de fondo (`peugeot-106-antes`, `peugeot-106-techo`, `franjas-deportivo-techo`, `escort-gulf-delante`).
 - `peugeot-106-antes` / `-despues` y `escort-gulf-antes` / `-despues` están recortadas para que el coche coincida en el comparador.
+- Retocadas con IA el 30/12/2026, comparando los textos con la original: `fernandez-luna` (sin la moto que tapaba la
+  rueda y con el fondo más ordenado; el parachoques delantero está reconstruido), `valla-buenavista` (más nitidez) y
+  `rollup-motoclub-vesp` (fondo ordenado; lo que se ve por la ventana no es real). Las originales están en el commit 545385b.
 
 No se han usado a propósito:
 
