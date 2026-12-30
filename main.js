@@ -11,6 +11,26 @@
   function $$(sel, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(sel)); }
   function safe(fn, name) { try { fn(); } catch (e) { console.warn("[" + name + "]", e); } }
 
+  /* Count a contact in GoatCounter. The page it came from goes as the referrer, so
+     each event shows its total and which pages it comes from. Never blocks the action. */
+  function track(name, title) {
+    try {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: name, title: title, referrer: window.location.pathname, event: true });
+      }
+    } catch (e) { /* blocked or offline: carry on */ }
+  }
+  function initTracking() {
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (!a) return;
+      var href = a.getAttribute("href");
+      if (/^https:\/\/wa\.me\//.test(href)) track("whatsapp", "Clic en WhatsApp");
+      else if (/^tel:/.test(href)) track("telefono", "Clic en el teléfono");
+      else if (/^mailto:/.test(href)) track("email", "Clic en el email");
+    });
+  }
+
   /* Show an element that uses [hidden] + an .is-open class for its transition */
   function openPanel(el) {
     el.hidden = false;
@@ -446,6 +466,7 @@
           .then(function (r) { return r.json(); })
           .then(function (json) {
             if (!json.success) throw new Error(json.message || "error");
+            track("formulario-" + kind, "Formulario enviado: " + kind);
             window.location.href = (form.getAttribute("data-thanks") || "gracias.html") + "?tipo=" + kind;
           })
           .catch(function () {
@@ -724,6 +745,7 @@
     safe(initRail, "rail");
     safe(initSwap, "swap");
     safe(initCtaBar, "ctaBar");
+    safe(initTracking, "tracking");
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

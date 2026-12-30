@@ -76,6 +76,13 @@ Necesita Node 22 y Chrome instalado (se usa en modo headless para convertir las 
 `https://www.seriart.es`. El dominio y *Enforce HTTPS* se configuran en *Settings → Pages*.
 No hace falta ningún archivo `CNAME`: al publicar con GitHub Actions se ignora.
 
+## Estadísticas
+
+Visitas y clics de contacto (WhatsApp, teléfono, email y formularios enviados) en
+<https://seriart.goatcounter.com>, sin cookies. El código de la cuenta está en `goatcounter`
+de `config.json`; vacío, no se mide nada. Para no contar tus propias visitas, abre una vez
+`https://www.seriart.es/#toggle-goatcounter` en cada navegador.
+
 ## Pendiente
 
 - **Web3Forms**: crea la clave en <https://web3forms.com> con el email que recibirá

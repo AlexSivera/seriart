@@ -735,11 +735,12 @@ ${logos}  </section>`),
       <p><strong>Finalidad:</strong> responder a tus consultas y solicitudes de presupuesto enviadas desde los formularios, y gestionar la relación comercial que pueda derivarse.</p>
       <p><strong>Legitimación:</strong> tu consentimiento al enviar el formulario y, en su caso, la aplicación de medidas precontractuales.</p>
       <p><strong>Destinatarios:</strong> los formularios se envían a través de Web3Forms, un servicio que transmite el mensaje a nuestro correo electrónico. No cedemos tus datos a terceros salvo obligación legal.</p>
-      <p><strong>Conservación:</strong> mientras dure la relación comercial y durante los plazos legalmente exigidos.</p>
+${BRAND.goatcounter ? `      <p><strong>Estadísticas de la web:</strong> contamos las visitas y los clics en WhatsApp, teléfono, email y formularios con GoatCounter, para saber qué páginas son útiles. Recoge la página vista, la web de procedencia, el navegador, el sistema, el tamaño de pantalla y el país o la región aproximada. No guarda la dirección IP ni nada que te identifique, y los datos se almacenan en servidores de Alemania y Finlandia.</p>
+` : ""}      <p><strong>Conservación:</strong> mientras dure la relación comercial y durante los plazos legalmente exigidos.</p>
       <p><strong>Derechos:</strong> puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ${esc(BRAND.email)}. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
 
       <h2 id="cookies">Política de cookies</h2>
-      <p>Esta web no utiliza cookies propias de análisis ni de publicidad, por eso no te mostramos ningún aviso de cookies al entrar.</p>
+      <p>Esta web no utiliza cookies propias de análisis ni de publicidad, por eso no te mostramos ningún aviso de cookies al entrar.${BRAND.goatcounter ? " Las estadísticas de visitas se hacen sin cookies y sin guardar nada en tu navegador." : ""}</p>
       <ul>
         <li><strong>Mapa de la página de contacto:</strong> es una ilustración propia hecha con datos de OpenStreetMap. No carga nada de Google ni instala cookies.</li>
         <li><strong>WhatsApp y enlaces externos:</strong> al abrir WhatsApp, Google Maps u otros sitios externos se aplican las políticas de esos servicios.</li>

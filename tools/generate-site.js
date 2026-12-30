@@ -41,6 +41,8 @@ const BRAND = {
   /* Web3Forms access key (https://web3forms.com). While empty, forms fall back
      to opening the visitor's mail app with the message already written. */
   web3formsKey: S.web3formsKey,
+  /* GoatCounter code (the "x" in x.goatcounter.com). While empty, nothing is measured. */
+  goatcounter: S.goatcounter,
   /* Hero timelapse: `src` is shown muted and looped; `poster` until it plays
      and whenever the visitor prefers reduced motion. */
   heroVideo: S.heroVideo
@@ -451,7 +453,8 @@ function lightboxMarkup() {
 
 function scriptsBlock(depth) {
   return `<script defer src="${rel(depth, "lib/manifest.js")}?v=${V}"></script>
-  <script defer src="${rel(depth, "main.js")}?v=${V}"></script>`;
+  <script defer src="${rel(depth, "main.js")}?v=${V}"></script>${BRAND.goatcounter ? `
+  <script async src="https://gc.zgo.at/count.v5.js" data-goatcounter="https://${BRAND.goatcounter}.goatcounter.com/count" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>` : ""}`;
 }
 
 function breadcrumb(depth, items) {

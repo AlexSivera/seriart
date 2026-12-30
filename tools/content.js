@@ -115,6 +115,7 @@ function load() {
     techniques: arr(s.tecnicas).map(str).filter(Boolean),
     /* Kept in config.json, outside the panel: Pages CMS drops hidden fields on save */
     web3formsKey: str(readJson("config.json", {}).web3formsKey),
+    goatcounter: str(readJson("config.json", {}).goatcounter).toLowerCase().replace(/[^a-z0-9-]/g, ""),
     heroVideo: {
       src: media(portada.video, "Datos generales (vídeo de portada)") || "",
       poster: media(portada.imagen, "Datos generales (imagen de portada)") || "assets/uploads/furgoneta-seriart.jpg",
