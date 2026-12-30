@@ -425,13 +425,14 @@ function footer(depth) {
   </footer>`;
 }
 
-/* Always-at-hand contact. Phones: a two-button bar that slides in once the hero
-   is behind and steps aside at the closing block. Desktop: the WhatsApp circle.
+/* Always-at-hand contact. Phones: a bar (call and WhatsApp as icons, the
+   quote as the main button) that slides in once the hero is behind and steps aside at the closing block. Desktop: the WhatsApp circle.
    Pages with a form go without the bar (opts.noBar). */
 function quickContact(depth, opts) {
   return `<a class="wa-float" href="${waHref()}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${WHATSAPP_SVG}</a>${opts.noBar ? "" : `
   <div class="cta-bar" data-cta-bar>
-    <a class="btn btn-wa" href="${waHref()}" target="_blank" rel="noopener">${WHATSAPP_SVG} WhatsApp</a>
+    <a class="btn btn-wa btn-call" href="tel:${BRAND.phoneHref}" aria-label="Llamar al ${esc(BRAND.phoneDisplay)}">${svgIcon("phone", 22)}</a>
+    <a class="btn btn-wa" href="${waHref()}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${WHATSAPP_SVG}</a>
     <a class="btn btn-primary" href="${rel(depth, "presupuesto.html")}">Pedir presupuesto</a>
   </div>`}`;
 }

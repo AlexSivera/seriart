@@ -1069,12 +1069,14 @@ body.nav-open .wa-float, body.lb-open .wa-float { opacity: 0; pointer-events: no
 @media (max-width: 959px) {
   .wa-float { display: none; }
   .cta-bar {
-    position: fixed; inset: auto 0 0; z-index: var(--z-wa); display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px;
+    position: fixed; inset: auto 0 0; z-index: var(--z-wa); display: grid; grid-template-columns: 56px 56px 1fr; gap: 8px;
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .97); border-top: 1px solid var(--line);
     transform: translateY(105%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s .35s;
   }
   .cta-bar.is-on { transform: none; visibility: visible; transition: transform .35s var(--ease); }
   .cta-bar .btn { padding-inline: 12px; }
+  .cta-bar .btn-wa svg { width: 24px; height: 24px; }
+  .cta-bar .btn-call svg { width: 22px; height: 22px; color: var(--brand-600); }
   body.nav-open .cta-bar, body.lb-open .cta-bar { transform: translateY(105%); }
   body:has(.cta-bar.is-on):not(.nav-open) .header-actions .btn { visibility: hidden; }
 }
