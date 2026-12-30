@@ -483,9 +483,20 @@
     var select = $("[data-service-select]");
     if (!select) return;
     var slug = new URLSearchParams(window.location.search).get("servicio");
-    if (!slug) return;
-    var match = $$("option[data-slug]", select).filter(function (o) { return o.getAttribute("data-slug") === slug; })[0];
+    var match = slug && $$("option[data-slug]", select).filter(function (o) { return o.getAttribute("data-slug") === slug; })[0];
     if (match) select.value = match.value;
+
+    /* The example in "Cuéntanoslo" follows the chosen service */
+    var text = $("[data-service-example]");
+    if (!text) return;
+    var general = text.placeholder;
+    function sync() {
+      var option = select.options[select.selectedIndex];
+      text.placeholder = (option && option.getAttribute("data-example")) || general;
+    }
+    select.addEventListener("change", sync);
+    window.addEventListener("pageshow", sync); /* the browser may restore the choice on going back */
+    sync();
   }
 
   /* Thank-you page copy depends on which form was sent */
@@ -660,10 +671,24 @@
     var root = $("[data-wall]");
     if (!root) return;
     var grid = $("[data-wall-grid]", root), tiles = $$("[data-tile]", root), chips = $$("[data-wall-filter]", root);
+    var more = $("[data-wall-more]", root);
+
+    /* Phones: a few services first, the rest on request. Without JS they are all there */
+    if (more) {
+      grid.classList.add("is-short");
+      more.hidden = false;
+      $("button", more).addEventListener("click", function () {
+        grid.classList.remove("is-short");
+        more.hidden = true;
+        var first = $(".is-extra", grid);
+        if (first) first.focus({ preventScroll: true });
+      });
+    }
 
     function paint(key) {
       chips.forEach(function (c) { var on = c.getAttribute("data-wall-filter") === key; c.classList.toggle("is-active", on); c.setAttribute("aria-pressed", String(on)); });
       grid.classList.toggle("is-filtered", key !== "all");
+      if (more) more.hidden = key !== "all" || !grid.classList.contains("is-short");
       tiles.forEach(function (t) { t.classList.toggle("is-hidden", key !== "all" && t.getAttribute("data-groups").split(" ").indexOf(key) === -1); });
     }
     chips.forEach(function (chip) {

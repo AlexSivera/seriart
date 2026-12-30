@@ -213,21 +213,25 @@ function compareBlock(c) {
 
 /* What each service is for: the buttons of the wall on the home */
 const PURPOSES = [
-  { key: "vehiculo", label: "Un vehículo", subs: ["vehiculos", "cascos-motos", "etiquetas"] },
-  { key: "local", label: "Un local", subs: ["rotulos-negocios", "letras-corporeas", "escaparates", "vinilos", "senaletica", "carteleria", "lonas"] },
+  { key: "vehiculo", label: "Para un vehículo", subs: ["vehiculos", "cascos-motos", "etiquetas"] },
+  { key: "local", label: "Para un local", subs: ["rotulos-negocios", "letras-corporeas", "escaparates", "vinilos", "senaletica", "carteleria", "lonas"] },
   { key: "ropa", label: "Ropa", subs: ["textil", "ropa-laboral"] },
   { key: "regalos", label: "Regalos y trofeos", subs: ["merchandising", "trofeos-placas"] },
-  { key: "evento", label: "Un evento", subs: ["lonas", "banners", "roll-ups", "carteleria", "textil", "merchandising", "trofeos-placas"] }
+  { key: "evento", label: "Para un evento", subs: ["lonas", "banners", "roll-ups", "carteleria", "textil", "merchandising", "trofeos-placas"] }
 ];
 /* Order of the wall and tiles that take more room */
 const WALL = ["vehiculos", "rotulos-negocios", "textil", "vinilos", "letras-corporeas", "merchandising", "cascos-motos", "escaparates", "ropa-laboral", "senaletica", "lonas", "trofeos-placas", "roll-ups", "carteleria", "banners", "etiquetas"];
 const WALL_SIZE = { "vehiculos": "is-big", "merchandising": "is-wide", "senaletica": "is-wide", "lonas": "is-big" };
+/* Phones open with the first tiles of the wall (complete rows); a button brings the rest */
+const WALL_SHORT = 8;
+/* Services named on the opening screen, each with its photo. All of them are in the wall below */
+const SHOW = ["vehiculos", "rotulos-negocios", "escaparates", "textil", "lonas", "merchandising"];
 /* One tile per service: a single photo, the name and the way in */
-function serviceTile(s) {
+function serviceTile(s, i) {
   const size = WALL_SIZE[s.slug] || "";
   const sizes = size ? "(min-width: 960px) 50vw, 100vw" : "(min-width: 960px) 25vw, 50vw";
   const groups = PURPOSES.filter((g) => g.subs.indexOf(s.slug) !== -1).map((g) => g.key).join(" ");
-  return `<a class="tile ${size}" href="${rel(0, subHref(s))}" data-tile data-groups="${groups}">
+  return `<a class="tile ${size}${i >= WALL_SHORT ? " is-extra" : ""}" href="${rel(0, subHref(s))}" data-tile data-groups="${groups}">
         ${pic(0, s.heroImg, "", { sizes, attrs: focus(s.heroImg) })}
         <span class="tile-body"><strong>${esc(s.label)}</strong><span class="tile-go">${svgIcon("arrow", 20)}</span></span>
       </a>`;
@@ -284,6 +288,7 @@ function logoStrip(logos) {
   /* Phones: a hair under 100vw keeps sharp screens on the lighter file */
   const HOME_HERO_SIZES = "(min-width: 960px) 62vw, 82vw";
   const services = CONTENT.services.filter((s) => s.heroImg);
+  const shown = SHOW.map(svc).filter((s) => s.slug && s.heroImg);
   const h1 = `<h1 class="hero-title"><span class="hero-what">Rotulación, vinilo y serigrafía en Dénia</span> <span class="hero-line">Rotulamos <br>furgonetas</span> <span class="hero-line">y negocios</span></h1>`;
   const actions = `<div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="${rel(0, "presupuesto.html")}">Pedir presupuesto</a>
@@ -293,7 +298,7 @@ function logoStrip(logos) {
   const showcase = `  <section class="show" data-show>
     <div class="show-stage">
       <div class="show-slide" data-show-slide>${pic(0, video.poster, "La furgoneta de Seriart", { eager: true, sizes: HOME_HERO_SIZES, attrs: focus(video.poster) })}</div>
-      ${services.map((s) => `<div class="show-slide" data-show-slide hidden>${pic(0, s.heroImg, s.title, { sizes: HOME_HERO_SIZES, attrs: focus(s.heroImg) })}</div>`).join("\n      ")}
+      ${shown.map((s) => `<div class="show-slide" data-show-slide hidden>${pic(0, s.heroImg, s.title, { sizes: HOME_HERO_SIZES, attrs: focus(s.heroImg) })}</div>`).join("\n      ")}
       <div class="show-now"><button class="show-pause" type="button" data-show-pause aria-label="Pausar" hidden><span class="i-pause">${svgIcon("pause", 18)}</span><span class="i-play">${svgIcon("play", 18)}</span></button><a href="${rel(0, "nosotros.html")}" data-show-link><span data-show-name>Conocer el taller</span> ${svgIcon("arrow", 20)}</a></div>
     </div>
     <div class="container show-copy">
@@ -301,8 +306,8 @@ function logoStrip(logos) {
       <p class="hero-lead">Diseñamos, imprimimos y colocamos. Taller en Dénia desde ${BRAND.founded}.</p>
       ${actions}
     </div>
-    <nav class="show-index" aria-label="Todos los servicios">
-      <ul class="container">${services.map((s) => `<li><a href="${rel(0, subHref(s))}" data-show-item>${esc(s.label)}</a></li>`).join("")}</ul>
+    <nav class="show-index" aria-label="Servicios principales">
+      <ul class="container">${shown.map((s) => `<li><a href="${rel(0, subHref(s))}" data-show-item>${esc(s.label)}</a></li>`).join("")}</ul>
     </nav>
   </section>`;
   const hero = !hasVideo ? showcase : `  <section class="hero has-video" data-hero>
@@ -358,10 +363,11 @@ function logoStrip(logos) {
     hero,
     `  <section class="wall-section" aria-labelledby="que-rotular" data-wall>
     <div class="container wall-head">
-      <h2 id="que-rotular">¿Qué quieres rotular?</h2>
+      <h2 id="que-rotular">¿Qué necesitas?</h2>
       <div class="wall-chips" role="group" aria-label="Filtrar servicios">${chips}</div>
     </div>
     <div class="wall" data-wall-grid>${wall.map(serviceTile).join("\n      ")}</div>
+    <div class="container wall-more" data-wall-more hidden><button class="btn btn-outline btn-block btn-lg" type="button">Ver los ${wall.length} servicios</button></div>
   </section>`,
     when(CONTENT.project, CONTENT.project && projectBlock(CONTENT.project)),
     when(plates || CONTENT.compare, `  <section class="section racing">
@@ -604,13 +610,36 @@ ${logos}  </section>`),
 /* ===========================================================================
    /presupuesto.html (depth 0)
    =========================================================================== */
+/* Example shown inside "Cuéntanoslo" for each service or category (by slug) */
+const QUOTE_EXAMPLES = {
+  "rotulacion": "rotular la furgoneta y poner el mismo logo en la fachada del local.",
+  "vehiculos": "rotular los laterales y la puerta trasera de una Renault Kangoo con nuestro logo y teléfono.",
+  "rotulos-negocios": "un rótulo para la fachada de una cafetería, de unos 3 metros de ancho. Tenemos el logo.",
+  "letras-corporeas": "el nombre del negocio en letras corpóreas para la entrada, de unos 40 cm de alto.",
+  "escaparates": "vinilo para dos escaparates con el logo, el horario y el teléfono.",
+  "vinilos": "un vinilo decorativo para la pared de una sala, de unos 4 × 2,5 metros.",
+  "cascos-motos": "vinilar el depósito y los laterales de la moto, con dorsal y patrocinadores.",
+  "senaletica": "placas para las puertas y un directorio en la entrada de una oficina.",
+  "serigrafia": "camisetas y tazas con el logo para un evento de la empresa.",
+  "textil": "50 camisetas para una peña, con un dibujo a dos colores en la espalda.",
+  "ropa-laboral": "10 polos y 5 chaquetas con el logo en el pecho y el nombre en la espalda.",
+  "merchandising": "100 tazas con nuestro logo para regalar a clientes.",
+  "trofeos-placas": "12 trofeos para un torneo, con el nombre de la prueba y la fecha.",
+  "gran-formato": "una lona para la fachada y dos roll-ups para una feria.",
+  "lonas": "una lona de 4 × 2 metros para colgar en una valla.",
+  "banners": "una pancarta de 3 metros para la salida de una carrera.",
+  "roll-ups": "dos roll-ups para una feria. Tenemos el logo, falta el diseño.",
+  "carteleria": "30 carteles para anunciar un concierto.",
+  "etiquetas": "500 etiquetas adhesivas redondas, de 5 cm, con nuestro logo."
+};
 (function buildPresupuesto() {
   const crumbs = [{ label: "Inicio", href: "index.html" }, { label: "Presupuesto" }];
+  const example = (slug) => QUOTE_EXAMPLES[slug] ? ` data-example="Por ejemplo: ${esc(QUOTE_EXAMPLES[slug])}"` : "";
   const groups = Object.keys(CATEGORY_CONTENT).map(function (slug) {
     const c = CATEGORY_CONTENT[slug];
     const opts = ALL_SUBSERVICES.filter((s) => s.cat.slug === slug)
-      .map((s) => `<option value="${esc(c.label)} — ${esc(s.label)}" data-slug="${s.slug}">${esc(s.label)}</option>`).join("");
-    return `<optgroup label="${esc(c.label)}"><option value="${esc(c.label)} (varios)" data-slug="${slug}">${esc(c.label)}: varios trabajos</option>${opts}</optgroup>`;
+      .map((s) => `<option value="${esc(c.label)} — ${esc(s.label)}" data-slug="${s.slug}"${example(s.slug)}>${esc(s.label)}</option>`).join("");
+    return `<optgroup label="${esc(c.label)}"><option value="${esc(c.label)} (varios)" data-slug="${slug}"${example(slug)}>${esc(c.label)}: varios trabajos</option>${opts}</optgroup>`;
   }).join("");
 
   const body = [
@@ -632,7 +661,7 @@ ${logos}  </section>`),
               <option value="No lo tengo claro" data-slug="otro">No lo tengo claro / varios servicios</option>
             </select>
           </div>
-          <div class="field"><label for="p-descripcion">Cuéntanoslo</label><textarea id="p-descripcion" name="Descripcion" rows="4" placeholder="Por ejemplo: rotular los laterales y la puerta trasera de una Renault Kangoo con nuestro logo y teléfono." required></textarea></div>
+          <div class="field"><label for="p-descripcion">Cuéntanoslo</label><textarea id="p-descripcion" name="Descripcion" rows="4" placeholder="Qué quieres hacer, para qué es y, si lo sabes, el tamaño o la cantidad." data-service-example required></textarea></div>
           <details class="more">
             <summary>Añadir cantidad, medidas o fecha <span class="opt">(opcional)</span></summary>
             <div class="more-body">

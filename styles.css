@@ -383,14 +383,14 @@ div.hero-note { display: flex; align-items: center; gap: 12px; }
 @media (min-width: 960px) {
   .show { display: grid; grid-template-rows: 1fr auto; min-height: clamp(640px, 100svh, 980px); }
   .show-stage { position: absolute; z-index: -1; inset: 0 0 var(--index-h) max(40%, (100vw - var(--maxw)) / 2 + 36rem); clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
-  .show { --index-h: clamp(176px, 23svh, 212px); }
+  .show { --index-h: clamp(84px, 11svh, 104px); }
   .show-stage::after { content: ""; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(180deg, rgba(11, 20, 28, .82), rgba(11, 20, 28, 0)); z-index: 4; pointer-events: none; }
   .show-copy { align-self: center; padding-block: calc(var(--header-h) + 16px) 28px; }
   .show .hero-title { font-size: clamp(3.4rem, min(6.5vw, 12.4svh), 7.2rem); }
   .show .hero-lead { max-width: 30ch; margin-bottom: 24px; }
   .show .hero-actions { max-width: 38vw; }
   .show-index { height: var(--index-h); display: flex; align-items: center; }
-  .show-index ul { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; justify-content: space-between; width: 100%; padding-right: 110px; }
+  .show-index ul { justify-content: space-between; gap: 28px; width: 100%; padding-right: 110px; }
   .show-index a { padding: clamp(4px, .7svh, 7px) 0; font-size: clamp(1.15rem, 1.75vw, 1.6rem); line-height: 1.15; }
   .show-index a { transition: color .2s, transform .45s var(--ease); }
   .show-index a.is-on { transform: translateX(22px); }
@@ -441,7 +441,7 @@ div.hero-note { display: flex; align-items: center; gap: 12px; }
 .rows.is-numbered li { display: grid; grid-template-columns: 52px 1fr; counter-increment: row; }
 .rows.is-numbered li::before { content: counter(row); grid-row: span 2; font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: .85; color: var(--royal); }
 
-/* 9a. What do you want lettered? One tile per service ---------- */
+/* 9a. What do you need? One tile per service ---------- */
 .wall-section { padding-top: clamp(56px, 7vw, 96px); }
 .wall-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-bottom: clamp(22px, 2.8vw, 36px); }
 .wall-chips { display: flex; gap: 8px; }
@@ -450,6 +450,8 @@ div.hero-note { display: flex; align-items: center; gap: 12px; }
 .tile.is-big { grid-column: span 2; grid-row: span 2; }
 .tile.is-wide { grid-column: span 2; }
 .tile.is-hidden { display: none; }
+.wall-more { padding-block: 20px 28px; }
+@media (min-width: 960px) { .wall-more { display: none; } }
 .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
 @media (hover: hover) { .tile:hover img { transform: scale(1.045); } }
 .tile::after { content: ""; position: absolute; inset: 45% 0 0; pointer-events: none; background: linear-gradient(180deg, rgba(11, 20, 28, 0), rgba(11, 20, 28, .82)); }
@@ -467,6 +469,7 @@ div.hero-note { display: flex; align-items: center; gap: 12px; }
 @media (max-width: 959px) {
   .wall { grid-template-columns: 1fr 1fr; grid-auto-rows: clamp(190px, 52vw, 380px); }
   .tile.is-big { grid-row: auto; }
+  .wall.is-short:not(.is-filtered) .is-extra { display: none; }
   .wall-chips { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; max-width: 100vw; }
   .wall-chips::-webkit-scrollbar { display: none; }
   .wall.is-filtered .tile { flex-basis: calc(50% - 5px); height: clamp(210px, 60vw, 420px); }
@@ -1141,7 +1144,7 @@ body.lb-open { overflow: hidden; }
 @media (min-width: 1921px) {
   :root { --maxw: min(70.8333vw, 2200px); }
   html { font-size: min(100% + (100vw - 1920px) / 160, 144%); }
-  .show { min-height: min(100svh, 51vw); --index-h: clamp(176px, 23svh, 17rem); }
+  .show { min-height: min(100svh, 51vw); --index-h: clamp(84px, 11svh, 8rem); }
   .page-hero.has-media { min-height: min(74svh, 36.5vw); }
   .project-lead { height: min(66svh, 39.5vw); }
   .cat-row { min-height: min(86svh, 40.6vw); }
