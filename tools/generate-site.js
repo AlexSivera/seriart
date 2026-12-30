@@ -107,6 +107,7 @@ function ratio(file) {
 }
 /* Point of interest of photos whose subject isn't centred, for cropped frames */
 const FOCUS = {
+  "mural-mar": "50% 10%", "valla-buenavista": "60% 62%", "camiseta-pereto": "50% 40%",
   "impresora-mimaki": "50% 22%", "bambi-letras": "50% 45%", "furgoneta-seriart": "62% 42%",
   "mena-rotulo": "50% 100%", "chaqueta-garcia-pellicer": "50% 59%", "furgoneta-seyma-perfil": "50% 38%",
   "aplicando-vinilo": "50% 38%", "peugeot-106-capo": "50% 60%", "canita-brava": "50% 42%",
@@ -163,7 +164,7 @@ function jobLinks(depth, w, group) {
 }
 function workCard(depth, w, group, opts) {
   const n = w.photos.length + 1;
-  return `<div class="work${opts.cls || ""}"${opts.style ? ` style="${opts.style}"` : ""}${opts.filter ? ` data-filter-item="${w.cat}"` : ""}>
+  return `<div class="work${opts.cls || ""}"${opts.id ? ` id="${opts.id}"` : ""}${opts.style ? ` style="${opts.style}"` : ""}${opts.filter ? ` data-filter-item="${w.cat}"` : ""}>
         <a class="work-link" href="${imgLargest(depth, w.src)}" data-lightbox-item="${group}" data-caption="${esc(w.title)}" data-job="${esc(w.title)}">
           <span class="work-media">${pic(depth, w.src, w.title, { sizes: opts.sizes, eager: opts.eager })}${n > 1 ? `<span class="work-count">${n} fotos</span>` : ""}</span>
           <span class="work-meta"><strong>${esc(w.title)}</strong>${opts.tag === false ? "" : `<span class="tag">${esc(w.tag)}</span>`}</span>

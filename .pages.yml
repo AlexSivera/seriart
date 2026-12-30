@@ -234,13 +234,19 @@ content:
     fields:
       - { name: titulo, label: "Título", type: string, required: true }
       - { name: texto, label: "Texto", type: text }
-      - name: antes
-        label: Foto de antes
-        type: image
-        description: Las dos fotos deben tener el mismo tamaño y estar hechas desde el mismo sitio. Si falta una, el bloque no se muestra.
-        options: { media: fotos }
-      - { name: despues, label: "Foto de después", type: image, options: { media: fotos } }
-      - { name: pie, label: "Qué se ve", type: string }
+      - name: coches
+        label: Coches
+        type: object
+        description: Las dos fotos de cada coche deben tener el mismo tamaño y estar hechas desde el mismo sitio. Si falta una, ese coche no se muestra.
+        list:
+          max: 4
+          collapsible:
+            collapsed: true
+            summary: "{nombre}"
+        fields:
+          - { name: nombre, label: "Coche", type: string, required: true }
+          - { name: antes, label: "Foto de antes", type: image, options: { media: fotos } }
+          - { name: despues, label: "Foto de después", type: image, options: { media: fotos } }
 
   # ---------------------------------------------------------------- Servicios
   - name: servicios
@@ -457,11 +463,19 @@ content:
           - name: textoVideo
             label: Texto junto a la foto o el vídeo
             type: string
-      - name: clientes
-        label: Clientes (inicio)
-        type: string
+      - name: logos
+        label: Logos de clientes (inicio)
+        type: object
         list: true
-        description: Nombres de clientes con trabajos publicados en la web. Salen en una línea en el inicio.
+        description: Pasan en una fila en el inicio, todos en azul. Cada uno abre el trabajo que lleve ese nombre en el título.
+        fields:
+          - { name: nombre, label: "Nombre del cliente", type: string, required: true }
+          - name: logo
+            label: Logo
+            type: image
+            required: true
+            description: PNG con el fondo transparente. Con el fondo blanco se vería un rectángulo azul.
+            options: { media: fotos }
       - name: tecnicas
         label: Técnicas (página El taller)
         type: string

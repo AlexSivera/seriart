@@ -44,12 +44,24 @@
   ],
   "galeria": [
     {
+      "imagen": "/assets/uploads/jumar-fachada.jpg",
+      "pie": "Rótulo de Jumar"
+    },
+    {
       "imagen": "/assets/uploads/mena-rotulo.jpg",
-      "pie": "Rótulo del restaurante Mena"
+      "pie": "Rótulo de Mena"
     },
     {
       "imagen": "/assets/uploads/punta-benimaquia.jpg",
-      "pie": "Cartel de carretera de Punta Benimaquia"
+      "pie": "Rótulo de Punta Benimaquia"
+    },
+    {
+      "imagen": "/assets/uploads/moritz-banderola.jpg",
+      "pie": "Banderola de Moritz"
+    },
+    {
+      "imagen": "/assets/uploads/totem-quintopino.jpg",
+      "pie": "Tótem de QuintoPino"
     },
     {
       "imagen": "/assets/uploads/mena-fachada.jpg",
@@ -66,6 +78,14 @@
     {
       "imagen": "/assets/uploads/life-concept.jpg",
       "pie": "Rótulo, toldo y cristal de Life Concept"
+    },
+    {
+      "imagen": "/assets/uploads/jumar-fachada-calle.jpg",
+      "pie": "Rótulo de Jumar desde la calle"
+    },
+    {
+      "imagen": "/assets/uploads/fachada-montava.jpg",
+      "pie": "Fachada de El rincón de Montava"
     }
   ],
   "preguntas": [

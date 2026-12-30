@@ -2,8 +2,8 @@
   "nombre": "Letras corpóreas",
   "titulo": "Letras corpóreas",
   "entradilla": "Letras en volumen, con cuerpo y con sombra. Las de Villa Emilia salieron de nuestra mesa; las tuyas también pueden.",
-  "foto": "/assets/uploads/bambi-letras.jpg",
-  "pieFoto": "Letras corpóreas de la escuela infantil Bambi",
+  "foto": "/assets/uploads/moritz-letras.jpg",
+  "pieFoto": "Letras de Moritz en relieve",
   "subtitulo": "Letras en relieve para fachada e interior",
   "texto": "Las letras corpóreas aportan profundidad y presencia a una fachada. Las fabricamos a medida en PVC, metacrilato u otros materiales, con o sin iluminación interior, ajustando tamaño y tipografía al espacio disponible.\n\nEs una solución habitual para negocios que quieren un acabado más duradero y de mayor calidad percibida que la rotulación plana, especialmente en fachadas con buena visibilidad.",
   "tipos": [
@@ -43,6 +43,26 @@
     }
   ],
   "galeria": [
+    {
+      "imagen": "/assets/uploads/bambi-letras.jpg",
+      "pie": "Letras de la Escuela Infantil Bambi"
+    },
+    {
+      "imagen": "/assets/uploads/letras-montava.jpg",
+      "pie": "Letras de El rincón de Montava"
+    },
+    {
+      "imagen": "/assets/uploads/jumar-stand.jpg",
+      "pie": "Letras luminosas para el stand de Jumar"
+    },
+    {
+      "imagen": "/assets/uploads/letras-quintopino.jpg",
+      "pie": "Letras de QuintoPino"
+    },
+    {
+      "imagen": "/assets/uploads/moritz-fachada.jpg",
+      "pie": "Letras de Moritz en la fachada"
+    },
     {
       "imagen": "/assets/uploads/villa-emilia-taller-letras.jpg",
       "pie": "Letras de Villa Emilia recién pintadas en el taller"

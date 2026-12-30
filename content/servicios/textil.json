@@ -2,8 +2,8 @@
   "nombre": "Serigrafía textil",
   "titulo": "Serigrafía textil",
   "entradilla": "Estampamos camisetas, sudaderas, polos y textil promocional con tintas de calidad que aguantan el lavado y el uso diario.",
-  "foto": "/assets/uploads/bolsas-sivera.jpg",
-  "pieFoto": "Bolsas serigrafiadas para Sivera",
+  "foto": "/assets/uploads/camisetas-jornada-futbol.jpg",
+  "pieFoto": "Camisetas para una jornada de fútbol sala",
   "subtitulo": "El color se queda en la tela",
   "texto": "La serigrafía textil sigue siendo, después de más de veinte años, la técnica que mejor resultado da en prendas de uso continuo: el color queda integrado en la fibra y aguanta muchos más lavados que un vinilo o una impresión digital directa.\n\nPreparamos cada pedido a medida: elegimos el tipo de tinta según el tejido, hacemos una prueba de color si el pedido lo requiere y ajustamos el número de pantallas al diseño, desde un logotipo a una tinta hasta ilustraciones más complejas.",
   "tipos": [
@@ -47,6 +47,46 @@
     }
   ],
   "galeria": [
+    {
+      "imagen": "/assets/uploads/camiseta-marcha.jpg",
+      "pie": "Camiseta de la Marcha Sed 2018"
+    },
+    {
+      "imagen": "/assets/uploads/camiseta-quintopino.jpg",
+      "pie": "Camiseta de QuintoPino"
+    },
+    {
+      "imagen": "/assets/uploads/mochilas-denia-amarillas.jpg",
+      "pie": "Mochilas del Dénia Futbol Base"
+    },
+    {
+      "imagen": "/assets/uploads/camiseta-campus-futbol.jpg",
+      "pie": "Camiseta de un campus de fútbol"
+    },
+    {
+      "imagen": "/assets/uploads/bolsas-sivera.jpg",
+      "pie": "Bolsas serigrafiadas para Sivera"
+    },
+    {
+      "imagen": "/assets/uploads/jumar-bolsa.jpg",
+      "pie": "Bolsa de Jumar"
+    },
+    {
+      "imagen": "/assets/uploads/camisetas-cruz-roja.jpg",
+      "pie": "Camisetas de Cruz Roja"
+    },
+    {
+      "imagen": "/assets/uploads/mochilas-denia-azules.jpg",
+      "pie": "Mochilas del Dénia Futbol Base, en azul"
+    },
+    {
+      "imagen": "/assets/uploads/camisetas-marcha.jpg",
+      "pie": "Camisetas de la Marcha Sed"
+    },
+    {
+      "imagen": "/assets/uploads/camisetas-cruz-roja-pulpo.jpg",
+      "pie": "Camisetas de Cruz Roja en la máquina de serigrafía"
+    },
     {
       "imagen": "/assets/uploads/taller-mesa.jpg",
       "pie": "Pedido de ropa en la mesa del taller"

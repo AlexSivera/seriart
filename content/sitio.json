@@ -19,20 +19,51 @@
     "imagen": "/assets/uploads/furgoneta-seriart.jpg",
     "textoVideo": "Nuestra furgoneta: también nos rotulamos a nosotros mismos"
   },
-  "clientes": [
-    "Villa Emilia",
-    "Cañita Brava",
-    "Seyma",
-    "Restaurante Mena",
-    "Giuseppe al Porto",
-    "Aula Campus",
-    "Escuela infantil Bambi",
-    "Punta Benimaquia",
-    "García Pellicer",
-    "CSR Rallysport",
-    "Life Concept",
-    "Ibrolux",
-    "Los Arcos"
+  "logos": [
+    {
+      "nombre": "Villa Emilia",
+      "logo": "/assets/uploads/logo-villa-emilia.png"
+    },
+    {
+      "nombre": "GasDen",
+      "logo": "/assets/uploads/logo-gasden.png"
+    },
+    {
+      "nombre": "Restaurante Mena",
+      "logo": "/assets/uploads/logo-mena.png"
+    },
+    {
+      "nombre": "Fernández Luna",
+      "logo": "/assets/uploads/logo-fernandez-luna.png"
+    },
+    {
+      "nombre": "Casa Benjamín",
+      "logo": "/assets/uploads/logo-casa-benjamin.png"
+    },
+    {
+      "nombre": "Jumar",
+      "logo": "/assets/uploads/logo-jumar.png"
+    },
+    {
+      "nombre": "Aula Campus",
+      "logo": "/assets/uploads/logo-aula-campus.png"
+    },
+    {
+      "nombre": "QuintoPino",
+      "logo": "/assets/uploads/logo-quintopino.png"
+    },
+    {
+      "nombre": "Denikey",
+      "logo": "/assets/uploads/logo-denikey.png"
+    },
+    {
+      "nombre": "Saneamientos Ferrer",
+      "logo": "/assets/uploads/logo-saneamientos-ferrer.png"
+    },
+    {
+      "nombre": "VillasMor",
+      "logo": "/assets/uploads/logo-villasmor.png"
+    }
   ],
   "tecnicas": [
     "Serigrafía",

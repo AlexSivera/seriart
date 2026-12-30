@@ -44,6 +44,10 @@
   ],
   "galeria": [
     {
+      "imagen": "/assets/uploads/jumar-stand-lateral.jpg",
+      "pie": "Lateral del stand de Jumar"
+    },
+    {
       "imagen": "/assets/uploads/villa-emilia-valla.jpg",
       "pie": "Valla de carretera de Villa Emilia"
     },

@@ -2,8 +2,8 @@
   "nombre": "Vinilos decorativos",
   "titulo": "Vinilos decorativos",
   "entradilla": "Vinilo para paredes y superficies interiores: logotipos de recepción, frases corporativas o elementos decorativos a medida.",
-  "foto": "/assets/uploads/villa-emilia-contenedor.jpg",
-  "pieFoto": "Contenedor convertido en aseos, decorado con vinilo dorado",
+  "foto": "/assets/uploads/mural-mar.jpg",
+  "pieFoto": "Mural impreso para una pared",
   "subtitulo": "Vinilo para paredes y cristales",
   "texto": "Un vinilo bien colocado en una pared puede sustituir a un cuadro, un mural o un rótulo de recepción, con un coste y un tiempo de instalación mucho menores. Lo usamos tanto en oficinas como en comercios y espacios de trabajo.\n\nTrabajamos a partir de tu logotipo o de un diseño que preparamos a medida, adaptado al tamaño y al color de la pared o superficie donde se va a instalar.",
   "tipos": [
@@ -44,8 +44,40 @@
   ],
   "galeria": [
     {
+      "imagen": "/assets/uploads/pared-vinilo-michelin.jpg",
+      "pie": "Pared de un garaje, de lado a lado"
+    },
+    {
+      "imagen": "/assets/uploads/villa-emilia-contenedor.jpg",
+      "pie": "Vinilo dorado en un contenedor"
+    },
+    {
+      "imagen": "/assets/uploads/mueble-feria-hojas.jpg",
+      "pie": "Mueble forrado con vinilo de hojas"
+    },
+    {
+      "imagen": "/assets/uploads/techo-impreso-detalle.jpg",
+      "pie": "Techo impreso con el fondo del mar"
+    },
+    {
+      "imagen": "/assets/uploads/mueble-feria-bosque.jpg",
+      "pie": "Mueble forrado con un bosque"
+    },
+    {
+      "imagen": "/assets/uploads/cabina-dj-lbs.jpg",
+      "pie": "Cabina de DJ de Los Baños Sunshine"
+    },
+    {
+      "imagen": "/assets/uploads/mural-mar-barra.jpg",
+      "pie": "El mural, sobre la barra"
+    },
+    {
       "imagen": "/assets/uploads/villa-emilia-contenedor-farola.jpg",
       "pie": "Farola y enredadera en vinilo de corte"
+    },
+    {
+      "imagen": "/assets/uploads/mueble-feria-floral.jpg",
+      "pie": "Mueble forrado con vinilo de flores"
     },
     {
       "imagen": "/assets/uploads/villa-emilia-vinilo-puertas.jpg",
@@ -58,6 +90,10 @@
     {
       "imagen": "/assets/uploads/villa-emilia-vinilo-hall.jpg",
       "pie": "Vinilo translúcido en las puertas del hall"
+    },
+    {
+      "imagen": "/assets/uploads/cenefa-aseos.jpg",
+      "pie": "Cenefa decorativa para unos aseos"
     }
   ],
   "preguntas": [

@@ -303,6 +303,9 @@
     prevBtn.addEventListener("click", function () { show(index - 1); });
     nextBtn.addEventListener("click", function () { show(index + 1); });
     $("[data-lb-close]", box).addEventListener("click", close);
+    /* trabajos.html#trabajo-…: arrive with that job open */
+    var job = location.hash.indexOf("#trabajo-") === 0 && document.getElementById(location.hash.slice(1));
+    if (job) { job.scrollIntoView({ block: "center", behavior: "auto" }); open($("[data-lightbox-item]", job)); }
     box.addEventListener("click", function (e) { if (e.target === box) close(); });
     document.addEventListener("keydown", function (e) {
       if (box.hidden) return;
@@ -504,9 +507,10 @@
         range.value = Math.round(v);
         range.setAttribute("aria-valuetext", Math.round(100 - v) + " % del después");
       }
+      /* The seam leans, so it travels a little past both edges (--q in the styles) */
       function fromPointer(e) {
         var r = box.getBoundingClientRect();
-        set((e.clientX - r.left) / r.width * 100);
+        set(((e.clientX - r.left) / r.width * 100 + 9) / 1.18);
       }
       function take() { touched = true; box.classList.remove("is-intro"); }
       box.addEventListener("pointerdown", function (e) {
@@ -530,11 +534,127 @@
         setTimeout(function () {
           if (touched) return;
           box.classList.add("is-intro");
-          set(42);
-          setTimeout(function () { box.classList.remove("is-intro"); }, 1700);
-        }, 350);
+          set(36);
+          setTimeout(function () { box.classList.remove("is-intro"); }, 2300);
+        }, 600);
       }, { threshold: 0.45 });
       io.observe(box);
+    });
+  }
+
+  /* One before/after at a time: the buttons swap the car */
+  function initCompareTabs() {
+    $$("[data-compare-block]").forEach(function (block) {
+      var tabs = $$("[data-compare-tab]", block), boxes = $$("[data-compare]", block);
+      tabs.forEach(function (tab, n) {
+        tab.addEventListener("click", function () {
+          tabs.forEach(function (t, i) { t.classList.toggle("is-active", i === n); t.setAttribute("aria-pressed", String(i === n)); });
+          boxes.forEach(function (b, i) { b.hidden = i !== n; });
+        });
+      });
+    });
+  }
+
+  /* Home opening: the names of the services change the photo behind. It moves on
+     by itself until somebody touches it; the button stops it for good. */
+  function initShow() {
+    var root = $("[data-show]");
+    if (!root) return;
+    var items = $$("[data-show-item]", root), slides = $$("[data-show-slide]", root);
+    var link = $("[data-show-link]", root), name = $("[data-show-name]", root), pause = $("[data-show-pause]", root);
+    var list = items[0].closest("ul");
+    /* Slide 0 is Seriart itself; slide n is the service n - 1 */
+    var home = { name: name.textContent, href: link.href };
+    var current = 0, top = slides[0], timer = 0, stopped = reduced, held = false, seen = true;
+
+    function show(n) {
+      if (n === current) return;
+      current = n;
+      items.forEach(function (a, i) { a.classList.toggle("is-on", i + 1 === n); });
+      var item = items[n - 1];
+      name.textContent = item ? item.textContent : home.name;
+      link.href = item ? item.href : home.href;
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: item ? item.offsetLeft - 20 : 0, behavior: reduced ? "auto" : "smooth" });
+      var slide = slides[n], img = $("img", slide);
+      slide.hidden = false;
+      img.loading = "eager";
+      (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () {
+        if (current !== n) return;
+        slides.forEach(function (s) { s.style.zIndex = s === slide ? 2 : s === top ? 1 : 0; });
+        top = slide;
+        function tidy() { if (current === n) slides.forEach(function (s) { if (s !== slide) s.hidden = true; }); }
+        $("img", slides[(n + 1) % slides.length]).loading = "eager"; /* have the next one ready */
+        if (reduced || !slide.animate) return tidy();
+        slide.animate([
+          { clipPath: "polygon(116% 0, 132% 0, 132% 100%, 100% 100%)" },
+          { clipPath: "polygon(0% 0, 132% 0, 132% 100%, -16% 100%)" }
+        ], { duration: 850, easing: "cubic-bezier(.65, 0, .35, 1)" }).finished.then(tidy, function () {});
+      });
+    }
+    function tick() {
+      clearTimeout(timer);
+      if (stopped || held || !seen || document.hidden) return;
+      timer = setTimeout(function () { show((current + 1) % slides.length); tick(); }, current ? 3400 : 5000);
+    }
+    function setStopped(v) {
+      stopped = v;
+      pause.classList.toggle("is-paused", v);
+      pause.setAttribute("aria-label", v ? "Pasar los servicios solo" : "Pausar");
+      tick();
+    }
+    items.forEach(function (a, i) {
+      a.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { held = true; tick(); show(i + 1); } });
+      a.addEventListener("focus", function () { if (a.matches(":focus-visible")) { held = true; tick(); show(i + 1); } });
+      a.addEventListener("blur", function () { held = false; tick(); });
+      /* On touch the first tap brings up the photo and the second one opens the service */
+      a.addEventListener("click", function (e) {
+        if (e.pointerType !== "touch" && e.pointerType !== "pen") return;
+        if (i + 1 !== current) { e.preventDefault(); show(i + 1); }
+        setStopped(true);
+      });
+    });
+    list.addEventListener("pointerleave", function () { held = false; tick(); });
+    pause.hidden = false;
+    pause.addEventListener("click", function () { setStopped(!stopped); });
+    document.addEventListener("visibilitychange", tick);
+    if (typeof IntersectionObserver !== "undefined") new IntersectionObserver(function (en) { seen = en[0].isIntersecting; tick(); }, { threshold: 0.25 }).observe(root);
+    setStopped(stopped);
+  }
+
+  /* Row of client logos: the movement is CSS; this only adds the pause button */
+  function initLogos() {
+    var root = $("[data-logos]");
+    if (!root || reduced) return;
+    var btn = $("[data-logos-pause]", root);
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      var on = root.classList.toggle("is-paused");
+      btn.classList.toggle("is-paused", on);
+      btn.setAttribute("aria-label", on ? "Mover los logos" : "Parar los logos");
+    });
+  }
+
+  /* Wall of services: filter by purpose */
+  function initWall() {
+    var root = $("[data-wall]");
+    if (!root) return;
+    var grid = $("[data-wall-grid]", root), tiles = $$("[data-tile]", root), chips = $$("[data-wall-filter]", root);
+
+    function paint(key) {
+      chips.forEach(function (c) { var on = c.getAttribute("data-wall-filter") === key; c.classList.toggle("is-active", on); c.setAttribute("aria-pressed", String(on)); });
+      grid.classList.toggle("is-filtered", key !== "all");
+      tiles.forEach(function (t) { t.classList.toggle("is-hidden", key !== "all" && t.getAttribute("data-groups").split(" ").indexOf(key) === -1); });
+    }
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var key = chip.getAttribute("data-wall-filter");
+        chip.scrollIntoView({ block: "nearest", inline: "center", behavior: reduced ? "auto" : "smooth" });
+        if (reduced || !document.startViewTransition) return paint(key);
+        tiles.forEach(function (t, i) { t.style.viewTransitionName = "servicio-" + i; });
+        var vt = document.startViewTransition(function () { paint(key); });
+        function clear() { tiles.forEach(function (t) { t.style.viewTransitionName = ""; }); }
+        vt.finished.then(clear, clear);
+      });
     });
   }
 
@@ -592,11 +712,15 @@
     safe(initHeroVideo, "heroVideo");
     safe(initFilter, "filter");
     safe(initLightbox, "lightbox");
+    safe(initLogos, "logos");
     safe(initForms, "forms");
     safe(initServicePreselect, "servicePreselect");
     safe(initThanks, "thanks");
     safe(initMap, "map");
     safe(initCompare, "compare");
+    safe(initCompareTabs, "compareTabs");
+    safe(initShow, "show");
+    safe(initWall, "wall");
     safe(initRail, "rail");
     safe(initSwap, "swap");
     safe(initCtaBar, "ctaBar");

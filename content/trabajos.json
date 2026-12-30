@@ -1,21 +1,161 @@
 [
   {
-    "imagen": "/assets/uploads/furgoneta-seyma-trasera.jpg",
-    "titulo": "Furgoneta de Seyma",
+    "imagen": "/assets/uploads/fernandez-luna.jpg",
+    "titulo": "Furgoneta de Fernández Luna",
     "categoria": "vehiculos",
-    "inicio": true,
+    "inicio": false,
     "fotos": [
       {
-        "imagen": "/assets/uploads/furgoneta-seyma-lateral.jpg",
+        "imagen": "/assets/uploads/fernandez-luna-trasera.jpg",
+        "pie": "Trasera"
+      },
+      {
+        "imagen": "/assets/uploads/fernandez-luna-frontal.jpg",
+        "pie": "Capó"
+      },
+      {
+        "imagen": "/assets/uploads/fernandez-luna-lateral.jpg",
+        "pie": "El otro lateral"
+      },
+      {
+        "imagen": "/assets/uploads/fernandez-luna-olas.jpg",
+        "pie": "A medio rotular"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/vw-t2-lbs-frontal.jpg",
+    "titulo": "Volkswagen de Los Baños Sunshine",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/vw-t2-lbs-amarsamar.jpg",
         "pie": "Lateral"
       },
       {
-        "imagen": "/assets/uploads/furgoneta-seyma.jpg",
+        "imagen": "/assets/uploads/vw-t2-lbs-lateral.jpg",
+        "pie": "El otro lateral"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/escort-gulf-delante.jpg",
+    "titulo": "Ford Escort con los colores de Gulf",
+    "categoria": "competicion",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/escort-gulf.jpg",
+        "pie": "Terminado"
+      },
+      {
+        "imagen": "/assets/uploads/escort-gulf-capo.jpg",
+        "pie": "Capó"
+      },
+      {
+        "imagen": "/assets/uploads/escort-gulf-elevador.jpg",
+        "pie": "En el elevador del taller"
+      },
+      {
+        "imagen": "/assets/uploads/escort-gulf-despues.jpg",
+        "pie": "Lateral"
+      },
+      {
+        "imagen": "/assets/uploads/escort-gulf-antes.jpg",
+        "pie": "Antes de rotularlo"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/mural-mar.jpg",
+    "titulo": "Mural del mar para una barra",
+    "categoria": "escaparates",
+    "inicio": true,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/mural-mar-barra.jpg",
+        "pie": "La barra completa"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/moritz-letras.jpg",
+    "titulo": "Letras y banderola de Moritz",
+    "categoria": "fachadas",
+    "inicio": true,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/moritz-fachada.jpg",
+        "pie": "En la fachada"
+      },
+      {
+        "imagen": "/assets/uploads/moritz-banderola.jpg",
+        "pie": "Banderola lateral"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/seat-124-martini-lateral.jpg",
+    "titulo": "SEAT con los colores de Martini",
+    "categoria": "competicion",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/seat-124-martini-frontal.jpg",
         "pie": "Frontal"
       },
       {
-        "imagen": "/assets/uploads/furgoneta-seyma-perfil.jpg",
-        "pie": "Perfil completo"
+        "imagen": "/assets/uploads/seat-124-martini-cenital.jpg",
+        "pie": "Desde arriba"
+      },
+      {
+        "imagen": "/assets/uploads/martini-impresion-mimaki.jpg",
+        "pie": "El vinilo, en la impresora"
+      },
+      {
+        "imagen": "/assets/uploads/martini-vinilo-impreso.jpg",
+        "pie": "El vinilo impreso"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/gasden-trasera.jpg",
+    "titulo": "Camión cisterna de GasDen",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/gasden-lateral.jpg",
+        "pie": "Lateral"
+      },
+      {
+        "imagen": "/assets/uploads/gasden-cisterna.jpg",
+        "pie": "Trasera y lateral"
+      },
+      {
+        "imagen": "/assets/uploads/gasden-impresora.jpg",
+        "pie": "El vinilo, saliendo de la impresora"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/tazas-casa-benjamin.jpg",
+    "titulo": "Tazas y abanicos de Casa Benjamín",
+    "categoria": "serigrafia",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/tazas-casa-benjamin-detalle.jpg",
+        "pie": "Detalle"
+      },
+      {
+        "imagen": "/assets/uploads/abanico-casa-benjamin.jpg",
+        "pie": "Abanico blanco"
+      },
+      {
+        "imagen": "/assets/uploads/abanico-casa-benjamin-naranja.jpg",
+        "pie": "Abanico naranja"
       }
     ]
   },
@@ -44,6 +184,102 @@
     ]
   },
   {
+    "imagen": "/assets/uploads/sellagas-caddy-lateral.jpg",
+    "titulo": "Furgoneta de Sellagas",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/sellagas-caddy-frontal.jpg",
+        "pie": "Frontal"
+      },
+      {
+        "imagen": "/assets/uploads/sellagas-caddy-replanteo.jpg",
+        "pie": "Marcando las franjas con cinta"
+      },
+      {
+        "imagen": "/assets/uploads/sellagas-caddy-aplicacion.jpg",
+        "pie": "Colocando el vinilo"
+      },
+      {
+        "imagen": "/assets/uploads/sellagas-caddy-tienda.jpg",
+        "pie": "Terminada"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/harley.jpg",
+    "titulo": "Franjas para una Harley-Davidson",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/harley-frontal.jpg",
+        "pie": "De frente"
+      },
+      {
+        "imagen": "/assets/uploads/harley-maleta.jpg",
+        "pie": "Maleta lateral"
+      },
+      {
+        "imagen": "/assets/uploads/harley-trasera.jpg",
+        "pie": "Franjas en las maletas y el depósito"
+      },
+      {
+        "imagen": "/assets/uploads/harley-lamina.jpg",
+        "pie": "La lámina, antes de recortar"
+      },
+      {
+        "imagen": "/assets/uploads/harley-recorte.jpg",
+        "pie": "La franja, recortada"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/ferrer-furgoneta.jpg",
+    "titulo": "Flota de Saneamientos Ferrer",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/ferrer-furgoneta-trasera.jpg",
+        "pie": "Trasera"
+      },
+      {
+        "imagen": "/assets/uploads/ferrer-camion.jpg",
+        "pie": "Camión"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/rollup-motoclub-vesp.jpg",
+    "titulo": "Roll-ups del Motoclub Vesp Dénia",
+    "categoria": "gran-formato",
+    "inicio": true,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/rollup-motoclub-vesp-rosa.jpg",
+        "pie": "El otro modelo"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/bmw-e21-frontal.jpg",
+    "titulo": "BMW clásico con franjas",
+    "categoria": "competicion",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/bmw-e21-lateral.jpg",
+        "pie": "Lateral"
+      },
+      {
+        "imagen": "/assets/uploads/bmw-e21-trasera.jpg",
+        "pie": "Trasera"
+      }
+    ]
+  },
+  {
     "imagen": "/assets/uploads/techo-impreso-paneles.jpg",
     "titulo": "Techo impreso con el fondo del mar",
     "categoria": "gran-formato",
@@ -68,6 +304,81 @@
     ]
   },
   {
+    "imagen": "/assets/uploads/jumar-fachada.jpg",
+    "titulo": "Rótulo y stand de Jumar",
+    "categoria": "fachadas",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/jumar-fachada-calle.jpg",
+        "pie": "Desde la calle"
+      },
+      {
+        "imagen": "/assets/uploads/jumar-stand.jpg",
+        "pie": "Letras luminosas en el stand"
+      },
+      {
+        "imagen": "/assets/uploads/jumar-stand-lateral.jpg",
+        "pie": "Lateral del stand"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/venta-cacahueta.jpg",
+    "titulo": "Cartel de Venta La Cacahueta",
+    "categoria": "gran-formato",
+    "inicio": true,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/venta-cacahueta-impresora.jpg",
+        "pie": "Saliendo de la impresora"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/mueble-feria-hojas.jpg",
+    "titulo": "Muebles forrados con vinilo",
+    "categoria": "escaparates",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/mueble-feria-bosque.jpg",
+        "pie": "Bosque"
+      },
+      {
+        "imagen": "/assets/uploads/mueble-feria-floral.jpg",
+        "pie": "Flores"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/cintas-rally-fallas.jpg",
+    "titulo": "Cintas para el 55 Rally de Fallas",
+    "categoria": "serigrafia",
+    "inicio": true,
+    "fotos": []
+  },
+  {
+    "imagen": "/assets/uploads/jumar-paraguas.jpg",
+    "titulo": "Paraguas y bolsas de Jumar",
+    "categoria": "serigrafia",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/jumar-paraguas-taller.jpg",
+        "pie": "En el taller"
+      },
+      {
+        "imagen": "/assets/uploads/jumar-bolsa.jpg",
+        "pie": "Bolsa"
+      },
+      {
+        "imagen": "/assets/uploads/jumar-bolsas.jpg",
+        "pie": "Las bolsas, dobladas"
+      }
+    ]
+  },
+  {
     "imagen": "/assets/uploads/giuseppe-escaparate.jpg",
     "titulo": "Escaparate de Giuseppe al Porto",
     "categoria": "escaparates",
@@ -84,18 +395,14 @@
     ]
   },
   {
-    "imagen": "/assets/uploads/mena-fachada.jpg",
-    "titulo": "Rótulo del restaurante Mena",
-    "categoria": "fachadas",
-    "inicio": true,
+    "imagen": "/assets/uploads/cabina-dj-lbs.jpg",
+    "titulo": "Cabina de DJ de Los Baños Sunshine",
+    "categoria": "escaparates",
+    "inicio": false,
     "fotos": [
       {
-        "imagen": "/assets/uploads/mena-rotulo.jpg",
-        "pie": "Vista frontal"
-      },
-      {
-        "imagen": "/assets/uploads/mena-rotulo-cielo.jpg",
-        "pie": "Detalle del rótulo"
+        "imagen": "/assets/uploads/cabina-dj-lbs-montada.jpg",
+        "pie": "Vista por dentro"
       }
     ]
   },
@@ -112,14 +419,137 @@
     ]
   },
   {
+    "imagen": "/assets/uploads/clio-triamoble.jpg",
+    "titulo": "Renault Clio de competición",
+    "categoria": "competicion",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/clio-triamoble-frontal.jpg",
+        "pie": "Frontal"
+      },
+      {
+        "imagen": "/assets/uploads/clio-triamoble-lateral.jpg",
+        "pie": "Lateral"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/placas-cerveceria.jpg",
+    "titulo": "Placas decorativas para un bar",
+    "categoria": "gran-formato",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/placas-cerveceria-pilar.jpg",
+        "pie": "El pilar completo"
+      },
+      {
+        "imagen": "/assets/uploads/cuadro-cerveceria.jpg",
+        "pie": "Cuadro con marco de madera"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/peugeot-106-rally-lateral.jpg",
+    "titulo": "Peugeot de rally de Denikey",
+    "categoria": "competicion",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/peugeot-106-rally-capo.jpg",
+        "pie": "Capó"
+      },
+      {
+        "imagen": "/assets/uploads/peugeot-106-rally-detalle.jpg",
+        "pie": "Detalle"
+      },
+      {
+        "imagen": "/assets/uploads/peugeot-106-rally-trasera.jpg",
+        "pie": "Trasera"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/furgoneta-seyma-trasera.jpg",
+    "titulo": "Furgoneta de Seyma",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/furgoneta-seyma-lateral.jpg",
+        "pie": "Lateral"
+      },
+      {
+        "imagen": "/assets/uploads/furgoneta-seyma.jpg",
+        "pie": "Frontal"
+      },
+      {
+        "imagen": "/assets/uploads/furgoneta-seyma-perfil.jpg",
+        "pie": "Perfil completo"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/valla-buenavista.jpg",
+    "titulo": "Valla de Buenavista",
+    "categoria": "gran-formato",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/valla-buenavista-montaje.jpg",
+        "pie": "Montaje con plataforma"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/mena-fachada.jpg",
+    "titulo": "Rótulo del restaurante Mena",
+    "categoria": "fachadas",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/mena-rotulo.jpg",
+        "pie": "Vista frontal"
+      },
+      {
+        "imagen": "/assets/uploads/mena-rotulo-cielo.jpg",
+        "pie": "Detalle del rótulo"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/pared-vinilo-michelin.jpg",
+    "titulo": "Pared de un garaje con vinilo",
+    "categoria": "escaparates",
+    "inicio": false,
+    "fotos": []
+  },
+  {
     "imagen": "/assets/uploads/bambi-letras.jpg",
     "titulo": "Escuela infantil Bambi",
     "categoria": "fachadas",
-    "inicio": true,
+    "inicio": false,
     "fotos": [
       {
         "imagen": "/assets/uploads/bambi-letras-calle.jpg",
         "pie": "Letras corpóreas desde la calle"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/mochilas-denia-amarillas.jpg",
+    "titulo": "Mochilas y camisetas del Dénia Futbol Base",
+    "categoria": "serigrafia",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/mochilas-denia-azules.jpg",
+        "pie": "En azul"
+      },
+      {
+        "imagen": "/assets/uploads/camiseta-campus-futbol.jpg",
+        "pie": "Camiseta del campus"
       }
     ]
   },
@@ -144,9 +574,20 @@
       {
         "imagen": "/assets/uploads/peugeot-106-techo.jpg",
         "pie": "Techo con dorsal"
+      },
+      {
+        "imagen": "/assets/uploads/peugeot-106-antes.jpg",
+        "pie": "Antes de rotularlo"
       }
     ],
     "dorsal": "106"
+  },
+  {
+    "imagen": "/assets/uploads/placas-rally-borgia.jpg",
+    "titulo": "Placas del Rally Clásico Territorio Borgia",
+    "categoria": "serigrafia",
+    "inicio": false,
+    "fotos": []
   },
   {
     "imagen": "/assets/uploads/furgoneta-seriart.jpg",
@@ -165,6 +606,18 @@
       {
         "imagen": "/assets/uploads/furgoneta-seriart-frontal.jpg",
         "pie": "Frontal"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/mm-furgoneta.jpg",
+    "titulo": "Furgoneta de cortinas y tapicería",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/mm-furgoneta-trasera.jpg",
+        "pie": "Trasera"
       }
     ]
   },
@@ -206,8 +659,36 @@
     ]
   },
   {
+    "imagen": "/assets/uploads/camisetas-cruz-roja.jpg",
+    "titulo": "Camisetas y vehículo de Cruz Roja Dénia",
+    "categoria": "serigrafia",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/camisetas-cruz-roja-pulpo.jpg",
+        "pie": "En la máquina de serigrafía"
+      },
+      {
+        "imagen": "/assets/uploads/gorra-cruz-roja.jpg",
+        "pie": "Gorra"
+      },
+      {
+        "imagen": "/assets/uploads/cruz-roja-vehiculo.jpg",
+        "pie": "Vehículo"
+      },
+      {
+        "imagen": "/assets/uploads/cruz-roja-vehiculo-lateral.jpg",
+        "pie": "Lateral del vehículo"
+      },
+      {
+        "imagen": "/assets/uploads/senales-playa-cruz-roja.jpg",
+        "pie": "Señales de playa"
+      }
+    ]
+  },
+  {
     "imagen": "/assets/uploads/aula-campus.jpg",
-    "titulo": "Letras de Aula Campus",
+    "titulo": "Letras y placa de Aula Campus",
     "categoria": "fachadas",
     "inicio": false,
     "fotos": [
@@ -218,6 +699,42 @@
       {
         "imagen": "/assets/uploads/aula-campus-recepcion.jpg",
         "pie": "Vista completa"
+      },
+      {
+        "imagen": "/assets/uploads/aula-campus-placa.jpg",
+        "pie": "Placa de la entrada"
+      },
+      {
+        "imagen": "/assets/uploads/aula-campus-placa-lateral.jpg",
+        "pie": "La placa, con separadores"
+      },
+      {
+        "imagen": "/assets/uploads/aula-campus-calle.jpg",
+        "pie": "La fachada"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/cenefa-aseos.jpg",
+    "titulo": "Cenefa decorativa para unos aseos",
+    "categoria": "escaparates",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/cenefa-aseos-detalle.jpg",
+        "pie": "Detalle"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/letras-montava.jpg",
+    "titulo": "Letras de El rincón de Montava",
+    "categoria": "fachadas",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/fachada-montava.jpg",
+        "pie": "La fachada"
       }
     ]
   },
@@ -251,6 +768,18 @@
       {
         "imagen": "/assets/uploads/trofeos-guadalest-mesa.jpg",
         "pie": "Listos para entregar"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/palomino-furgoneta.jpg",
+    "titulo": "Furgoneta de Palomino",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/palomino-furgoneta-trasera.jpg",
+        "pie": "Trasera"
       }
     ]
   },
@@ -295,6 +824,22 @@
     ]
   },
   {
+    "imagen": "/assets/uploads/letras-quintopino.jpg",
+    "titulo": "Letras, tótem y camisetas de QuintoPino",
+    "categoria": "fachadas",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/totem-quintopino.jpg",
+        "pie": "Tótem"
+      },
+      {
+        "imagen": "/assets/uploads/camiseta-quintopino.jpg",
+        "pie": "Camiseta"
+      }
+    ]
+  },
+  {
     "imagen": "/assets/uploads/agua-de-valencia.jpg",
     "titulo": "Cartel de Agua de Valencia",
     "categoria": "gran-formato",
@@ -332,6 +877,13 @@
     "dorsal": "87"
   },
   {
+    "imagen": "/assets/uploads/aristotel-furgoneta.jpg",
+    "titulo": "Furgoneta de Aristotel Construcciones",
+    "categoria": "vehiculos",
+    "inicio": false,
+    "fotos": []
+  },
+  {
     "imagen": "/assets/uploads/llaveros-villasmor-detalle.jpg",
     "titulo": "Llaveros de VillasMor",
     "categoria": "serigrafia",
@@ -352,6 +904,18 @@
       {
         "imagen": "/assets/uploads/tossal-gross.jpg",
         "pie": "Detalle del cajón"
+      }
+    ]
+  },
+  {
+    "imagen": "/assets/uploads/camisetas-jornada-futbol.jpg",
+    "titulo": "Camisetas para una jornada de fútbol sala",
+    "categoria": "serigrafia",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/camiseta-jornada-futbol.jpg",
+        "pie": "Una camiseta"
       }
     ]
   },
@@ -379,6 +943,22 @@
     "fotos": []
   },
   {
+    "imagen": "/assets/uploads/camisetas-marcha.jpg",
+    "titulo": "Camisetas y mochilas de la Marcha Sed 2018",
+    "categoria": "serigrafia",
+    "inicio": false,
+    "fotos": [
+      {
+        "imagen": "/assets/uploads/camiseta-marcha.jpg",
+        "pie": "Una camiseta"
+      },
+      {
+        "imagen": "/assets/uploads/mochilas-marcha.jpg",
+        "pie": "Mochilas"
+      }
+    ]
+  },
+  {
     "imagen": "/assets/uploads/circulos-retroiluminados.jpg",
     "titulo": "Círculos retroiluminados para una oficina",
     "categoria": "fachadas",
@@ -403,6 +983,13 @@
     ]
   },
   {
+    "imagen": "/assets/uploads/camiseta-pereto.jpg",
+    "titulo": "Ropa de trabajo para Peretó",
+    "categoria": "serigrafia",
+    "inicio": false,
+    "fotos": []
+  },
+  {
     "imagen": "/assets/uploads/chaqueta-garcia-pellicer-entera.jpg",
     "titulo": "Chaquetas de García Pellicer",
     "categoria": "serigrafia",
@@ -418,6 +1005,13 @@
     "imagen": "/assets/uploads/etiquetas-ibrolux.jpg",
     "titulo": "Adhesivos para Ibrolux",
     "categoria": "gran-formato",
+    "inicio": false,
+    "fotos": []
+  },
+  {
+    "imagen": "/assets/uploads/auto-recambios-furgoneta.jpg",
+    "titulo": "Furgoneta de Auto Recambios Dénia",
+    "categoria": "vehiculos",
     "inicio": false,
     "fotos": []
   },

@@ -34,7 +34,15 @@ sin esquinas redondeadas; solo se redondean botones y campos.
 
 Algunas piezas de la portada salen solas del contenido del panel:
 
-- **¿Qué quieres rotular?** usa la foto principal de cada servicio.
+- **La portada** empieza con la «Foto de portada» del panel (la furgoneta de Seriart) y sigue con los
+  servicios: cada nombre enseña la foto principal de ese servicio. Si se
+  sube un vídeo de portada en Datos generales, el vídeo ocupa su lugar.
+- **¿Qué quieres rotular?** tiene una ficha por servicio, con su foto principal. Los botones y los tamaños
+  están en `tools/build.js` (`PURPOSES`, `WALL`, `WALL_SIZE`).
+- **Han pasado por aquí**: los «Logos de clientes» de «Contacto y portada». Salen todos en el mismo azul (el PNG
+  se usa como plantilla, por eso el fondo tiene que ser transparente) y cada uno abre el trabajo que lleva
+  su nombre en el título.
+- **Antes y después**: los coches de «Antes y después (inicio)».
 - **Recién salido del taller**: trabajos marcados «Mostrar en inicio».
 - **Los números de carreras**: los 4 primeros trabajos de Competición con dorsal.
   Si el dorsal solo tiene seises y nueves, gira al pasar el ratón.

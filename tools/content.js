@@ -111,7 +111,7 @@ function load() {
     legalName: str(empresa.nombreFiscal),
     taxId: str(empresa.nif),
     social: ["instagram", "facebook"].map((k) => ({ key: k, url: str((s.redes || {})[k]) })).filter((r) => /^https?:\/\//.test(r.url)),
-    clients: arr(s.clientes).map(str).filter(Boolean),
+    logos: arr(s.logos).map((l) => ({ name: str(l && l.nombre), src: media(l && l.logo, "Datos generales (logos de clientes)") })).filter((l) => l.name && l.src),
     techniques: arr(s.tecnicas).map(str).filter(Boolean),
     /* Kept in config.json, outside the panel: Pages CMS drops hidden fields on save */
     web3formsKey: str(readJson("config.json", {}).web3formsKey),
@@ -181,10 +181,11 @@ function load() {
     metaDescription: str((pr.seo || {}).descripcion) || str(pr.entradilla)
   } : null;
   const ad = readJson("content/antes-despues.json", {});
-  const compare = { title: str(ad.titulo), text: str(ad.texto), caption: str(ad.pie),
-    before: media(ad.antes, "Antes y después (antes)"), after: media(ad.despues, "Antes y después (después)") };
+  const compare = { title: str(ad.titulo), text: str(ad.texto), pairs: arr(ad.coches).map((p, i) => ({
+    name: str(p && p.nombre), before: media(p && p.antes, "Antes y después (nº " + (i + 1) + ", antes)"), after: media(p && p.despues, "Antes y después (nº " + (i + 1) + ", después)")
+  })).filter((p) => p.name && p.before && p.after) };
 
-  return { site, categories, services, works, about, project, compare: compare.before && compare.after ? compare : null, WORK_CATEGORIES, warnings };
+  return { site, categories, services, works, about, project, compare: compare.pairs.length ? compare : null, WORK_CATEGORIES, warnings };
 }
 
 module.exports = { load, STRUCTURE, WORK_CATEGORIES, warnings };

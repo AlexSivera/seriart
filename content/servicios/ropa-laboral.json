@@ -44,6 +44,30 @@
   ],
   "galeria": [
     {
+      "imagen": "/assets/uploads/camiseta-pereto.jpg",
+      "pie": "Camiseta técnica de Peretó"
+    },
+    {
+      "imagen": "/assets/uploads/polo-baravan.jpg",
+      "pie": "Polo de Baravan Esports"
+    },
+    {
+      "imagen": "/assets/uploads/camiseta-hernandez-barber.jpg",
+      "pie": "Camiseta de Construcciones Hernández Barber"
+    },
+    {
+      "imagen": "/assets/uploads/camiseta-amc.jpg",
+      "pie": "Camiseta de amc"
+    },
+    {
+      "imagen": "/assets/uploads/delantales-dewars.jpg",
+      "pie": "Textil negro de Dewar's"
+    },
+    {
+      "imagen": "/assets/uploads/gorra-cruz-roja.jpg",
+      "pie": "Gorra de Cruz Roja"
+    },
+    {
       "imagen": "/assets/uploads/taller-mesa.jpg",
       "pie": "Pedido de ropa en la mesa del taller"
     },

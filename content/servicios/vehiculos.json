@@ -2,8 +2,8 @@
   "nombre": "Vehículos",
   "titulo": "Rotulación de vehículos",
   "entradilla": "Rotulamos furgonetas, coches, camiones y flotas, del logotipo en la puerta al vehículo entero.",
-  "foto": "/assets/uploads/furgoneta-seyma-perfil.jpg",
-  "pieFoto": "Furgoneta de Seyma",
+  "foto": "/assets/uploads/fernandez-luna.jpg",
+  "pieFoto": "Furgoneta de Fernández Luna",
   "subtitulo": "Adaptado a cada curva de la carrocería",
   "texto": "Un vehículo rotulado trabaja para tu marca cada vez que sale a la calle. Diseñamos la composición gráfica adaptada a la carrocería de cada vehículo y usamos vinilo de calidad profesional, resistente al sol, la lluvia y el lavado habitual.\n\nPodemos rotular un vehículo puntual o coordinar la imagen de una flota completa, manteniendo el mismo diseño y los mismos materiales en todas las unidades para que la imagen de empresa sea homogénea.",
   "tipos": [
@@ -44,12 +44,72 @@
   ],
   "galeria": [
     {
-      "imagen": "/assets/uploads/furgoneta-seriart.jpg",
-      "pie": "La furgoneta de Seriart"
+      "imagen": "/assets/uploads/vw-t2-lbs-frontal.jpg",
+      "pie": "Volkswagen de Los Baños Sunshine"
     },
     {
-      "imagen": "/assets/uploads/furgoneta-seyma-lateral.jpg",
-      "pie": "Furgoneta de Seyma"
+      "imagen": "/assets/uploads/ferrer-furgoneta.jpg",
+      "pie": "Furgoneta de Saneamientos Ferrer"
+    },
+    {
+      "imagen": "/assets/uploads/gasden-trasera.jpg",
+      "pie": "Camión cisterna de GasDen"
+    },
+    {
+      "imagen": "/assets/uploads/sellagas-caddy-lateral.jpg",
+      "pie": "Furgoneta de Sellagas"
+    },
+    {
+      "imagen": "/assets/uploads/mm-furgoneta.jpg",
+      "pie": "Furgoneta de cortinas y tapicería"
+    },
+    {
+      "imagen": "/assets/uploads/furgoneta-seriart.jpg",
+      "pie": "Nuestra furgoneta"
+    },
+    {
+      "imagen": "/assets/uploads/bmw-e21-frontal.jpg",
+      "pie": "BMW clásico con franjas"
+    },
+    {
+      "imagen": "/assets/uploads/aristotel-furgoneta.jpg",
+      "pie": "Furgoneta de Aristotel Construcciones"
+    },
+    {
+      "imagen": "/assets/uploads/ferrer-camion.jpg",
+      "pie": "Camión de Saneamientos Ferrer"
+    },
+    {
+      "imagen": "/assets/uploads/vw-t2-lbs-amarsamar.jpg",
+      "pie": "Volkswagen de Los Baños Sunshine, lateral"
+    },
+    {
+      "imagen": "/assets/uploads/palomino-furgoneta.jpg",
+      "pie": "Furgoneta de Palomino"
+    },
+    {
+      "imagen": "/assets/uploads/fernandez-luna-trasera.jpg",
+      "pie": "Furgoneta de Fernández Luna, trasera"
+    },
+    {
+      "imagen": "/assets/uploads/escort-gulf.jpg",
+      "pie": "Ford Escort con los colores de Gulf"
+    },
+    {
+      "imagen": "/assets/uploads/gasden-lateral.jpg",
+      "pie": "Camión cisterna de GasDen, lateral"
+    },
+    {
+      "imagen": "/assets/uploads/seat-124-martini-frontal.jpg",
+      "pie": "SEAT con los colores de Martini"
+    },
+    {
+      "imagen": "/assets/uploads/furgoneta-seyma-perfil.jpg",
+      "pie": "Furgoneta de Seyma, perfil"
+    },
+    {
+      "imagen": "/assets/uploads/peugeot-106-rally-lateral.jpg",
+      "pie": "Peugeot de rally de Denikey"
     },
     {
       "imagen": "/assets/uploads/furgoneta-seyma-trasera.jpg",
@@ -72,12 +132,24 @@
       "pie": "Peugeot 106 de competición"
     },
     {
-      "imagen": "/assets/uploads/franjas-deportivo.jpg",
-      "pie": "Franjas para un deportivo"
+      "imagen": "/assets/uploads/auto-recambios-furgoneta.jpg",
+      "pie": "Furgoneta de Auto Recambios Dénia"
     },
     {
-      "imagen": "/assets/uploads/prototipo-frontal.jpg",
-      "pie": "Prototipo de competición"
+      "imagen": "/assets/uploads/olmelimp-furgoneta.jpg",
+      "pie": "Furgoneta de Olmelimp"
+    },
+    {
+      "imagen": "/assets/uploads/cruz-roja-vehiculo.jpg",
+      "pie": "Vehículo de Cruz Roja en Dénia"
+    },
+    {
+      "imagen": "/assets/uploads/clio-triamoble.jpg",
+      "pie": "Renault Clio de competición"
+    },
+    {
+      "imagen": "/assets/uploads/seat-clasico.jpg",
+      "pie": "SEAT clásico de rally"
     }
   ],
   "preguntas": [

@@ -44,6 +44,26 @@
   ],
   "galeria": [
     {
+      "imagen": "/assets/uploads/harley.jpg",
+      "pie": "Franjas en una Harley-Davidson"
+    },
+    {
+      "imagen": "/assets/uploads/casco-lezcano.jpg",
+      "pie": "Casco de Lezcano"
+    },
+    {
+      "imagen": "/assets/uploads/casco-66.jpg",
+      "pie": "Casco 66"
+    },
+    {
+      "imagen": "/assets/uploads/harley-trasera.jpg",
+      "pie": "Franjas en las maletas y el depósito"
+    },
+    {
+      "imagen": "/assets/uploads/harley-maleta.jpg",
+      "pie": "Maleta lateral de la Harley"
+    },
+    {
       "imagen": "/assets/uploads/vespa-73.jpg",
       "pie": "Vespa y casco a juego"
     },
@@ -52,16 +72,8 @@
       "pie": "El dorsal 73, en la moto y en el casco"
     },
     {
-      "imagen": "/assets/uploads/casco-66.jpg",
-      "pie": "Casco mate con estrella y dorsal 66"
-    },
-    {
       "imagen": "/assets/uploads/casco-99.jpg",
       "pie": "El mismo casco, por el otro lado"
-    },
-    {
-      "imagen": "/assets/uploads/casco-lezcano.jpg",
-      "pie": "Casco de competición de Lezcano"
     },
     {
       "imagen": "/assets/uploads/casco-lezcano-visera.jpg",

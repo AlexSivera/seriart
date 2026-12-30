@@ -44,16 +44,20 @@
   ],
   "galeria": [
     {
+      "imagen": "/assets/uploads/villa-emilia-103.jpg",
+      "pie": "Número de habitación"
+    },
+    {
       "imagen": "/assets/uploads/villa-emilia-pasillo.jpg",
-      "pie": "Direcciones a las habitaciones, hotel Villa Emilia"
+      "pie": "Indicador de pasillo"
+    },
+    {
+      "imagen": "/assets/uploads/senales-playa-cruz-roja.jpg",
+      "pie": "Señales de playa para Cruz Roja"
     },
     {
       "imagen": "/assets/uploads/villa-emilia-restaurante.jpg",
       "pie": "Entrada al restaurante, hotel Villa Emilia"
-    },
-    {
-      "imagen": "/assets/uploads/villa-emilia-103.jpg",
-      "pie": "Número de habitación en relieve, hotel Villa Emilia"
     },
     {
       "imagen": "/assets/uploads/villa-emilia-habitaciones.jpg",
@@ -66,6 +70,22 @@
     {
       "imagen": "/assets/uploads/villa-emilia-cartel.jpg",
       "pie": "Cartel de despedida de Villa Emilia"
+    },
+    {
+      "imagen": "/assets/uploads/aula-campus-placa-lateral.jpg",
+      "pie": "Placa con separadores de Aula Campus"
+    },
+    {
+      "imagen": "/assets/uploads/villa-emilia-aseos.jpg",
+      "pie": "Aseos"
+    },
+    {
+      "imagen": "/assets/uploads/villa-emilia-indicador.jpg",
+      "pie": "Indicador en la carretera"
+    },
+    {
+      "imagen": "/assets/uploads/villa-emilia-coffee-time.jpg",
+      "pie": "Rincón de café"
     }
   ],
   "preguntas": [

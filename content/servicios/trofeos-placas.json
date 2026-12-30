@@ -44,12 +44,12 @@
   ],
   "galeria": [
     {
-      "imagen": "/assets/uploads/trofeos-guadalest-mesa.jpg",
-      "pie": "Todos los trofeos, listos para entregar"
+      "imagen": "/assets/uploads/placas-rally-borgia.jpg",
+      "pie": "Placas del Rally Clásico Territorio Borgia"
     },
     {
-      "imagen": "/assets/uploads/trofeos-guadalest.jpg",
-      "pie": "Trofeos de metacrilato, Guadalest 2024"
+      "imagen": "/assets/uploads/trofeos-guadalest-mesa.jpg",
+      "pie": "Todos los trofeos, listos para entregar"
     },
     {
       "imagen": "/assets/uploads/placa-calle-mallol.jpg",
@@ -58,6 +58,14 @@
     {
       "imagen": "/assets/uploads/llaveros-villasmor-detalle.jpg",
       "pie": "Detalle de los llaveros de VillasMor"
+    },
+    {
+      "imagen": "/assets/uploads/aula-campus-placa.jpg",
+      "pie": "Placa de Aula Campus"
+    },
+    {
+      "imagen": "/assets/uploads/placas-cerveceria.jpg",
+      "pie": "Placas decorativas para un bar"
     }
   ],
   "preguntas": [

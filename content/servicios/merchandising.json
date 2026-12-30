@@ -2,8 +2,8 @@
   "nombre": "Merchandising",
   "titulo": "Merchandising publicitario",
   "entradilla": "Objetos y textil personalizados para ferias, eventos, campañas de comunicación y regalo de empresa.",
-  "foto": "/assets/uploads/gorras-seriart.jpg",
-  "pieFoto": "Gorras con el logotipo de Seriart",
+  "foto": "/assets/uploads/tazas-casa-benjamin.jpg",
+  "pieFoto": "Tazas de Casa Benjamín",
   "subtitulo": "Regalos de empresa con tu logo",
   "texto": "El merchandising bien hecho es publicidad que la gente se queda con gusto. Personalizamos bolsas de tela, textil, y otros soportes con tu marca para que sean algo más que un objeto de usar y tirar.\n\nTe ayudamos a elegir soportes que encajen con el presupuesto y el objetivo del proyecto, ya sea una feria puntual, el regalo de fin de año o una campaña de comunicación más amplia.",
   "tipos": [
@@ -44,8 +44,36 @@
   ],
   "galeria": [
     {
+      "imagen": "/assets/uploads/jumar-paraguas.jpg",
+      "pie": "Paraguas de Jumar"
+    },
+    {
+      "imagen": "/assets/uploads/abanico-casa-benjamin.jpg",
+      "pie": "Abanico de Casa Benjamín"
+    },
+    {
+      "imagen": "/assets/uploads/gorras-seriart.jpg",
+      "pie": "Gorras de Seriart"
+    },
+    {
       "imagen": "/assets/uploads/llaveros-villasmor-detalle.jpg",
-      "pie": "Detalle de los llaveros de VillasMor"
+      "pie": "Llaveros de Villasmor"
+    },
+    {
+      "imagen": "/assets/uploads/metro-hernandez-barber.jpg",
+      "pie": "Cinta métrica de Hernández Barber"
+    },
+    {
+      "imagen": "/assets/uploads/tazas-casa-benjamin-detalle.jpg",
+      "pie": "Tazas de Casa Benjamín, detalle"
+    },
+    {
+      "imagen": "/assets/uploads/abanico-casa-benjamin-naranja.jpg",
+      "pie": "Abanico naranja"
+    },
+    {
+      "imagen": "/assets/uploads/cintas-rally-fallas.jpg",
+      "pie": "Cintas para el 55 Rally de Fallas"
     },
     {
       "imagen": "/assets/uploads/llaveros-villasmor.jpg",
@@ -58,6 +86,14 @@
     {
       "imagen": "/assets/uploads/gorra-lezcano.jpg",
       "pie": "Gorra personalizada de Lezcano"
+    },
+    {
+      "imagen": "/assets/uploads/jumar-bolsas.jpg",
+      "pie": "Bolsas de Jumar"
+    },
+    {
+      "imagen": "/assets/uploads/jumar-paraguas-taller.jpg",
+      "pie": "Paraguas secándose en el taller"
     }
   ],
   "preguntas": [

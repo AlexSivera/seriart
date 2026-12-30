@@ -195,19 +195,42 @@ Object.keys(CATEGORY_CONTENT).forEach(function (slug) {
 /* ===========================================================================
    Home (depth 0)
    =========================================================================== */
-/* Before / after slider. Works with mouse, touch and keyboard (main.js) */
+/* Before / after slider with a button per car. Mouse, touch and keyboard (main.js) */
 function compareBlock(c) {
   const sizes = "(min-width: 1360px) 1280px, 100vw";
-  return `<figure class="compare-figure">
-        <div class="compare" data-compare style="--r:${ratio(c.after).toFixed(4)}">
-          ${pic(0, c.after, c.caption + ", después de rotularlo", { sizes })}
-          ${pic(0, c.before, c.caption + ", antes de rotularlo", { sizes, cls: "compare-before" })}
-          <span class="compare-label is-before" aria-hidden="true">Antes</span><span class="compare-label is-after" aria-hidden="true">Después</span>
+  const tabs = c.pairs.length > 1 ? `<div class="compare-tabs" role="group" aria-label="Elige un coche">${c.pairs.map((p, i) => `<button class="chip${i ? "" : " is-active"}" type="button" data-compare-tab="${i}" aria-pressed="${!i}">${esc(p.name)}</button>`).join("")}</div>` : "";
+  return `<div class="compare-block" data-compare-block>
+        <div class="compare-head"><p><strong>${esc(c.title)}.</strong> ${esc(c.text)}</p>${tabs}</div>
+        ${c.pairs.map((p, i) => `<div class="compare" data-compare style="--r:${ratio(p.after).toFixed(4)}"${i ? " hidden" : ""}>
+          ${pic(0, p.after, p.name + ", después de rotularlo", { sizes })}
+          ${pic(0, p.before, p.name + ", antes de rotularlo", { sizes, cls: "compare-before" })}
           <span class="compare-line" aria-hidden="true"><span>${svgIcon("prev", 18)}${svgIcon("next", 18)}</span></span>
-          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
-        </div>
-        <figcaption><strong>${esc(c.title)}.</strong> ${esc(c.text)}</figcaption>
-      </figure>`;
+          <span class="compare-label is-before" aria-hidden="true">Antes</span><span class="compare-label is-after" aria-hidden="true">Después</span>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="${esc(p.name)}: comparar antes y después">
+        </div>`).join("\n        ")}
+      </div>`;
+}
+
+/* What each service is for: the buttons of the wall on the home */
+const PURPOSES = [
+  { key: "vehiculo", label: "Un vehículo", subs: ["vehiculos", "cascos-motos", "etiquetas"] },
+  { key: "local", label: "Un local", subs: ["rotulos-negocios", "letras-corporeas", "escaparates", "vinilos", "senaletica", "carteleria", "lonas"] },
+  { key: "ropa", label: "Ropa", subs: ["textil", "ropa-laboral"] },
+  { key: "regalos", label: "Regalos y trofeos", subs: ["merchandising", "trofeos-placas"] },
+  { key: "evento", label: "Un evento", subs: ["lonas", "banners", "roll-ups", "carteleria", "textil", "merchandising", "trofeos-placas"] }
+];
+/* Order of the wall and tiles that take more room */
+const WALL = ["vehiculos", "rotulos-negocios", "textil", "vinilos", "letras-corporeas", "merchandising", "cascos-motos", "escaparates", "ropa-laboral", "senaletica", "lonas", "trofeos-placas", "roll-ups", "carteleria", "banners", "etiquetas"];
+const WALL_SIZE = { "vehiculos": "is-big", "merchandising": "is-wide", "senaletica": "is-wide", "lonas": "is-big" };
+/* One tile per service: a single photo, the name and the way in */
+function serviceTile(s) {
+  const size = WALL_SIZE[s.slug] || "";
+  const sizes = size ? "(min-width: 960px) 50vw, 100vw" : "(min-width: 960px) 25vw, 50vw";
+  const groups = PURPOSES.filter((g) => g.subs.indexOf(s.slug) !== -1).map((g) => g.key).join(" ");
+  return `<a class="tile ${size}" href="${rel(0, subHref(s))}" data-tile data-groups="${groups}">
+        ${pic(0, s.heroImg, "", { sizes, attrs: focus(s.heroImg) })}
+        <span class="tile-body"><strong>${esc(s.label)}</strong><span class="tile-go">${svgIcon("arrow", 20)}</span></span>
+      </a>`;
 }
 
 /* Featured project: its main photo edge to edge, then its cover photos */
@@ -227,46 +250,80 @@ function projectBlock(p) {
   </section>`;
 }
 
+const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const jobId = (w) => "trabajo-" + plain(w.title).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/* Client logos drifting past in one row. The file is used as a mask, so they all come out
+   in the same blue; each gets a similar area, whatever its shape. Every logo opens its job. */
+function logoStrip(logos) {
+  if (!logos.length) return "";
+  const P = CONTENT.project;
+  const link = (name) => {
+    const n = plain(name);
+    if (P && plain(P.client + " " + P.title).includes(n)) return P.href;
+    const w = CONTENT.works.find((x) => plain(x.title).includes(n)) || CONTENT.works.find((x) => plain(x.title).includes(n.split(" ").pop()));
+    return "trabajos.html" + (w ? "#" + jobId(w) : "");
+  };
+  let set = logos;
+  while (set.length < 11) set = set.concat(logos);
+  const row = (copy) => set.map((l, i) => {
+    const r = ratio(l.src), h = Math.min(74, Math.sqrt(9200 / r), 236 / r);
+    const ghost = copy || i >= logos.length;
+    return `<li${ghost ? ' aria-hidden="true"' : ""}><a href="${rel(0, link(l.name))}"${ghost ? ' tabindex="-1"' : ""} title="${esc(l.name)}" style="--logo:url('${imgLargest(0, l.src)}');--w:${Math.round(h * r)}px;--h:${Math.round(h)}px"><span class="sr-only">${esc(l.name)}</span></a></li>`;
+  }).join("");
+  return `    <div class="container logos" data-logos>
+      <div class="logos-head"><p>Han pasado por aquí</p><button class="logos-pause" type="button" data-logos-pause aria-label="Parar los logos" hidden><span class="i-pause">${svgIcon("pause", 16)}</span><span class="i-play">${svgIcon("play", 16)}</span></button></div>
+      <div class="logos-view"><ul class="logos-row" style="--n:${set.length}">${row(false)}${row(true)}</ul></div>
+    </div>
+`;
+}
+
 (function buildHome() {
   const video = BRAND.heroVideo;
   const hasVideo = Boolean(video.src);
   /* Phones: a hair under 100vw keeps sharp screens on the lighter file */
-  const HOME_HERO_SIZES = "(min-width: 960px) 73vw, 82vw";
-
-  const hero = `  <section class="hero${hasVideo ? " has-video" : ""}" data-hero>
-    <div class="hero-media">
-      ${pic(0, video.poster, hasVideo ? "Rotulación de un vehículo comercial" : video.caption, { eager: true, sizes: HOME_HERO_SIZES, cls: "hero-poster", attrs: hasVideo ? focus(video.poster) : "" })}
-      ${hasVideo ? `<video class="hero-video" data-hero-video muted loop playsinline preload="none" aria-hidden="true">
-        <source src="${rel(0, video.src)}" type="${/\.webm$/i.test(video.src) ? "video/webm" : "video/mp4"}">
-      </video>` : ""}
-    </div>
-    <div class="container hero-inner">
-      <h1 class="hero-title"><span class="hero-what">Rotulación, vinilo y serigrafía en Dénia</span> <span class="hero-line">Rotulamos <br>furgonetas</span> <span class="hero-line">y negocios</span></h1>
-      <p class="hero-lead">También hacemos ropa de trabajo, lonas, carteles y letras corpóreas. Taller en Dénia desde ${BRAND.founded}.</p>
-      <div class="hero-actions">
+  const HOME_HERO_SIZES = "(min-width: 960px) 62vw, 82vw";
+  const services = CONTENT.services.filter((s) => s.heroImg);
+  const h1 = `<h1 class="hero-title"><span class="hero-what">Rotulación, vinilo y serigrafía en Dénia</span> <span class="hero-line">Rotulamos <br>furgonetas</span> <span class="hero-line">y negocios</span></h1>`;
+  const actions = `<div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="${rel(0, "presupuesto.html")}">Pedir presupuesto</a>
         <a class="btn btn-ghost btn-lg" href="${rel(0, "trabajos.html")}">Ver trabajos</a>
-      </div>
+      </div>`;
+  /* Opens on Seriart itself (cover photo from the panel); then each service name brings up its photo */
+  const showcase = `  <section class="show" data-show>
+    <div class="show-stage">
+      <div class="show-slide" data-show-slide>${pic(0, video.poster, "La furgoneta de Seriart", { eager: true, sizes: HOME_HERO_SIZES, attrs: focus(video.poster) })}</div>
+      ${services.map((s) => `<div class="show-slide" data-show-slide hidden>${pic(0, s.heroImg, s.title, { sizes: HOME_HERO_SIZES, attrs: focus(s.heroImg) })}</div>`).join("\n      ")}
+      <div class="show-now"><button class="show-pause" type="button" data-show-pause aria-label="Pausar" hidden><span class="i-pause">${svgIcon("pause", 18)}</span><span class="i-play">${svgIcon("play", 18)}</span></button><a href="${rel(0, "nosotros.html")}" data-show-link><span data-show-name>Conocer el taller</span> ${svgIcon("arrow", 20)}</a></div>
     </div>
-    ${hasVideo ? `<div class="hero-note"><button class="hero-video-toggle" type="button" data-hero-video-toggle aria-label="Pausar vídeo">
+    <div class="container show-copy">
+      ${h1}
+      <p class="hero-lead">Diseñamos, imprimimos y colocamos. Taller en Dénia desde ${BRAND.founded}.</p>
+      ${actions}
+    </div>
+    <nav class="show-index" aria-label="Todos los servicios">
+      <ul class="container">${services.map((s) => `<li><a href="${rel(0, subHref(s))}" data-show-item>${esc(s.label)}</a></li>`).join("")}</ul>
+    </nav>
+  </section>`;
+  const hero = !hasVideo ? showcase : `  <section class="hero has-video" data-hero>
+    <div class="hero-media">
+      ${pic(0, video.poster, "Rotulación de un vehículo comercial", { eager: true, sizes: "(min-width: 960px) 73vw, 82vw", cls: "hero-poster", attrs: focus(video.poster) })}
+      <video class="hero-video" data-hero-video muted loop playsinline preload="none" aria-hidden="true">
+        <source src="${rel(0, video.src)}" type="${/\.webm$/i.test(video.src) ? "video/webm" : "video/mp4"}">
+      </video>
+    </div>
+    <div class="container hero-inner">
+      ${h1}
+      ${actions}
+    </div>
+    <div class="hero-note"><button class="hero-video-toggle" type="button" data-hero-video-toggle aria-label="Pausar vídeo">
         <span class="i-pause">${svgIcon("pause", 18)}</span><span class="i-play">${svgIcon("play", 18)}</span>
-      </button><span>${esc(video.caption)}</span></div>` : video.caption ? `<p class="hero-note">${esc(video.caption)}</p>` : ""}
+      </button><span>${esc(video.caption)}</span></div>
   </section>`;
 
-  /* Four ways in, by what the visitor has in front of them. The photos follow each
-     service's main photo, so changing it in the panel updates the home too. */
+  const wall = WALL.map(svc).filter((s) => s.slug && s.heroImg).concat(services.filter((s) => WALL.indexOf(s.slug) === -1));
+  const chips = [{ key: "all", label: "Todo" }].concat(PURPOSES).map((p, i) => `<button class="chip${i ? "" : " is-active"}" type="button" data-wall-filter="${p.key}" aria-pressed="${!i}">${esc(p.label)}</button>`).join("");
   const racing = CONTENT.works.filter((w) => w.cat === "competicion");
-  const doors = [
-    { label: "Mi furgoneta", desc: "Vehículos y flotas", href: "rotulacion/vehiculos.html", img: svc("vehiculos").heroImg },
-    { label: "Mi local", desc: "Rótulos, letras y escaparates", href: "servicios/rotulacion.html", img: svc("rotulos-negocios").heroImg },
-    { label: "Mi equipo", desc: "Ropa laboral y serigrafía", href: "servicios/serigrafia.html", img: svc("ropa-laboral").heroImg },
-    { label: "Mi coche de carreras", desc: "Dorsales, cascos y franjas", href: racing.length ? "trabajos.html#competicion" : "rotulacion/cascos-motos.html", img: racing.length ? racing[0].src : svc("cascos-motos").heroImg }
-  ].map((d, i) => `<a class="door"${i ? "" : ' style="--x:-63%;--w:58vw"'} href="${rel(0, d.href)}">
-        ${pic(0, d.img, "", { sizes: "(min-width: 960px) 42vw, 50vw", attrs: focus(d.img) })}
-        <span class="door-body"><strong>${esc(d.label)}</strong><span>${esc(d.desc)}</span></span>
-      </a>`).join("");
-  const others = ["lonas", "banners", "roll-ups", "etiquetas", "carteleria", "vinilos", "senaletica", "trofeos-placas", "merchandising"]
-    .map(svc).filter((s) => s.slug).map((s) => `<a href="${rel(0, subHref(s))}">${esc(s.label)}</a>`).join("");
 
   /* Works marked "mostrar en inicio" first, topped up with the rest, max 8.
      The ones with a race number already have their own section. */
@@ -276,7 +333,7 @@ function projectBlock(p) {
   const rail = homeWorks.map((w, i) => workCard(0, w, "home-" + i, {
     style: "--r:" + Math.min(1.5, ratio(w.src)).toFixed(4), tag: false, sizes: `(min-width: 960px) ${Math.round(Math.min(1.5, ratio(w.src)) * 460)}px, 72vw`
   })).join("");
-  const clients = CONTENT.site.clients;
+  const logos = logoStrip(CONTENT.site.logos);
 
   /* A 66 turned upside down is a 99: numbers made of 6 and 9 flip on hover */
   const plates = numbered.map((w, i) => `<div class="plate reveal${/^[69]+$/.test(w.number) ? " is-flip" : ""}">
@@ -287,14 +344,34 @@ function projectBlock(p) {
         </a>${jobLinks(0, w, "dorsal-" + i)}
       </div>`).join("");
 
+  const WORKSHOP = `  <section class="workshop">
+    <div class="workshop-media">${pic(0, CONTENT.about.homeImg, "Manos retirando el sobrante de un vinilo rojo en el taller", { sizes: "(min-width: 960px) 44vw, 100vw", cls: "drift", attrs: focus(CONTENT.about.homeImg) })}</div>
+    <div class="workshop-copy">
+      <h2>Un taller de Dénia, desde ${BRAND.founded}</h2>
+      <p class="section-lead">Empezamos con la serigrafía y hoy rotulamos de todo. Cada encargo lo lleva el mismo equipo, del diseño a la instalación.</p>
+      ${processSteps()}
+      ${arrowLink(rel(0, "nosotros.html"), "Conocer el taller")}
+    </div>
+  </section>`;
+
   const body = [
     hero,
-    `  <section class="doors-section" aria-labelledby="que-rotular">
-    <div class="container"><h2 id="que-rotular">¿Qué quieres rotular?</h2></div>
-    <div class="doors">${doors}</div>
-    <div class="container doors-more"><p>${others}</p>${arrowLink(rel(0, "servicios.html"), "Todos los servicios")}</div>
+    `  <section class="wall-section" aria-labelledby="que-rotular" data-wall>
+    <div class="container wall-head">
+      <h2 id="que-rotular">¿Qué quieres rotular?</h2>
+      <div class="wall-chips" role="group" aria-label="Filtrar servicios">${chips}</div>
+    </div>
+    <div class="wall" data-wall-grid>${wall.map(serviceTile).join("\n      ")}</div>
   </section>`,
     when(CONTENT.project, CONTENT.project && projectBlock(CONTENT.project)),
+    when(plates || CONTENT.compare, `  <section class="section racing">
+    <div class="container">
+      ${sectionHead({ title: "Coches y motos de competición", text: "Ponemos dorsales, patrocinadores y franjas. También vinilamos cascos.", split: true })}
+      ${CONTENT.compare ? compareBlock(CONTENT.compare) : ""}
+      ${plates ? `<div class="plates">${plates}</div>` : ""}
+      <div class="section-foot">${arrowLink(rel(0, "trabajos.html") + "#competicion", "Ver todo lo de competición")}</div>
+    </div>
+  </section>`),
     when(homeWorks.length, `  <section class="section works-strip" data-rail>
     <div class="container rail-head">
       <h2>Recién salido del taller</h2>
@@ -305,25 +382,8 @@ function projectBlock(p) {
       </div>
     </div>
     <div class="rail" data-rail-track tabindex="0" role="group" aria-label="Trabajos recientes">${rail}</div>
-    ${clients.length ? `<div class="container"><p class="clients">Han pasado por aquí ${clients.map((c) => `<span>${esc(c)}</span>`).join(" ")}</p></div>` : ""}
-  </section>`),
-    when(CONTENT.compare || plates, `  <section class="section racing">
-    <div class="container">
-      ${sectionHead({ title: "Coches y motos de competición", text: "Ponemos dorsales, patrocinadores y franjas. También vinilamos cascos.", split: true })}
-      ${CONTENT.compare ? compareBlock(CONTENT.compare) : ""}
-      ${plates ? `<div class="plates">${plates}</div>` : ""}
-      <div class="section-foot">${arrowLink(rel(0, "trabajos.html") + "#competicion", "Ver todo lo de competición")}</div>
-    </div>
-  </section>`),
-    `  <section class="workshop">
-    <div class="workshop-media">${pic(0, CONTENT.about.homeImg, "Manos retirando el sobrante de un vinilo rojo en el taller", { sizes: "(min-width: 960px) 44vw, 100vw", cls: "drift", attrs: focus(CONTENT.about.homeImg) })}</div>
-    <div class="workshop-copy">
-      <h2>Un taller de Dénia, desde ${BRAND.founded}</h2>
-      <p class="section-lead">Empezamos con la serigrafía y hoy rotulamos de todo. Cada encargo lo lleva el mismo equipo, del diseño a la instalación.</p>
-      ${processSteps()}
-      ${arrowLink(rel(0, "nosotros.html"), "Conocer el taller")}
-    </div>
-  </section>`,
+${logos}  </section>`),
+    WORKSHOP,
     contactCta(0)
   ].join("\n");
 
@@ -343,7 +403,8 @@ function projectBlock(p) {
   const items = CONTENT.works; // content/trabajos.json, in the order set in the panel
   const grid = items.map((it, i) => {
     const wide = ratio(it.src) > 1.15;
-    return workCard(0, it, "trabajo-" + i, { filter: true, eager: i === 0, cls: wide ? " is-wide" : "", sizes: wide ? "(min-width: 960px) 62vw, 82vw" : "(min-width: 960px) 30vw, 46vw" });
+    const r = Math.max(0.68, Math.min(1.78, ratio(it.src))); /* shape of the card on wide screens */
+    return workCard(0, it, "trabajo-" + i, { id: jobId(it), filter: true, eager: i === 0, cls: wide ? " is-wide" : "", style: "--r:" + r.toFixed(4), sizes: `(min-width: 960px) ${Math.round(r * 440)}px, ${wide ? "82vw" : "46vw"}` });
   }).join("");
   const P = CONTENT.project;
   const featured = P ? `<a class="project-card" href="${rel(0, P.href)}">

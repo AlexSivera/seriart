@@ -2,8 +2,8 @@
   "nombre": "Lonas publicitarias",
   "titulo": "Lonas publicitarias",
   "entradilla": "Lonas de gran tamaño para fachadas, vallas y obras, impresas con materiales pensados para aguantar sol, lluvia y viento.",
-  "foto": "/assets/uploads/techo-impreso-paneles.jpg",
-  "pieFoto": "Techo revestido con una imagen del mar",
+  "foto": "/assets/uploads/valla-buenavista.jpg",
+  "pieFoto": "Valla de Buenavista",
   "subtitulo": "Para leerse desde el otro lado de la calle",
   "texto": "Una lona bien impresa cubre una fachada entera con la imagen de una campaña, una obra o un evento. Usamos lonas de PVC con ojales reforzados, preparadas para instalarse a la intemperie durante semanas o meses sin perder color.\n\nNos encargamos del diseño, la impresión y, si el proyecto lo requiere, del montaje en altura con los medios adecuados.",
   "tipos": [
@@ -43,6 +43,14 @@
     }
   ],
   "galeria": [
+    {
+      "imagen": "/assets/uploads/techo-impreso-paneles.jpg",
+      "pie": "Techo impreso con el fondo del mar"
+    },
+    {
+      "imagen": "/assets/uploads/valla-buenavista-montaje.jpg",
+      "pie": "Montaje de la valla"
+    },
     {
       "imagen": "/assets/uploads/techo-impreso.jpg",
       "pie": "El techo impreso, a medio montar"

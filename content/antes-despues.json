@@ -1,7 +1,16 @@
 {
   "titulo": "El mismo coche, antes y después",
-  "texto": "Entró verde liso y salió con dorsal, patrocinadores y líneas de carrera. Arrastra para verlo.",
-  "antes": "/assets/uploads/peugeot-106-antes.jpg",
-  "despues": "/assets/uploads/peugeot-106-despues.jpg",
-  "pie": "Peugeot 106 de competición"
+  "texto": "Elige un coche y arrastra para verlo.",
+  "coches": [
+    {
+      "nombre": "Ford Escort",
+      "antes": "/assets/uploads/escort-gulf-antes.jpg",
+      "despues": "/assets/uploads/escort-gulf-despues.jpg"
+    },
+    {
+      "nombre": "Peugeot 106",
+      "antes": "/assets/uploads/peugeot-106-antes.jpg",
+      "despues": "/assets/uploads/peugeot-106-despues.jpg"
+    }
+  ]
 }

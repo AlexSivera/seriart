@@ -44,6 +44,14 @@
   ],
   "galeria": [
     {
+      "imagen": "/assets/uploads/venta-cacahueta.jpg",
+      "pie": "Cartel de Venta La Cacahueta"
+    },
+    {
+      "imagen": "/assets/uploads/venta-cacahueta-impresora.jpg",
+      "pie": "El cartel, saliendo de la impresora"
+    },
+    {
       "imagen": "/assets/uploads/agua-de-valencia-calle.jpg",
       "pie": "El cartel en la calle"
     },
