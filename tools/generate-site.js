@@ -436,7 +436,7 @@ function quickContact(depth, opts) {
   </div>`}`;
 }
 
-function lightboxMarkup() {
+function lightboxMarkup(depth) {
   return `<div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden>
     <button class="lb-btn lb-close" type="button" data-lb-close aria-label="Cerrar">${svgIcon("close", 22)}</button>
     <button class="lb-btn lb-prev" type="button" data-lb-prev aria-label="Imagen anterior">${svgIcon("prev", 24)}</button>
@@ -444,7 +444,7 @@ function lightboxMarkup() {
       <img data-lb-img src="" alt="">
       <figcaption>
         <span class="lb-text"><span data-lb-caption></span><span class="lb-count" data-lb-count></span></span>
-        <a class="btn btn-sm btn-white" data-lb-cta href="${waHref()}" target="_blank" rel="noopener">${WHATSAPP_SVG} Quiero algo así</a>
+        <span class="lb-actions"><a class="btn btn-sm btn-white" data-lb-cta href="${waHref()}" target="_blank" rel="noopener">${WHATSAPP_SVG} Quiero algo así</a><a class="btn btn-sm btn-primary" data-lb-quote href="${rel(depth, "presupuesto.html")}">Pedir presupuesto</a></span>
       </figcaption>
     </figure>
     <button class="lb-btn lb-next" type="button" data-lb-next aria-label="Imagen siguiente">${svgIcon("next", 24)}</button>
@@ -481,7 +481,7 @@ ${bodyHtml}
   </main>
   ${footer(depth)}
   ${quickContact(depth, opts)}
-  ${lightboxMarkup()}
+  ${lightboxMarkup(depth)}
   ${scriptsBlock(depth)}
 </body>
 </html>

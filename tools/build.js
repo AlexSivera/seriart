@@ -289,7 +289,7 @@ function logoStrip(logos) {
   const HOME_HERO_SIZES = "(min-width: 960px) 62vw, 82vw";
   const services = CONTENT.services.filter((s) => s.heroImg);
   const shown = SHOW.map(svc).filter((s) => s.slug && s.heroImg);
-  const h1 = `<h1 class="hero-title"><span class="hero-what">Rotulación, vinilo y serigrafía en Dénia</span> <span class="hero-line">Rotulamos <br>furgonetas</span> <span class="hero-line">y negocios</span></h1>`;
+  const h1 = `<h1 class="hero-title"><span class="hero-what">Rotulación, vinilo y serigrafía en Dénia</span> <span class="hero-line">Hacemos <br>visible</span> <span class="hero-line">tu negocio</span></h1>`;
   const actions = `<div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="${rel(0, "presupuesto.html")}">Pedir presupuesto</a>
         <a class="btn btn-ghost btn-lg" href="${rel(0, "trabajos.html")}">Ver trabajos</a>
@@ -368,7 +368,7 @@ function logoStrip(logos) {
     </div>
     <div class="wall" data-wall-grid>${wall.map(serviceTile).join("\n      ")}</div>
     <div class="container wall-more" data-wall-more hidden><button class="btn btn-outline btn-block btn-lg" type="button">Ver los ${wall.length} servicios</button></div>
-  </section>`,
+${logos}  </section>`,
     when(CONTENT.project, CONTENT.project && projectBlock(CONTENT.project)),
     when(plates || CONTENT.compare, `  <section class="section racing">
     <div class="container">
@@ -388,7 +388,7 @@ function logoStrip(logos) {
       </div>
     </div>
     <div class="rail" data-rail-track tabindex="0" role="group" aria-label="Trabajos recientes">${rail}</div>
-${logos}  </section>`),
+  </section>`),
     WORKSHOP,
     contactCta(0)
   ].join("\n");
@@ -661,6 +661,7 @@ const QUOTE_EXAMPLES = {
               <option value="No lo tengo claro" data-slug="otro">No lo tengo claro / varios servicios</option>
             </select>
           </div>
+          <div class="field" data-job-ref hidden><label for="p-trabajo">Quieres algo como <span class="opt">(puedes cambiarlo)</span></label><input id="p-trabajo" name="Trabajo de referencia" type="text" maxlength="120" disabled></div>
           <div class="field"><label for="p-descripcion">Cuéntanoslo</label><textarea id="p-descripcion" name="Descripcion" rows="4" placeholder="Qué quieres hacer, para qué es y, si lo sabes, el tamaño o la cantidad." data-service-example required></textarea></div>
           <details class="more">
             <summary>Añadir cantidad, medidas o fecha <span class="opt">(opcional)</span></summary>

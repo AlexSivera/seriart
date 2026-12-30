@@ -279,7 +279,8 @@
     var count = $("[data-lb-count]", box);
     var prevBtn = $("[data-lb-prev]", box);
     var nextBtn = $("[data-lb-next]", box);
-    var cta = $("[data-lb-cta]", box);
+    var cta = $("[data-lb-cta]", box), quote = $("[data-lb-quote]", box);
+    var quoteUrl = quote && quote.getAttribute("href");
     var list = [], index = 0, opener = null;
 
     function visibleGroup(group) {
@@ -298,7 +299,9 @@
       caption.textContent = a.getAttribute("data-caption") || "";
       count.textContent = list.length > 1 ? (index + 1) + " / " + list.length : "";
       prevBtn.hidden = nextBtn.hidden = list.length < 2;
-      if (cta) cta.href = "https://wa.me/" + cfg.whatsappNumber + "?text=" + encodeURIComponent("Hola, he visto «" + (a.getAttribute("data-job") || caption.textContent) + "» en vuestra web y quiero algo así.");
+      var job = a.getAttribute("data-job") || caption.textContent;
+      if (cta) cta.href = "https://wa.me/" + cfg.whatsappNumber + "?text=" + encodeURIComponent("Hola, he visto «" + job + "» en vuestra web y quiero algo así.");
+      if (quote) quote.href = quoteUrl + (job ? "?trabajo=" + encodeURIComponent(job) : "");
     }
     function open(a) {
       opener = a;
@@ -478,6 +481,17 @@
     });
   }
 
+  /* Coming from "Quiero algo así" (?trabajo=…): the job goes in the request; it can be edited or emptied */
+  function initJobRef() {
+    var field = $("[data-job-ref]");
+    var job = (new URLSearchParams(window.location.search).get("trabajo") || "").trim().slice(0, 120);
+    if (!field || !job) return;
+    var input = $("input", field);
+    input.disabled = false;
+    input.value = job;
+    field.hidden = false;
+  }
+
   /* Preselect the service from ?servicio=slug */
   function initServicePreselect() {
     var select = $("[data-service-select]");
@@ -559,7 +573,7 @@
       range.addEventListener("input", function () { take(); set(Number(range.value)); });
 
       if (reduced || typeof IntersectionObserver === "undefined") return set(50);
-      set(100);
+      set(74);
       var io = new IntersectionObserver(function (entries) {
         if (!entries[0].isIntersecting) return;
         io.disconnect();
@@ -568,7 +582,7 @@
           box.classList.add("is-intro");
           set(36);
           setTimeout(function () { box.classList.remove("is-intro"); }, 2300);
-        }, 600);
+        }, 500);
       }, { threshold: 0.45 });
       io.observe(box);
     });
@@ -761,6 +775,7 @@
     safe(initLogos, "logos");
     safe(initForms, "forms");
     safe(initServicePreselect, "servicePreselect");
+    safe(initJobRef, "jobRef");
     safe(initThanks, "thanks");
     safe(initMap, "map");
     safe(initCompare, "compare");
