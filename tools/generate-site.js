@@ -328,8 +328,8 @@ function headerNav(depth, current, overHero) {
   <header class="site-header${overHero ? " is-over-hero" : ""}" data-header>
     <div class="header-inner">
       <a class="brand" href="${L("index.html")}"><span class="sr-only">Seriart, inicio.</span>
-        <img class="brand-logo brand-logo--color" src="${L("assets/img/logo-trim.png")}" alt="" width="177" height="160" loading="lazy">
-        <img class="brand-logo brand-logo--white" src="${L("assets/img/logo-white.png")}" alt="" width="177" height="160" loading="lazy">
+        <img class="brand-logo brand-logo--color" src="${L("assets/img/logo-trim.png")}" alt="" width="177" height="160">
+        <img class="brand-logo brand-logo--white" src="${L("assets/img/logo-white.png")}" alt="" width="177" height="160"${overHero ? "" : ' loading="lazy"'}>
         <span class="brand-text"><strong>Rotulación y serigrafía</strong><span>Dénia · desde ${BRAND.founded}</span></span>
       </a>
       <nav class="nav-primary" aria-label="Principal">
