@@ -590,7 +590,7 @@ function galleryBlock(depth, opts) {
 const PROCESS_STEPS = [
   { title: "Nos cuentas la idea", desc: "Qué necesitas, en qué cantidad y para cuándo. Una foto y unas medidas aproximadas bastan para empezar." },
   { title: "Ves una prueba", desc: "Preparamos o adaptamos el diseño y te lo enseñamos antes de producir nada." },
-  { title: "Lo hacemos y lo colocamos", desc: "Lo fabricamos en el taller. Instalamos en Dénia y alrededores, o te lo enviamos a cualquier punto de España." }
+  { title: "Lo hacemos y lo colocamos", desc: "Lo fabricamos en el taller. Instalamos donde haga falta, o te lo enviamos a cualquier punto de España." }
 ];
 function processSteps() {
   return `<ol class="steps">${PROCESS_STEPS.map((s, i) => `<li class="step">
